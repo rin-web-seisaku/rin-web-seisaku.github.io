@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星豆珈琲焙煎所（架空）｜コーヒー豆 検索・比較デモ</title>
+<style>
+  :root {
+    --bg: #faf6f0;
+    --card: #ffffff;
+    --ink: #3b2417;
+    --sub: #7a6355;
+    --line: #eadfd3;
+    --accent: #c0693a;
+    --accent-weak: #f6e3d6;
+    --ok: #3f7d58;
+    --shadow: 0 2px 10px rgba(59, 36, 23, .08);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.6; font-size: 15px;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  .notice {
+    background: #3b2417; color: #fbeee2; font-size: 12.5px; text-align: center; padding: 6px 12px;
+  }
+  .notice strong { color: #ffd2a8; }
+  header.site {
+    background: linear-gradient(135deg, #5a3522 0%, #8a4f2e 60%, #c0693a 100%);
+    color: #fff; padding: 22px 20px 26px;
+  }
+  .site-inner { max-width: 1180px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 46px; height: 46px; border-radius: 50%; background: #fff3e6; color: #8a4f2e;
+    display: grid; place-items: center; font-size: 24px; flex: none;
+    box-shadow: inset 0 0 0 3px rgba(138, 79, 46, .25);
+  }
+  .brand h1 { margin: 0; font-size: 20px; letter-spacing: .04em; }
+  .brand p { margin: 0; font-size: 12.5px; opacity: .85; }
+  .search-row { margin-top: 16px; display: flex; gap: 8px; }
+  .search-box { position: relative; flex: 1; }
+  .search-box input {
+    width: 100%; border: none; border-radius: 999px; padding: 12px 16px 12px 42px; font-size: 15px;
+    background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.15); outline: none;
+  }
+  .search-box input:focus { box-shadow: 0 0 0 3px rgba(255, 210, 168, .8); }
+  .search-box::before { content: "🔍"; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 15px; }
+  .filter-toggle {
+    display: none; border: none; border-radius: 999px; padding: 0 16px; background: #fff3e6; color: var(--ink);
+    font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .filter-toggle .badge { background: var(--accent); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 4px; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 120px; display: grid; grid-template-columns: 290px 1fr; gap: 22px; align-items: start; }
+
+  /* ---- filters ---- */
+  .filters {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px;
+    position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto;
+  }
+  .filters-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .filters-head h2 { font-size: 15px; margin: 0; }
+  .link-btn { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 13px; padding: 4px; text-decoration: underline; }
+  fieldset { border: none; margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+  fieldset:first-of-type { border-top: none; }
+  legend { font-weight: 700; font-size: 13.5px; padding: 0; margin-bottom: 8px; }
+  legend small { font-weight: 400; color: var(--sub); margin-left: 4px; }
+  .taste-row { display: grid; grid-template-columns: 36px 1fr; align-items: center; gap: 6px; margin-bottom: 8px; }
+  .taste-row > span { font-size: 13px; color: var(--sub); }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button {
+    border: none; background: #fff; padding: 6px 0; font-size: 11.5px; cursor: pointer; border-left: 1px solid var(--line); white-space: nowrap; letter-spacing: -.02em;
+  }
+  .seg button:first-child { border-left: none; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-check { position: relative; }
+  .chip-check input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip-check span {
+    display: inline-block; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff;
+    font-size: 13px; cursor: pointer; user-select: none;
+  }
+  .chip-check input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .chip-check input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .filters-close { display: none; width: 100%; margin-top: 10px; padding: 11px; border: none; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
+
+  /* ---- results ---- */
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .count { font-size: 14px; }
+  .count b { font-size: 22px; color: var(--accent); margin: 0 2px; }
+  .sort select { border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; background: #fff; }
+  .active-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .active-tags:empty { display: none; }
+  .tag-x {
+    border: none; background: var(--accent-weak); color: #7a3b18; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; cursor: pointer;
+  }
+  .tag-x::after { content: " ×"; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+    display: flex; flex-direction: column; border: 2px solid transparent; transition: border-color .15s, transform .15s;
+  }
+  .card.selected { border-color: var(--accent); }
+  .card:hover { transform: translateY(-2px); }
+  .visual { height: 130px; display: grid; place-items: center; position: relative; }
+  .bag {
+    width: 76px; height: 98px; border-radius: 10px 10px 14px 14px; position: relative;
+    background: var(--bag); box-shadow: inset -10px 0 0 rgba(0,0,0,.12), 0 6px 12px rgba(0,0,0,.18);
+    display: grid; place-items: center;
+  }
+  .bag::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; border-radius: 10px 10px 0 0; background: rgba(0,0,0,.18);
+    background-image: repeating-linear-gradient(90deg, transparent 0 5px, rgba(255,255,255,.18) 5px 6px); }
+  .bag .label { background: #fffaf3; border-radius: 6px; width: 54px; padding: 5px 0 3px; text-align: center; font-size: 22px; line-height: 1.1; margin-top: 10px; }
+  .bag .label small { display: block; font-size: 8.5px; color: #6b5040; letter-spacing: .05em; margin-top: 2px; white-space: nowrap; word-break: normal; overflow: hidden; }
+  .roast-badge { position: absolute; left: 10px; top: 10px; background: rgba(255,255,255,.9); border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; }
+  .card-tag { position: absolute; right: 10px; top: 10px; background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 11px; }
+  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .name { font-size: 15.5px; font-weight: 700; margin: 0; line-height: 1.4; }
+  .origin { font-size: 12px; color: var(--sub); margin-top: -4px; }
+  .notes { display: flex; flex-wrap: wrap; gap: 4px; }
+  .notes span { font-size: 11.5px; background: #f5efe8; border-radius: 6px; padding: 1px 7px; color: #6b5040; }
+  .meters { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 12px; align-items: center; }
+  .meter { display: flex; gap: 3px; }
+  .meter i { width: 100%; max-width: 26px; height: 7px; border-radius: 4px; background: #eee3d8; }
+  .meter i.on { background: var(--c, var(--accent)); }
+  .uses { display: flex; flex-wrap: wrap; gap: 4px; }
+  .uses span { font-size: 11.5px; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+  .prices { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12.5px; }
+  .prices span { background: #fbf8f4; border: 1px solid var(--line); border-radius: 8px; padding: 2px 7px; }
+  .prices span.hit { border-color: var(--accent); background: var(--accent-weak); font-weight: 700; }
+  .cmp-btn {
+    margin-top: auto; border: 1.5px solid var(--accent); color: var(--accent); background: #fff; border-radius: 10px; padding: 8px; font-weight: 700; cursor: pointer;
+  }
+  .cmp-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .cmp-btn:disabled { border-color: #ccc; color: #aaa; cursor: not-allowed; }
+  .empty { background: #fff; border-radius: var(--radius); padding: 40px 20px; text-align: center; color: var(--sub); box-shadow: var(--shadow); }
+  .empty .big { font-size: 40px; }
+
+  /* ---- compare tray ---- */
+  .tray {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(59, 36, 23, .97); color: #fff;
+    transform: translateY(110%); transition: transform .25s; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  }
+  .tray.show { transform: none; }
+  .tray-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .tray-items { display: flex; gap: 8px; flex: 1; overflow-x: auto; }
+  .tray-item { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.12); border-radius: 10px; padding: 5px 6px 5px 10px; font-size: 12.5px; white-space: nowrap; }
+  .tray-item button { border: none; background: rgba(255,255,255,.2); color: #fff; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; line-height: 1; }
+  .tray-slot { border: 1.5px dashed rgba(255,255,255,.35); border-radius: 10px; padding: 5px 12px; font-size: 12px; opacity: .7; white-space: nowrap; }
+  .tray-go { border: none; background: #ffb27a; color: #3b2417; font-weight: 800; border-radius: 10px; padding: 10px 18px; cursor: pointer; white-space: nowrap; }
+  .tray-go:disabled { background: #8c7466; color: #d9cbc1; cursor: not-allowed; }
+  .toast {
+    position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #b3361f; color: #fff; padding: 8px 16px; border-radius: 999px;
+    font-size: 13px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ---- compare dialog ---- */
+  dialog#compare { border: none; border-radius: 18px; padding: 0; width: min(980px, 96vw); max-height: 92vh; box-shadow: 0 20px 50px rgba(0,0,0,.35); color: var(--ink); }
+  dialog#compare::backdrop { background: rgba(30, 18, 10, .55); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 3; }
+  .dlg-head h2 { margin: 0; font-size: 17px; }
+  .dlg-close { border: none; background: #f2ebe4; border-radius: 50%; width: 34px; height: 34px; font-size: 18px; cursor: pointer; }
+  .table-wrap { overflow-x: auto; padding: 0 0 8px; }
+  table.cmp { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 560px; font-size: 13.5px; }
+  table.cmp th, table.cmp td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.cmp th[scope="row"] { position: sticky; left: 0; background: #fbf7f2; z-index: 1; width: 104px; font-size: 12.5px; color: var(--sub); white-space: nowrap; }
+  table.cmp thead th { background: #fff; text-align: center; }
+  table.cmp thead th .bag { margin: 0 auto 6px; transform: scale(.75); transform-origin: top center; margin-bottom: -18px; }
+  table.cmp thead th .t-name { font-size: 14px; display: block; margin-top: 4px; }
+  table.cmp td.best { background: #eef7f1; }
+  .best-mark { display: inline-block; background: var(--ok); color: #fff; font-size: 10.5px; border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
+  .dlg-foot { padding: 10px 18px 16px; font-size: 12px; color: var(--sub); }
+
+  footer { text-align: center; font-size: 12px; color: var(--sub); padding: 24px 16px 110px; border-top: 1px solid var(--line); }
+
+  /* ---- mobile ---- */
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; padding-top: 14px; }
+    .filter-toggle { display: inline-block; }
+    .filters {
+      position: fixed; inset: auto 0 0 0; top: auto; z-index: 40; max-height: 82vh; border-radius: 18px 18px 0 0;
+      transform: translateY(105%); transition: transform .25s; box-shadow: 0 -8px 30px rgba(0,0,0,.25);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .filters.open { transform: none; }
+    .filters-close { display: block; }
+    .scrim { position: fixed; inset: 0; background: rgba(30,18,10,.45); z-index: 35; display: none; }
+    .scrim.show { display: block; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .visual { height: 118px; padding-top: 22px; }
+    .visual .bag { width: 58px; height: 76px; }
+    .visual .bag .label { width: 42px; font-size: 18px; margin-top: 8px; }
+    .visual .bag .label small { font-size: 6.5px; }
+    .roast-badge, .card-tag { top: 6px; font-size: 10.5px; padding: 1px 7px; }
+    .roast-badge { left: 6px; } .card-tag { right: 6px; }
+    .body { padding: 10px; gap: 6px; }
+    .name { font-size: 13.5px; }
+    .meters { font-size: 11px; gap: 1px 6px; }
+    .prices { font-size: 11.5px; }
+    .tray-go { padding: 10px 12px; }
+    dialog#compare { width: 100vw; max-width: 100vw; max-height: 94vh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+    table.cmp { font-size: 12px; min-width: 0; table-layout: fixed; }
+    table.cmp th, table.cmp td { padding: 8px 6px; word-break: break-all; }
+    table.cmp th[scope="row"] { width: 62px; white-space: normal; font-size: 11px; }
+    table.cmp thead th .t-name { font-size: 12px; }
+    table.cmp .meter { gap: 2px; }
+    .best-mark { margin-left: 0; display: inline-block; }
+  }
+  @media (max-width: 380px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="notice" role="note">
+  ※ このページは <strong>架空の店舗・架空の商品データ</strong> による自主制作サンプル（デモ）です。実在の店舗・商品とは関係なく、購入はできません。
+</div>
+
+<header class="site">
+  <div class="site-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">☕</div>
+      <div>
+        <h1>星豆珈琲焙煎所 <span style="font-size:13px;opacity:.8">（架空）</span></h1>
+        <p>好みの味・用途・サイズから、ぴったりの豆を探せる検索＆比較デモ</p>
+      </div>
+    </div>
+    <div class="search-row">
+      <label class="search-box">
+        <span class="sr" style="position:absolute;left:-9999px">キーワード検索</span>
+        <input id="q" type="search" placeholder="キーワード（例：エチオピア、ベリー、深煎り）" autocomplete="off">
+      </label>
+      <button class="filter-toggle" id="openFilters" type="button" aria-controls="filters">絞り込み<span class="badge" id="filterBadge" hidden>0</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<main>
+  <aside class="filters" id="filters" aria-label="絞り込み条件">
+    <div class="filters-head">
+      <h2>絞り込み</h2>
+      <button class="link-btn" type="button" id="resetAll">すべてクリア</button>
+    </div>
+
+    <fieldset>
+      <legend>味の好み<small>5段階評価</small></legend>
+      <div id="tasteFilters"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>焙煎度<small>いずれか</small></legend>
+      <div class="chips" id="roastFilters"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>用途<small>いずれかに対応</small></legend>
+      <div class="chips" id="useFilters"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>サイズ<small>いずれかを販売</small></legend>
+      <div class="chips" id="sizeFilters"></div>
+    </fieldset>
+
+    <button class="filters-close" type="button" id="closeFilters">結果を見る（<span id="closeCount">0</span>件）</button>
+  </aside>
+
+  <section aria-label="検索結果">
+    <div class="toolbar">
+      <div class="count" aria-live="polite"><b id="count">0</b>件 / 全<span id="total">0</span>件</div>
+      <label class="sort">並び替え：
+        <select id="sort">
+          <option value="recommend">おすすめ順</option>
+          <option value="price">100gあたり価格が安い順</option>
+          <option value="acid">酸味が強い順</option>
+          <option value="bitter">苦味が強い順</option>
+          <option value="body">コクが強い順</option>
+        </select>
+      </label>
+    </div>
+    <div class="active-tags" id="activeTags"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer>
+  星豆珈琲焙煎所は架空の店舗です。掲載の商品名・価格・味の評価はすべてデモ用の架空データです。<br>
+  自主制作サンプル ／ 商品画像は CSS と絵文字で描画しています（外部画像不使用）。
+</footer>
+
+<div class="tray" id="tray" aria-live="polite">
+  <div class="tray-inner">
+    <div class="tray-items" id="trayItems"></div>
+    <button class="tray-go" id="trayGo" type="button">比較する</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="compare" aria-labelledby="cmpTitle">
+  <div class="dlg-head">
+    <h2 id="cmpTitle">商品比較</h2>
+    <button class="dlg-close" type="button" id="closeCompare" aria-label="閉じる">×</button>
+  </div>
+  <div class="table-wrap"><table class="cmp" id="cmpTable"></table></div>
+  <div class="dlg-foot">緑色のセルは比較中の商品のなかで最もお得な価格です。※価格・評価は架空のデモデータです。</div>
+</dialog>
+
+<script>
+/*LOGIC-START*/
+const USE_LABEL = { espresso: "エスプレッソ", drip: "ハンドドリップ", press: "フレンチプレス", cold: "水出し", latte: "カフェオレ・ラテ" };
+const ROASTS = ["浅煎り", "中煎り", "中深煎り", "深煎り"];
+const SIZES = [100, 200, 500];
+const TASTE_KEYS = [
+  { key: "acid", label: "酸味", color: "#d9a03a" },
+  { key: "bitter", label: "苦味", color: "#5a3522" },
+  { key: "body", label: "コク", color: "#a0522d" },
+  { key: "sweet", label: "甘み", color: "#c98a8a" }
+];
+const LEVELS = { low: [1, 2], mid: [3, 3], high: [4, 5] };
+const LEVEL_LABEL = { low: "控えめ", mid: "ふつう", high: "強め" };
+const ROAST_COLOR = { "浅煎り": "#c98b53", "中煎り": "#a2643a", "中深煎り": "#7a4526", "深煎り": "#4a2a18" };
+
+// 100g価格から各サイズの価格を作る（200gは5%引、500gは12%引、10円単位）
+function priceTable(p100, sizes) {
+  const rate = { 100: 1, 200: 1.9, 500: 4.4 };
+  const out = {};
+  for (const s of sizes) out[s] = Math.round(p100 * rate[s] / 10) * 10;
+  return out;
+}
+function P(id, name, origin, roast, emoji, taste, uses, p100, sizes, notes, tag) {
+  const [acid, bitter, body, sweet] = taste;
+  return { id, name, origin, roast, emoji, taste: { acid, bitter, body, sweet }, uses, prices: priceTable(p100, sizes), notes, tag: tag || "", rank: parseInt(id.slice(1), 10) };
+}
+const PRODUCTS = [
+  P("p01", "エチオピア 高原ナチュラル", "エチオピア／シダモ地方", "浅煎り", "🫐", [5,1,2,4], ["drip","cold"], 980, [100,200,500], ["ベリー","紅茶","華やか"], "人気No.1"),
+  P("p02", "ケニア 赤土のAA", "ケニア／中央高地", "浅煎り", "🍒", [5,2,3,3], ["drip"], 1080, [100,200], ["カシス","トマト","ジューシー"]),
+  P("p03", "コロンビア 山あいの小農園", "コロンビア／南部", "中煎り", "🍎", [3,3,3,4], ["drip","press","latte"], 820, [100,200,500], ["りんご","キャラメル","バランス"]),
+  P("p04", "ブラジル 陽だまり農園", "ブラジル／高原地帯", "中深煎り", "🥜", [2,3,4,4], ["espresso","drip","latte"], 720, [100,200,500], ["ナッツ","チョコ","まろやか"], "定番"),
+  P("p05", "グアテマラ 火山の麓", "グアテマラ／高地", "中深煎り", "🌋", [3,3,4,3], ["drip","press"], 900, [100,200,500], ["ココア","スパイス","しっかり"]),
+  P("p06", "スマトラ 深緑のマンデリン", "インドネシア／スマトラ島", "深煎り", "🌿", [1,5,5,2], ["drip","press","latte"], 940, [100,200,500], ["ハーブ","ダークチョコ","重厚"]),
+  P("p07", "星豆ブレンド「夜更け」", "当店オリジナル（架空）", "深煎り", "🌙", [1,5,5,2], ["espresso","latte"], 860, [100,200,500], ["ビター","スモーキー","余韻長め"], "店主おすすめ"),
+  P("p08", "エスプレッソブレンド「灯台」", "当店オリジナル（架空）", "深煎り", "🗼", [2,4,5,3], ["espresso"], 900, [200,500], ["黒糖","ビターチョコ","クレマ豊か"]),
+  P("p09", "水出し専用ブレンド「せせらぎ」", "当店オリジナル（架空）", "中深煎り", "💧", [2,3,3,4], ["cold"], 880, [100,200,500], ["すっきり","黒糖","クリア"], "夏季限定"),
+  P("p10", "コスタリカ ハニー製法", "コスタリカ／中央渓谷", "中煎り", "🍯", [4,2,3,5], ["drip","cold"], 1020, [100,200], ["はちみつ","アプリコット","甘い余韻"]),
+  P("p11", "ルワンダ 千の丘", "ルワンダ／西部", "浅煎り", "🍊", [4,1,2,4], ["drip"], 1000, [100,200], ["オレンジ","紅茶","軽やか"]),
+  P("p12", "パナマ ゲイシャ種", "パナマ／西部高地", "浅煎り", "🌸", [5,1,2,5], ["drip"], 2800, [100], ["ジャスミン","ピーチ","希少"], "数量限定"),
+  P("p13", "デカフェ コロンビア", "コロンビア／カフェインレス", "中煎り", "🌙", [2,2,3,3], ["drip","press","latte"], 900, [100,200,500], ["ミルクチョコ","やさしい","夜でも"]),
+  P("p14", "ホンジュラス 雲霧の森", "ホンジュラス／西部", "中深煎り", "☁️", [3,3,4,3], ["drip","press"], 840, [100,200,500], ["プラム","ブラウンシュガー","厚み"]),
+  P("p15", "インド モンスーン", "インド／南西海岸", "深煎り", "🌧️", [1,4,5,2], ["espresso","press"], 780, [200,500], ["スパイス","ウッディ","低酸味"]),
+  P("p16", "タンザニア 雪山のふもと", "タンザニア／北部", "中煎り", "🏔️", [4,3,3,3], ["drip"], 860, [100,200,500], ["グレープフルーツ","キレ","爽快"]),
+  P("p17", "朝のマイルドブレンド「ひだまり」", "当店オリジナル（架空）", "中煎り", "🌅", [3,2,2,4], ["drip","latte","cold"], 760, [100,200,500], ["ミルクチョコ","軽やか","毎日用"]),
+  P("p18", "カフェオレ用ブレンド「ミルクロード」", "当店オリジナル（架空）", "深煎り", "🥛", [1,4,5,3], ["latte","espresso"], 800, [200,500], ["キャラメル","ビター","ミルクに負けない"])
+];
+
+function emptyFilters() {
+  return { q: "", acid: "", bitter: "", body: "", roast: [], use: [], size: [], sort: "recommend" };
+}
+// 全角/半角・大文字/小文字・ひらがな/カタカナを同一視して検索する
+function normalize(s) {
+  return String(s).normalize("NFKC").toLowerCase()
+    .replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+}
+function haystack(p) {
+  return normalize([p.name, p.origin, p.roast, p.notes.join(" "), p.uses.map(u => USE_LABEL[u]).join(" "), p.tag].join(" "));
+}
+function matches(p, f) {
+  if (f.q && f.q.trim()) {
+    const hay = haystack(p);
+    const terms = normalize(f.q).split(/\s+/).filter(Boolean);
+    if (!terms.every(t => hay.includes(t))) return false;   // スペース区切りはAND検索
+  }
+  for (const k of ["acid", "bitter", "body"]) {
+    if (f[k]) {
+      const [lo, hi] = LEVELS[f[k]];
+      if (p.taste[k] < lo || p.taste[k] > hi) return false;
+    }
+  }
+  if (f.roast.length && !f.roast.includes(p.roast)) return false;
+  if (f.use.length && !f.use.some(u => p.uses.includes(u))) return false;
+  if (f.size.length && !f.size.some(s => p.prices[s] != null)) return false;
+  return true;
+}
+function unitPrice(p) {  // 100gあたりの最安単価
+  return Math.min(...Object.entries(p.prices).map(([g, yen]) => yen / Number(g) * 100));
+}
+function sortProducts(list, sort) {
+  const arr = list.slice();
+  const by = {
+    recommend: (a, b) => a.rank - b.rank,
+    price: (a, b) => unitPrice(a) - unitPrice(b) || a.rank - b.rank,
+    acid: (a, b) => b.taste.acid - a.taste.acid || a.rank - b.rank,
+    bitter: (a, b) => b.taste.bitter - a.taste.bitter || a.rank - b.rank,
+    body: (a, b) => b.taste.body - a.taste.body || a.rank - b.rank
+  }[sort] || ((a, b) => a.rank - b.rank);
+  return arr.sort(by);
+}
+function filterProducts(products, f) {
+  return sortProducts(products.filter(p => matches(p, f)), f.sort);
+}
+const MAX_COMPARE = 3;
+function toggleCompare(list, id) {
+  if (list.includes(id)) return { list: list.filter(x => x !== id), error: null };
+  if (list.length >= MAX_COMPARE) return { list, error: `比較できるのは${MAX_COMPARE}点までです` };
+  return { list: [...list, id], error: null };
+}
+function canCompare(list) { return list.length >= 2 && list.length <= MAX_COMPARE; }
+// 比較表のデータ（行ごとの値と「最良」列）を作る
+function buildComparison(ids, products) {
+  const items = ids.map(id => products.find(p => p.id === id)).filter(Boolean);
+  const units = items.map(unitPrice);
+  const minUnit = Math.min(...units);
+  const sizeBest = {};
+  for (const s of SIZES) {
+    const vals = items.map(p => p.prices[s]).filter(v => v != null);
+    sizeBest[s] = vals.length > 1 ? Math.min(...vals) : null;
+  }
+  return { items, units, bestUnitIndex: units.indexOf(minUnit), sizeBest };
+}
+/*LOGIC-END*/
+
+// ---------- UI ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const yen = n => "¥" + n.toLocaleString("ja-JP");
+let F = emptyFilters();
+let compareIds = [];
+
+function bagHTML(p) {
+  return `<div class="bag" style="--bag:${ROAST_COLOR[p.roast]}"><div class="label">${p.emoji}<small>HOSHIMAME</small></div></div>`;
+}
+function meterHTML(v, color) {
+  let s = `<span class="meter" style="--c:${color}" aria-label="${v}/5">`;
+  for (let i = 1; i <= 5; i++) s += `<i class="${i <= v ? "on" : ""}"></i>`;
+  return s + "</span>";
+}
+
+function buildFilterUI() {
+  $("#tasteFilters").innerHTML = TASTE_KEYS.filter(t => t.key !== "sweet").map(t => `
+    <div class="taste-row"><span>${t.label}</span>
+      <div class="seg" role="group" aria-label="${t.label}" data-key="${t.key}">
+        <button type="button" data-val="">指定なし</button>
+        ${Object.keys(LEVELS).map(l => `<button type="button" data-val="${l}">${LEVEL_LABEL[l]}</button>`).join("")}
+      </div></div>`).join("");
+  const chip = (name, val, label) => `<label class="chip-check"><input type="checkbox" name="${name}" value="${val}"><span>${label}</span></label>`;
+  $("#roastFilters").innerHTML = ROASTS.map(r => chip("roast", r, r)).join("");
+  $("#useFilters").innerHTML = Object.entries(USE_LABEL).map(([k, v]) => chip("use", k, v)).join("");
+  $("#sizeFilters").innerHTML = SIZES.map(s => chip("size", s, s + "g")).join("");
+}
+
+function syncControls() {
+  $("#q").value = F.q;
+  $("#sort").value = F.sort;
+  document.querySelectorAll(".seg").forEach(seg => {
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.val === F[seg.dataset.key])));
+  });
+  document.querySelectorAll(".chip-check input").forEach(inp => {
+    const arr = F[inp.name];
+    inp.checked = arr.map(String).includes(inp.value);
+  });
+}
+
+function activeFilterTags() {
+  const tags = [];
+  if (F.q.trim()) tags.push({ label: `「${F.q.trim()}」`, clear: () => F.q = "" });
+  for (const t of TASTE_KEYS) if (F[t.key]) tags.push({ label: `${t.label}：${LEVEL_LABEL[F[t.key]]}`, clear: () => F[t.key] = "" });
+  for (const r of F.roast) tags.push({ label: r, clear: () => F.roast = F.roast.filter(x => x !== r) });
+  for (const u of F.use) tags.push({ label: USE_LABEL[u], clear: () => F.use = F.use.filter(x => x !== u) });
+  for (const s of F.size) tags.push({ label: s + "g", clear: () => F.size = F.size.filter(x => x !== s) });
+  return tags;
+}
+
+function render() {
+  const list = filterProducts(PRODUCTS, F);
+  $("#count").textContent = list.length;
+  $("#closeCount").textContent = list.length;
+  $("#total").textContent = PRODUCTS.length;
+
+  const tags = activeFilterTags();
+  $("#activeTags").innerHTML = tags.map((t, i) => `<button class="tag-x" type="button" data-i="${i}" aria-label="${esc(t.label)} を解除">${esc(t.label)}</button>`).join("");
+  $("#activeTags").querySelectorAll("button").forEach(b => b.onclick = () => { tags[b.dataset.i].clear(); update(); });
+  const badge = $("#filterBadge");
+  const nonQ = tags.length - (F.q.trim() ? 1 : 0);
+  badge.hidden = nonQ === 0; badge.textContent = nonQ;
+
+  if (!list.length) {
+    $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="big">🫘</div><p>条件に合う豆が見つかりませんでした。<br>条件を減らしてお試しください。</p><button class="link-btn" type="button" onclick="resetAll()">条件をすべてクリア</button></div>`;
+  } else {
+    const full = compareIds.length >= MAX_COMPARE;
+    $("#grid").innerHTML = list.map(p => {
+      const sel = compareIds.includes(p.id);
+      return `<article class="card ${sel ? "selected" : ""}" data-id="${p.id}">
+        <div class="visual" style="background:linear-gradient(160deg, ${ROAST_COLOR[p.roast]}22, ${ROAST_COLOR[p.roast]}55)">
+          <span class="roast-badge">${p.roast}</span>${p.tag ? `<span class="card-tag">${p.tag}</span>` : ""}
+          ${bagHTML(p)}
+        </div>
+        <div class="body">
+          <h3 class="name">${p.name}</h3>
+          <div class="origin">${p.origin}</div>
+          <div class="notes">${p.notes.map(n => `<span>${n}</span>`).join("")}</div>
+          <div class="meters">${TASTE_KEYS.map(t => `<span>${t.label}</span>${meterHTML(p.taste[t.key], t.color)}`).join("")}</div>
+          <div class="uses">${p.uses.map(u => `<span>${USE_LABEL[u]}</span>`).join("")}</div>
+          <div class="prices">${Object.entries(p.prices).map(([g, y]) => `<span class="${F.size.includes(Number(g)) ? "hit" : ""}">${g}g ${yen(y)}</span>`).join("")}</div>
+          <button class="cmp-btn" type="button" data-id="${p.id}" aria-pressed="${sel}" ${!sel && full ? "disabled" : ""}>${sel ? "✓ 比較に追加済み" : full ? "比較は3点まで" : "＋ 比較に追加"}</button>
+        </div></article>`;
+    }).join("");
+  }
+  renderTray();
+  writeHash();
+}
+
+function renderTray() {
+  const items = compareIds.map(id => PRODUCTS.find(p => p.id === id));
+  let html = items.map(p => `<span class="tray-item">${p.emoji} ${p.name}<button type="button" data-id="${p.id}" aria-label="${p.name}を比較から外す">×</button></span>`).join("");
+  for (let i = items.length; i < MAX_COMPARE; i++) html += `<span class="tray-slot">${i < 2 ? "あと" + (2 - items.length) + "点選択" : "3点目（任意）"}</span>`;
+  $("#trayItems").innerHTML = html;
+  $("#trayItems").querySelectorAll("button").forEach(b => b.onclick = () => onToggleCompare(b.dataset.id));
+  $("#tray").classList.toggle("show", items.length > 0);
+  const go = $("#trayGo");
+  go.disabled = !canCompare(compareIds);
+  go.textContent = `比較する（${items.length}/${MAX_COMPARE}）`;
+}
+
+function showToast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(showToast.timer); showToast.timer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function onToggleCompare(id) {
+  const r = toggleCompare(compareIds, id);
+  if (r.error) showToast(r.error);
+  compareIds = r.list;
+  render();
+  if ($("#compare").open) { if (canCompare(compareIds)) renderCompare(); else $("#compare").close(); }
+}
+
+function renderCompare() {
+  const { items, units, bestUnitIndex, sizeBest } = buildComparison(compareIds, PRODUCTS);
+  const head = `<thead><tr><th scope="row">商品</th>${items.map(p => `<th>${bagHTML(p)}<span class="t-name">${p.name}</span></th>`).join("")}</tr></thead>`;
+  const row = (label, cells) => `<tr><th scope="row">${label}</th>${cells.join("")}</tr>`;
+  const rows = [
+    row("産地", items.map(p => `<td>${p.origin}</td>`)),
+    row("焙煎度", items.map(p => `<td>${p.roast}</td>`)),
+    ...TASTE_KEYS.map(t => row(t.label, items.map(p => `<td>${meterHTML(p.taste[t.key], t.color)} <small>${p.taste[t.key]}/5</small></td>`))),
+    row("風味", items.map(p => `<td>${p.notes.join("・")}</td>`)),
+    row("おすすめ用途", items.map(p => `<td>${p.uses.map(u => USE_LABEL[u]).join("<br>")}</td>`)),
+    ...SIZES.map(s => row(`${s}g`, items.map(p => {
+      const v = p.prices[s];
+      if (v == null) return `<td style="color:#aaa">取扱なし</td>`;
+      const best = sizeBest[s] != null && v === sizeBest[s];
+      return `<td class="${best ? "best" : ""}">${yen(v)}${best ? '<span class="best-mark">最安</span>' : ""}</td>`;
+    }))),
+    row("100gあたり<br>最安単価", items.map((p, i) => `<td class="${i === bestUnitIndex ? "best" : ""}"><b>${yen(Math.round(units[i]))}</b>${i === bestUnitIndex ? '<span class="best-mark">お得</span>' : ""}</td>`)),
+    row("", items.map(p => `<td><button class="link-btn" type="button" data-id="${p.id}">比較から外す</button></td>`))
+  ];
+  $("#cmpTable").innerHTML = head + "<tbody>" + rows.join("") + "</tbody>";
+  $("#cmpTitle").textContent = `商品比較（${items.length}点）`;
+  $("#cmpTable").querySelectorAll("button[data-id]").forEach(b => b.onclick = () => onToggleCompare(b.dataset.id));
+}
+
+function openCompare() {
+  if (!canCompare(compareIds)) { showToast("2点以上選ぶと比較できます"); return; }
+  renderCompare();
+  if (!$("#compare").open) $("#compare").showModal();
+  writeHash();
+}
+
+// URLハッシュに状態を保存（共有・スクリーンショット用）
+function writeHash() {
+  const p = new URLSearchParams();
+  if (F.q) p.set("q", F.q);
+  for (const k of ["acid", "bitter", "body"]) if (F[k]) p.set(k, F[k]);
+  for (const k of ["roast", "use", "size"]) if (F[k].length) p.set(k, F[k].join(","));
+  if (F.sort !== "recommend") p.set("sort", F.sort);
+  if (compareIds.length) p.set("cmp", compareIds.join(","));
+  if ($("#compare").open) p.set("view", "compare");
+  const h = p.toString();
+  history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  F = emptyFilters();
+  F.q = p.get("q") || "";
+  for (const k of ["acid", "bitter", "body"]) { const v = p.get(k); if (v in LEVELS) F[k] = v; }
+  const list = k => (p.get(k) || "").split(",").filter(Boolean);
+  F.roast = list("roast").filter(r => ROASTS.includes(r));
+  F.use = list("use").filter(u => u in USE_LABEL);
+  F.size = list("size").map(Number).filter(s => SIZES.includes(s));
+  const sort = p.get("sort"); if (sort && [...$("#sort").options].some(o => o.value === sort)) F.sort = sort;
+  compareIds = list("cmp").filter(id => PRODUCTS.some(x => x.id === id)).slice(0, MAX_COMPARE);
+  return p.get("view") === "compare";
+}
+
+function update() { syncControls(); render(); }
+function resetAll() { F = emptyFilters(); update(); }
+window.resetAll = resetAll;
+
+function setFiltersOpen(open) {
+  $("#filters").classList.toggle("open", open);
+  $("#scrim").classList.toggle("show", open);
+}
+
+function init() {
+  buildFilterUI();
+  let qTimer;
+  $("#q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { F.q = e.target.value; render(); }, 120); });
+  $("#sort").addEventListener("change", e => { F.sort = e.target.value; render(); });
+  $("#tasteFilters").addEventListener("click", e => {
+    const b = e.target.closest("button[data-val]"); if (!b) return;
+    F[b.parentElement.dataset.key] = b.dataset.val; update();
+  });
+  $("#filters").addEventListener("change", e => {
+    const inp = e.target; if (inp.type !== "checkbox") return;
+    const v = inp.name === "size" ? Number(inp.value) : inp.value;
+    F[inp.name] = inp.checked ? [...F[inp.name], v] : F[inp.name].filter(x => x !== v);
+    render();
+  });
+  $("#grid").addEventListener("click", e => { const b = e.target.closest(".cmp-btn"); if (b) onToggleCompare(b.dataset.id); });
+  $("#resetAll").onclick = resetAll;
+  $("#trayGo").onclick = openCompare;
+  $("#closeCompare").onclick = () => $("#compare").close();
+  $("#compare").addEventListener("close", writeHash);
+  $("#compare").addEventListener("click", e => { if (e.target === $("#compare")) $("#compare").close(); });
+  $("#openFilters").onclick = () => setFiltersOpen(true);
+  $("#closeFilters").onclick = () => setFiltersOpen(false);
+  $("#scrim").onclick = () => setFiltersOpen(false);
+
+  const applyHash = () => {
+    const wantCompare = readHash();
+    update();
+    if (wantCompare) openCompare(); else if ($("#compare").open) $("#compare").close();
+  };
+  window.addEventListener("hashchange", applyHash);  // URL直打ち・戻る操作にも追従
+  applyHash();
+}
+init();
+</script>
+</body>
+</html>
