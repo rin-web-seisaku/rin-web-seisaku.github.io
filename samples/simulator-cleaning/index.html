@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>料金シミュレーター｜しらかば住まい清掃（架空）</title>
+<style>
+:root{--ink:#222;--sub:#555;--line:#c9c9c9;--accent:#1f4d3a;--bg:#fff;--soft:#f4f6f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{border-bottom:2px solid var(--accent);padding:18px 0 14px}
+.shop{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:22px;font-weight:700}
+.shop small{font-size:13px;color:var(--sub);font-weight:400;margin-left:8px}
+.notice{background:var(--soft);border:1px solid var(--line);padding:12px 16px;margin:20px 0;font-size:14px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:28px;line-height:1.4;margin:24px 0 8px}
+h2{font-size:18px;border-bottom:1px solid var(--accent);padding-bottom:6px;margin:36px 0 14px}
+.lead{color:var(--sub)}
+fieldset{border:1px solid var(--line);margin:0 0 18px;padding:16px 18px}
+legend{font-weight:700;padding:0 6px}
+label{display:block;padding:6px 0;cursor:pointer}
+select,input[type=number]{font-size:16px;padding:8px;border:1px solid #999;background:#fff;max-width:100%}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.row>div{flex:1 1 220px}
+.hint{font-size:13px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+td.yen,th.yen{text-align:right;white-space:nowrap}
+.total{border:2px solid var(--accent);padding:16px 18px;margin:20px 0}
+.total .amount{font-size:30px;font-weight:700;color:var(--accent)}
+button{font-size:16px;padding:12px 22px;background:var(--accent);color:#fff;border:1px solid var(--accent);cursor:pointer}
+button.sub{background:#fff;color:var(--accent)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+textarea{width:100%;min-height:130px;font-size:14px;padding:10px;border:1px solid #999}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 36px;font-size:13px;color:var(--sub)}
+@media(max-width:560px){h1{font-size:23px}.total .amount{font-size:26px}button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="shop">しらかば住まい清掃<small>架空のお店です</small></div></div></header>
+<main class="wrap">
+<div class="notice">このページは制作見本です。お店・料金はすべて架空です。表示される金額は概算で、正式な見積りは現地で状態を確認したうえでお出しします。</div>
+
+<h1>料金シミュレーター</h1>
+<p class="lead">間取りと掃除したい場所を選ぶと、概算の合計が出ます。電話で説明する前に、おおよその金額を確認できます。</p>
+
+<form id="sim">
+<h2>1. お住まいについて</h2>
+<fieldset><legend>間取り</legend>
+<div class="row">
+<div><label for="layout">間取り</label>
+<select id="layout">
+<option value="0">選んでください</option>
+<option value="1K">1K・1DK</option>
+<option value="2LDK">2LDK・2DK</option>
+<option value="3LDK">3LDK・3DK</option>
+<option value="4LDK">4LDK以上</option>
+</select>
+<p class="hint">間取りは作業時間の目安に使います。金額は下のメニューで決まります。</p></div>
+<div><label for="house">建物の種類</label>
+<select id="house"><option>マンション・アパート</option><option>一戸建て</option></select></div>
+</div>
+</fieldset>
+
+<h2>2. エアコン</h2>
+<fieldset><legend>台数</legend>
+<div class="row">
+<div><label for="acNormal">お掃除機能なし（1台 12,100円）</label>
+<input type="number" id="acNormal" min="0" max="10" value="0"> 台</div>
+<div><label for="acAuto">お掃除機能付き（1台 22,000円）</label>
+<input type="number" id="acAuto" min="0" max="10" value="0"> 台</div>
+</div>
+<label><input type="checkbox" id="outdoor"> 室外機の洗浄もする（1台 4,400円、エアコンと同じ台数）</label>
+<p class="hint">型番が分かれば、お掃除機能の有無は事前に確認できます。</p>
+</fieldset>
+
+<h2>3. 水回り</h2>
+<fieldset><legend>掃除する場所</legend>
+<label><input type="checkbox" class="menu" value="キッチン" data-price="19800"> キッチン（19,800円）</label>
+<label><input type="checkbox" class="menu" value="浴室" data-price="16500"> 浴室（16,500円）</label>
+<label><input type="checkbox" class="menu" value="トイレ" data-price="8800"> トイレ（8,800円）</label>
+<label><input type="checkbox" class="menu" value="洗面所" data-price="8800"> 洗面所（8,800円）</label>
+<p class="hint">キッチン・浴室・トイレの3か所セットは41,800円です。3つ選ぶと自動でセット料金になります。</p>
+</fieldset>
+
+<h2>4. オプション</h2>
+<fieldset><legend>追加するもの</legend>
+<label><input type="checkbox" class="menu" value="浴室の防カビ剤の塗布" data-price="3300"> 浴室の防カビ剤の塗布（3,300円）</label>
+<label><input type="checkbox" class="menu" value="レンジフードの分解洗浄" data-price="8800"> レンジフードの分解洗浄（8,800円）</label>
+<label><input type="checkbox" class="menu" value="窓ガラス・サッシ（1か所）" data-price="3300"> 窓ガラス・サッシ 1か所（3,300円）</label>
+</fieldset>
+
+<h2>概算の内訳</h2>
+<table><thead><tr><th>内容</th><th class="yen">金額（税込）</th></tr></thead>
+<tbody id="lines"><tr><td colspan="2">まだ選ばれていません。</td></tr></tbody></table>
+<div class="total"><div>概算合計（税込）</div><div class="amount" id="total">0円</div>
+<p class="hint">概算です。汚れの状態、家具の移動、駐車場の有無などで変わる場合があります。正式な見積りは現地確認後にお出しし、確認後に金額が上がる場合は作業前に必ずお伝えします。</p></div>
+
+<h2>この内容で問い合わせる</h2>
+<p>下の文面をコピーして、メールや問い合わせフォームに貼ってください。</p>
+<textarea id="summary" readonly></textarea>
+<div class="actions">
+<button type="button" id="copy">文面をコピーする</button>
+<a href="mailto:example@example.com"><button type="button" class="sub">メールで問い合わせる（見本）</button></a>
+</div>
+<p class="hint" id="copied" aria-live="polite"></p>
+</form>
+</main>
+<footer><div class="wrap">しらかば住まい清掃（架空）／ このページは料金シミュレーターの制作見本です。実在のお店ではありません。</div></footer>
+<script>
+const yen=n=>n.toLocaleString('ja-JP')+'円';
+function calc(){
+  const lines=[];let total=0;
+  const acN=Math.max(0,+document.getElementById('acNormal').value||0);
+  const acA=Math.max(0,+document.getElementById('acAuto').value||0);
+  if(acN){lines.push(['エアコン（お掃除機能なし）'+acN+'台',acN*12100]);total+=acN*12100;}
+  if(acA){lines.push(['エアコン（お掃除機能付き）'+acA+'台',acA*22000]);total+=acA*22000;}
+  if(document.getElementById('outdoor').checked&&(acN+acA)>0){const n=acN+acA;lines.push(['室外機の洗浄 '+n+'台',n*4400]);total+=n*4400;}
+  const checked=[...document.querySelectorAll('.menu:checked')];
+  const names=checked.map(c=>c.value);
+  const set=names.includes('キッチン')&&names.includes('浴室')&&names.includes('トイレ');
+  if(set){lines.push(['水回り3か所セット（キッチン・浴室・トイレ）',41800]);total+=41800;}
+  checked.forEach(c=>{
+    if(set&&['キッチン','浴室','トイレ'].includes(c.value))return;
+    lines.push([c.value,+c.dataset.price]);total+=+c.dataset.price;
+  });
+  const tb=document.getElementById('lines');
+  tb.innerHTML=lines.length?lines.map(l=>'<tr><td>'+l[0]+'</td><td class="yen">'+yen(l[1])+'</td></tr>').join(''):'<tr><td colspan="2">まだ選ばれていません。</td></tr>';
+  document.getElementById('total').textContent=yen(total);
+  const layout=document.getElementById('layout').value;
+  const house=document.getElementById('house').value;
+  const body=lines.length?lines.map(l=>'・'+l[0]+'：'+yen(l[1])).join('\n'):'（未選択）';
+  document.getElementById('summary').value=
+'料金シミュレーターで概算を確認しました。\n'+
+'間取り：'+(layout==='0'?'未選択':layout)+'／'+house+'\n'+body+'\n'+
+'概算合計（税込）：'+yen(total)+'\n'+
+'希望日と住所をお伝えしますので、正式な見積りをお願いします。';
+}
+document.getElementById('sim').addEventListener('input',calc);
+document.getElementById('copy').addEventListener('click',async()=>{
+  const t=document.getElementById('summary');
+  try{await navigator.clipboard.writeText(t.value);document.getElementById('copied').textContent='コピーしました。';}
+  catch(e){t.select();document.getElementById('copied').textContent='選択しました。コピーしてください。';}
+});
+calc();
+</script>
+</body>
+</html>
