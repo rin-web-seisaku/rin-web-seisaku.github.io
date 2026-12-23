@@ -6,183 +6,90 @@
 <title>りん＠Web制作｜個人店向けWebページ制作</title>
 <meta name="description" content="個人店向けのWebページ制作。商品検索・比較ページ、診断ページ、ホームページ、LP、料金シミュレーターを作ります。">
 <style>
-:root{
---ink:#26221c;--sub:#5c564c;--line:#ddd3c2;
---green:#1f4d3a;--green-dark:#173c2d;--green-soft:#e8efe7;
---terra:#b4552d;--terra-soft:#f7e9df;
---amber:#c07f14;--cream:#faf5ea;--paper:#fffdf8;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--cream);line-height:1.8;font-size:16px}
-a{color:var(--green)}
-.wrap{max-width:880px;margin:0 auto;padding:0 20px}
-
-/* ヘッダー */
-header{background:var(--green);color:#fff}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:6px 12px}
-.logo{font-weight:700;font-size:20px;letter-spacing:.02em}
-.logo span{color:#e9c46a}
-nav{display:flex;flex-wrap:wrap;gap:2px 14px}
-nav a{color:#eef3ec;text-decoration:none;font-size:14px;padding:2px 0;border-bottom:2px solid transparent}
-nav a:hover{border-bottom-color:#e9c46a;color:#fff}
-
-/* ヒーロー */
-.hero{background:var(--paper);border-bottom:4px solid var(--green)}
-.hero .wrap{padding-top:44px;padding-bottom:40px}
-.hero .kicker{display:inline-block;background:var(--terra);color:#fff;font-size:13px;font-weight:700;padding:2px 12px;margin-bottom:16px;letter-spacing:.08em}
-h1{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:33px;line-height:1.55;margin:0 0 18px}
-h1 em{font-style:normal;color:var(--terra)}
-.hero p{color:var(--sub);margin:0 0 12px;max-width:42em}
-.hero .points{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero .points span{background:var(--green-soft);border:1px solid #c4d4c2;color:var(--green-dark);font-weight:700;font-size:14px;padding:6px 14px}
-
-/* セクション */
-section.band{padding:8px 0 56px}
-section.band.alt{background:var(--paper)}
-section.band.green{background:var(--green-soft)}
-h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:25px;margin:48px 0 22px;padding:6px 0 6px 16px;border-left:8px solid var(--terra);color:var(--green-dark)}
-h2 small{display:block;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:13px;color:var(--sub);font-weight:400;margin-top:2px}
-h3{font-size:18px;margin:0 0 8px;color:var(--green-dark)}
-
-/* できることカード */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-top:5px solid var(--green);padding:20px}
-.card:nth-child(2){border-top-color:var(--terra)}
-.card:nth-child(3){border-top-color:var(--amber)}
-.card:nth-child(4){border-top-color:#3e6b8c}
-.card:nth-child(5){border-top-color:#7a4a7e}
-.card .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--terra);background:var(--terra-soft);padding:1px 10px;margin-bottom:10px}
-.card p{color:var(--sub);margin:8px 0;font-size:15px}
-.card .price{color:var(--terra);font-size:21px;font-weight:700;margin:12px 0 0}
-.card .price small{font-size:13px;color:var(--sub);font-weight:400}
-
-/* 動画 */
-.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-.videos figure{margin:0;background:#fff;border:1px solid var(--line);padding:10px}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:#222;background:#fff;line-height:1.9;font-size:16px}
+a{color:#1a5c3f}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #ccc}
+header .wrap{padding-top:18px;padding-bottom:14px}
+.site-name{font-size:22px;font-weight:700;margin:0}
+.site-name span{font-weight:400;font-size:15px;color:#555}
+nav{margin-top:8px;font-size:14px}
+nav a{margin-right:16px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1{font-size:24px;line-height:1.6;margin:36px 0 16px}
+h2{font-size:20px;margin:44px 0 14px;padding-bottom:6px;border-bottom:2px solid #1a5c3f}
+h3{font-size:17px;margin:24px 0 4px}
+p{margin:0 0 12px}
+.intro p{margin-bottom:12px}
+ul{margin:8px 0 16px;padding-left:1.4em}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px}
+th,td{border:1px solid #ccc;padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f4f4f4;font-weight:700}
+td.price{white-space:nowrap}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:14px 0}
+.videos figure{margin:0}
 video{width:100%;aspect-ratio:9/16;background:#000;display:block}
-figcaption{font-size:14px;font-weight:700;color:var(--green-dark);margin-top:10px;text-align:center}
-
-/* 表 */
-table{width:100%;border-collapse:collapse;margin:16px 0;background:#fff}
-th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
-th{background:var(--green-soft);color:var(--green-dark);width:32%}
-tr:nth-child(even) td{background:#fbf8f1}
-td.price{white-space:nowrap;font-weight:700;color:var(--terra);font-size:18px}
-.sample-link{font-weight:700;text-decoration:none;border-bottom:2px solid #e9c46a}
-.sample-link:hover{color:var(--terra);border-bottom-color:var(--terra)}
-.lead{color:var(--sub)}
-.price-note{background:var(--terra-soft);border-left:6px solid var(--terra);padding:16px 20px;margin:20px 0}
-.price-note strong{color:var(--terra);font-size:19px}
-
-/* 流れ */
-ol.flow{list-style:none;padding:0;margin:0;counter-reset:flow}
-ol.flow li{counter-increment:flow;background:#fff;border:1px solid var(--line);padding:16px 20px 16px 72px;position:relative;margin-bottom:12px}
-ol.flow li::before{content:counter(flow);position:absolute;left:18px;top:16px;width:36px;height:36px;background:var(--green);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
-ol.flow strong{color:var(--green-dark);font-size:17px}
-
-/* 質問 */
-dl{margin:0}
-dl dt{font-weight:700;color:var(--green-dark);margin-top:18px;padding-left:34px;position:relative}
-dl dt::before{content:"Q";position:absolute;left:0;top:2px;width:24px;height:24px;background:var(--terra);color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center}
-dl dd{margin:6px 0 0 34px;color:var(--sub);background:#fff;border:1px solid var(--line);padding:12px 16px}
-
-/* 問い合わせ */
-.contact{background:var(--green);color:#eef3ec;padding:28px;margin:8px 0 0}
-.contact p{margin:0 0 14px}
-.contact .btns{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
-.contact a.btn{display:inline-block;background:#e9c46a;color:var(--green-dark);font-weight:700;text-decoration:none;padding:12px 22px}
-.contact a.btn.sub{background:transparent;color:#fff;border:2px solid #fff}
-.contact .mail{font-size:18px;font-weight:700;color:#fff}
-
-footer{background:var(--green-dark);color:#cfdccf;margin-top:0;padding:26px 0 40px;font-size:14px}
-footer p{margin:4px 0}
-
+figcaption{font-size:14px;margin-top:6px}
+ol{padding-left:1.6em}
+ol li{margin-bottom:10px}
+dl dt{font-weight:700;margin-top:20px}
+dl dd{margin:4px 0 0}
+.contact-box{border:1px solid #ccc;padding:20px;margin:16px 0 8px}
+.contact-box p{margin-bottom:10px}
+.mail{font-size:18px;font-weight:700}
+.btn{display:inline-block;border:1px solid #1a5c3f;color:#1a5c3f;text-decoration:none;padding:8px 18px;margin:6px 10px 0 0;background:#fff}
+.btn:hover{background:#1a5c3f;color:#fff}
+footer{border-top:1px solid #ccc;margin-top:56px;padding:20px 0 36px;font-size:14px;color:#555}
+footer p{margin:0 0 4px}
 @media(max-width:600px){
-h1{font-size:26px}
-h2{font-size:22px;margin-top:36px}
-nav a{font-size:13px}
-.hero .wrap{padding-top:32px;padding-bottom:30px}
-th{width:38%}
-td.price{font-size:16px}
-table.price-table tr{display:grid;grid-template-columns:1fr auto}
-table.price-table th{width:auto;border-bottom:none}
-table.price-table td.price{border-bottom:none;text-align:right}
-table.price-table td:last-child{grid-column:1/3;color:var(--sub);font-size:14px;padding-top:0}
-ol.flow li{padding-left:64px}
-.contact{padding:22px 18px}
+h1{font-size:21px}
+h2{font-size:18px}
+nav a{margin-right:12px}
+th,td{padding:8px}
 }
 </style>
 </head>
 <body>
 <header>
 <div class="wrap">
-<div class="logo">りん<span>＠</span>Web制作</div>
+<p class="site-name">りん＠Web制作 <span>個人店向けWebページ制作</span></p>
 <nav>
 <a href="#dekiru">できること</a>
 <a href="#sample">見本</a>
 <a href="#price">料金</a>
-<a href="#flow">流れ</a>
+<a href="#flow">制作の流れ</a>
 <a href="#faq">よくある質問</a>
 <a href="#contact">問い合わせ</a>
 </nav>
 </div>
 </header>
 
-<section class="hero">
-<div class="wrap">
-<span class="kicker">個人店向け Webページ制作</span>
-<h1>商品が多いお店の<em>「選ばせにくい」</em>を、ページで楽にします。</h1>
+<main class="wrap">
+<h1>商品が多いお店向けに、選びやすくするページを作ります</h1>
+<div class="intro">
 <p>個人店向けのWebページを作っています。商品を条件で絞って比べられるページ、質問に答えるとおすすめが出る診断ページ、お店のホームページ、商品やサービスのLP、条件を選ぶと概算が出る料金シミュレーターです。</p>
-<p>公式ホームページにボタンや埋め込みで付ける形でも、単体のページでも作れます。</p>
-<div class="points">
-<span>スマホ対応</span>
-<span>修正2回まで込み</span>
-<span>見本を見てから決められます</span>
+<p>今ある公式ホームページにボタンや埋め込みで付ける形でも、単体のページでも作れます。スマートフォンでも見られる形で納品し、修正は2回まで料金に含みます。</p>
 </div>
-</div>
-</section>
 
-<section class="band">
-<div class="wrap">
-<h2 id="dekiru">できること<small>5種類のページを作ります</small></h2>
-<div class="grid">
-<div class="card">
-<span class="tag">迷うお客さんに</span>
-<h3>商品検索・比較ページ</h3>
-<p>種類・味・サイズ・価格帯などで絞り込み、気になる商品を並べて比べられます。商品点数が多く、お客さんが迷いやすいお店向けです。</p>
-<p class="price">¥8,000〜 <small>（30点）</small></p>
-</div>
-<div class="card">
-<span class="tag">「どれがいい？」に</span>
-<h3>診断ページ</h3>
-<p>いくつかの質問に答えると、おすすめの商品が出るページです。「どれがいいですか」と聞かれることが多いお店向けです。</p>
-<p class="price">¥8,000〜</p>
-</div>
-<div class="card">
-<span class="tag">お店の顔に</span>
-<h3>個人店ホームページ</h3>
+<h2 id="dekiru">できること</h2>
+
+<h3>商品検索・比較ページ（¥8,000〜）</h3>
+<p>種類・味・サイズ・価格帯などで絞り込み、気になる商品を並べて比べられます。商品点数が多く、お客さんが迷いやすいお店向けです。30点までが基本料金で、100点は¥15,000、300点は¥25,000です。</p>
+
+<h3>診断ページ（¥8,000〜）</h3>
+<p>いくつかの質問に答えると、おすすめの商品が出るページです。「どれがいいですか」と聞かれることが多いお店向けです。質問5つ前後、おすすめ15点前後が目安です。</p>
+
+<h3>個人店ホームページ（¥20,000〜）</h3>
 <p>営業時間、場所、メニュー、問い合わせ先を1か所にまとめます。スマートフォン対応、Googleマップ埋め込み、SNSリンク付きです。</p>
-<p class="price">¥20,000〜</p>
-</div>
-<div class="card">
-<span class="tag">1つの商品・サービスに</span>
-<h3>LP（紹介ページ）</h3>
-<p>商品やサービス1つを、料金表とよくある質問付きで紹介する1ページです。</p>
-<p class="price">¥15,000〜</p>
-</div>
-<div class="card">
-<span class="tag">料金が条件で変わるお店に</span>
-<h3>料金シミュレーター</h3>
-<p>間取りや台数などの条件を選ぶと、概算金額と内訳がその場で出るページです。選んだ内容は問い合わせ文面としてコピーできます。</p>
-<p class="price">¥15,000〜</p>
-</div>
-</div>
-</div>
-</section>
 
-<section class="band alt">
-<div class="wrap">
-<h2>動画で見る<small>各30秒</small></h2>
+<h3>LP（紹介ページ）（¥15,000〜）</h3>
+<p>商品やサービス1つを、料金表とよくある質問付きで紹介する1ページです。</p>
+
+<h3>料金シミュレーター（¥15,000〜）</h3>
+<p>間取りや台数などの条件を選ぶと、概算金額と内訳がその場で出るページです。選んだ内容は問い合わせ文面としてコピーできます。</p>
+
+<h2>動画で見る（各30秒）</h2>
 <div class="videos">
 <figure>
 <video controls preload="none" playsinline poster="videos/search-poster.jpg" src="videos/search.mp4"></video>
@@ -197,53 +104,36 @@ ol.flow li{padding-left:64px}
 <figcaption>個人店ホームページの紹介</figcaption>
 </figure>
 </div>
-</div>
-</section>
 
-<section class="band">
-<div class="wrap">
-<h2 id="sample">見本ページ<small>実際に触れます。お店と商品はすべて架空です</small></h2>
+<h2 id="sample">見本ページ</h2>
+<p>実際に触れる見本です。お店と商品はすべて架空です。</p>
 <table>
-<tr><th>商品検索・比較</th><td><a class="sample-link" href="samples/search-coffee/">珈琲豆の検索・比較ページ（架空）</a></td></tr>
-<tr><th>診断</th><td><a class="sample-link" href="samples/shindan-coffee/">珈琲豆えらび診断（架空）</a></td></tr>
-<tr><th>ホームページ</th><td><a class="sample-link" href="samples/homepage-bakery/">ベーカリーのホームページ（架空）</a></td></tr>
-<tr><th>LP</th><td><a class="sample-link" href="samples/lp-cleaning/">住まい清掃のLP（架空）</a></td></tr>
-<tr><th>料金シミュレーター</th><td><a class="sample-link" href="samples/simulator-cleaning/">住まい清掃の料金シミュレーター（架空）</a></td></tr>
+<tr><th>商品検索・比較</th><td><a href="samples/search-coffee/">珈琲豆の検索・比較ページ（架空）</a></td></tr>
+<tr><th>診断</th><td><a href="samples/shindan-coffee/">珈琲豆えらび診断（架空）</a></td></tr>
+<tr><th>ホームページ</th><td><a href="samples/homepage-bakery/">ベーカリーのホームページ（架空）</a></td></tr>
+<tr><th>LP</th><td><a href="samples/lp-cleaning/">住まい清掃のLP（架空）</a></td></tr>
+<tr><th>料金シミュレーター</th><td><a href="samples/simulator-cleaning/">住まい清掃の料金シミュレーター（架空）</a></td></tr>
 </table>
-</div>
-</section>
 
-<section class="band green">
-<div class="wrap">
 <h2 id="price">料金</h2>
-<table class="price-table">
+<table>
 <tr><th>商品検索・比較ページ</th><td class="price">¥8,000〜</td><td>30点まで。100点 ¥15,000、300点 ¥25,000</td></tr>
 <tr><th>診断ページ</th><td class="price">¥8,000〜</td><td>質問5つ前後・おすすめ15点前後</td></tr>
 <tr><th>個人店ホームページ</th><td class="price">¥20,000〜</td><td>メニュー・アクセス・問い合わせ含む</td></tr>
 <tr><th>LP</th><td class="price">¥15,000〜</td><td>1ページ、料金表・よくある質問付き</td></tr>
 <tr><th>料金シミュレーター</th><td class="price">¥15,000〜</td><td>条件選択で概算と内訳を表示、問い合わせ文面コピー付き</td></tr>
 </table>
-<div class="price-note">
-直接ご相談いただいた最初の数店は、検索・比較ページと診断ページを <strong>¥5,000〜</strong> でお受けします。修正は2回まで料金に含みます。サーバーやドメインが必要な場合は、お店名義でご用意いただく形を基本とし、設定の手順はご案内します。
-</div>
-</div>
-</section>
+<p>直接ご相談いただいた最初の数店は、検索・比較ページと診断ページを¥5,000〜でお受けします。修正は2回まで料金に含みます。サーバーやドメインが必要な場合は、お店名義でご用意いただく形を基本とし、設定の手順はご案内します。</p>
 
-<section class="band alt">
-<div class="wrap">
 <h2 id="flow">制作の流れ</h2>
-<ol class="flow">
+<ol>
 <li><strong>相談</strong>：メールで、お店の商品数と困っていることを教えてください。お店の商品で作った見本画像をお見せすることもできます。</li>
 <li><strong>見積もり</strong>：内容と料金、納期を決めます。納期の目安は検索・比較と診断が7日、ホームページが10〜14日、LPが7〜10日です。</li>
 <li><strong>お支払い</strong>：銀行振込、クレジットカード（決済リンク）、PayPay（対面）が使えます。入金確認後に制作を始めます。</li>
 <li><strong>制作・確認</strong>：途中で見本をお見せし、修正は2回まで対応します。</li>
 <li><strong>納品</strong>：ページのファイルをお渡しします。公式ホームページへのボタン設置や埋め込みの方法もご案内します。</li>
 </ol>
-</div>
-</section>
 
-<section class="band">
-<div class="wrap">
 <h2 id="faq">よくある質問</h2>
 <dl>
 <dt>商品の写真は付けられますか？</dt>
@@ -259,27 +149,22 @@ ol.flow li{padding-left:64px}
 <dt>実績はありますか？</dt>
 <dd>まだありません。2026年12月に始めたばかりです。制作にはAIを活用し、仕上げと確認は私が行います。そのため最初の数店は安い価格でお受けし、見本ページで仕上がりを確認してから決めていただける形にしています。</dd>
 </dl>
-</div>
-</section>
 
-<section class="band alt">
-<div class="wrap">
 <h2 id="contact">問い合わせ</h2>
-<div class="contact">
+<div class="contact-box">
 <p>お店の商品数と、困っていることを一言いただければ、できるかどうかと料金の目安をお返しします。</p>
 <p class="mail">rin.aitool.jp@gmail.com</p>
-<div class="btns">
+<p>
 <a class="btn" href="mailto:rin.aitool.jp@gmail.com">メールで相談する</a>
-<a class="btn sub" href="https://coconala.com/users/6348858">Coconala</a>
-<a class="btn sub" href="https://www.instagram.com/rin.web.jp/">Instagram @rin.web.jp</a>
+<a class="btn" href="https://coconala.com/users/6348858">Coconala</a>
+<a class="btn" href="https://www.instagram.com/rin.web.jp/">Instagram @rin.web.jp</a>
+</p>
 </div>
-</div>
-</div>
-</section>
+</main>
 
 <footer>
 <div class="wrap">
-<p>りん＠Web制作／ 個人店向けWebページ制作</p>
+<p>りん＠Web制作／個人店向けWebページ制作</p>
 <p>見本ページのお店・商品はすべて架空です。</p>
 </div>
 </footer>
