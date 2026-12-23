@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひがし窯ベーカリー｜架空市 東坂町のパン屋（架空の店舗・制作サンプル）</title>
+<meta name="description" content="小さなお店向けホームページの制作サンプルです。店名・住所・電話番号はすべて架空です。">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --ink: #2e2722; --sub: #776b61; --line: #ddd5cc; --band: #f6f2ec;
+    --crust: #8a4b1f; --ph: #ece6de;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--ink); background: #fff; line-height: 1.85; font-size: 15px;
+    font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
+  a { color: inherit; }
+  h1, h2, h3, .serif { font-family: "Noto Serif CJK JP", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 600; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+  img { max-width: 100%; }
+
+  .sample-bar { font-size: 12px; color: var(--sub); background: var(--band); border-bottom: 1px solid var(--line); text-align: center; padding: 5px 12px; }
+
+  /* ヘッダー */
+  header { border-bottom: 1px solid var(--line); }
+  .head-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; padding-bottom: 14px; }
+  .logo { text-decoration: none; display: flex; align-items: baseline; gap: 12px; }
+  .logo b { font-family: "Noto Serif CJK JP", "Noto Serif JP", serif; font-size: 25px; letter-spacing: .12em; font-weight: 600; }
+  .logo small { font-size: 12px; color: var(--sub); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; font-size: 14px; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--crust); text-decoration: underline; }
+  .menu-btn { display: none; background: #fff; border: 1px solid var(--ink); padding: 3px 12px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+
+  /* 写真枠 */
+  .ph { background: var(--ph); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 12px; color: #7d7064; font-size: 12px; line-height: 1.6; }
+  .ph b { font-weight: 600; color: #5e534a; display: block; }
+
+  /* トップ */
+  .top { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; border: 1px solid var(--line); margin-top: 24px; }
+  .top .ph { border: 0; border-right: 1px solid var(--line); min-height: 380px; }
+  .board { padding: 20px 22px; }
+  .board h1 { font-size: 21px; line-height: 1.6; margin: 0 0 4px; letter-spacing: .04em; }
+  .board .lead { margin: 0 0 14px; font-size: 14px; color: var(--sub); }
+  .today { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 10px 0; margin-bottom: 12px; }
+  .today .label { font-size: 12px; color: var(--sub); }
+  .today #status { font-size: 16px; font-weight: 600; display: block; }
+  .today #status.closed { color: var(--crust); }
+  .today .hours { font-size: 13px; color: var(--sub); }
+  .bake h2 { font-size: 15px; margin: 0 0 4px; }
+  .bake table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .bake td { border-bottom: 1px dotted #c8bdb1; padding: 4px 2px; vertical-align: top; }
+  .bake td:first-child { width: 3.6em; font-variant-numeric: tabular-nums; }
+  .bake td:last-child { text-align: right; white-space: nowrap; font-size: 12.5px; }
+  .done { color: var(--sub); }
+  .out { color: var(--crust); font-weight: 600; }
+  .bake .upd { font-size: 12px; color: var(--sub); margin: 6px 0 0; }
+
+  section { padding: 54px 0 6px; }
+  h2.sec { font-size: 21px; letter-spacing: .1em; margin: 0 0 18px; display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  h2.sec small { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; font-size: 12px; font-weight: 400; color: var(--sub); letter-spacing: .04em; }
+
+  /* お知らせ */
+  .news-wrap { display: grid; grid-template-columns: 1fr 260px; gap: 34px; align-items: start; }
+  .news { list-style: none; margin: 0; padding: 0; }
+  .news li { display: grid; grid-template-columns: 6.8em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  .news time { color: var(--sub); font-size: 13px; }
+  .tag { font-size: 11.5px; border: 1px solid currentColor; padding: 0 5px; margin-right: 6px; color: var(--crust); white-space: nowrap; }
+  .memo { border: 1px solid var(--ink); padding: 14px 16px; font-size: 13.5px; }
+  .memo h3 { font-size: 15px; margin: 0 0 6px; }
+  .memo p { margin: 0 0 6px; }
+
+  /* 商品 */
+  .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 44px; }
+  .menu-cols h3 { font-size: 16px; margin: 18px 0 2px; letter-spacing: .08em; }
+  .menu-cols h3:first-child { margin-top: 0; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .items li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .items .row { display: flex; justify-content: space-between; gap: 10px; }
+  .items .row span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .items small { display: block; color: var(--sub); font-size: 12.5px; line-height: 1.6; }
+  .items .soldout .row span:first-child { text-decoration: line-through; color: var(--sub); }
+  .items .soldout small::before { content: "本日売り切れ　"; color: var(--crust); font-weight: 600; }
+  .note { color: var(--sub); font-size: 13px; margin: 16px 0 0; }
+  .menu-ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  .menu-ph .ph { aspect-ratio: 4 / 3; }
+
+  /* 店主 */
+  .owner { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+  .owner .ph { aspect-ratio: 3 / 4; }
+  .owner p { margin: 0 0 12px; }
+  .owner .sign { color: var(--sub); font-size: 13.5px; }
+
+  /* アクセス */
+  .access-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+  .info { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .info th, .info td { text-align: left; vertical-align: top; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+  .info th { width: 6.5em; font-weight: 400; color: var(--sub); white-space: nowrap; }
+  .map { margin: 0; border: 1px solid var(--line); }
+  .map svg { display: block; width: 100%; height: auto; }
+  .map figcaption { font-size: 12px; color: var(--sub); padding: 5px 10px; border-top: 1px solid var(--line); }
+
+  /* 問い合わせ */
+  .contact-grid { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: start; }
+  .tel-box { border: 1px solid var(--ink); padding: 16px; }
+  .tel-box .num { font-size: 24px; letter-spacing: .06em; font-family: "Noto Serif CJK JP", "Noto Serif JP", serif; display: block; text-decoration: none; }
+  .tel-box p { font-size: 13px; margin: 6px 0 0; color: var(--sub); }
+  form .f { margin-bottom: 14px; }
+  form label { display: block; font-size: 14px; margin-bottom: 3px; }
+  form .req { font-size: 11.5px; color: var(--crust); margin-left: 6px; }
+  input[type=text], input[type=tel], input[type=email], input[type=date], select, textarea {
+    width: 100%; font: inherit; font-size: 15px; padding: 7px 9px; border: 1px solid #b9aea3; border-radius: 0; background: #fff; color: var(--ink); }
+  textarea { min-height: 120px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--crust); outline-offset: -1px; }
+  .invalid input, .invalid select, .invalid textarea { border-color: var(--crust); }
+  .err { display: none; color: var(--crust); font-size: 12.5px; margin-top: 3px; }
+  .invalid .err { display: block; }
+  .chk { font-size: 14px; display: flex; gap: 8px; align-items: flex-start; }
+  .chk input { margin-top: 6px; }
+  .btn { font: inherit; font-size: 15px; background: var(--crust); color: #fff; border: 1px solid var(--crust); padding: 9px 34px; cursor: pointer; border-radius: 0; }
+  .btn:hover { background: #fff; color: var(--crust); }
+  .form-note { font-size: 12.5px; color: var(--sub); margin: 10px 0 0; }
+  #done { display: none; border: 1px solid var(--ink); padding: 16px 18px; }
+  #done h3 { margin: 0 0 6px; font-size: 16px; }
+  #done p { margin: 0 0 6px; font-size: 14px; }
+
+  footer { margin-top: 64px; border-top: 1px solid var(--ink); padding: 26px 0 20px; font-size: 13.5px; }
+  .foot-in { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  footer .fname { font-family: "Noto Serif CJK JP", "Noto Serif JP", serif; font-size: 18px; letter-spacing: .1em; margin: 0 0 4px; }
+  footer p { margin: 0 0 4px; }
+  .foot-sample { margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--sub); }
+
+  @media (max-width: 760px) {
+    body { font-size: 14.5px; }
+    .head-in { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+    .logo { flex-direction: column; gap: 0; }
+    .logo b { font-size: 21px; }
+    .menu-btn { display: block; }
+    nav { width: 100%; display: none; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+    nav li a { display: block; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+    .top { grid-template-columns: 1fr; margin-top: 14px; }
+    .top .ph { border-right: 0; border-bottom: 1px solid var(--line); min-height: 210px; }
+    .board { padding: 16px 14px; }
+    .board h1 { font-size: 18.5px; }
+    .news-wrap, .menu-cols, .access-grid, .contact-grid, .foot-in { grid-template-columns: 1fr; }
+    .news li { grid-template-columns: 1fr; gap: 0; }
+    .menu-ph { grid-template-columns: 1fr 1fr; }
+    .menu-ph .ph:last-child { display: none; }
+    .owner { grid-template-columns: 1fr; }
+    .owner .ph { aspect-ratio: 16 / 9; }
+    section { padding-top: 42px; }
+    h2.sec { flex-direction: column; gap: 0; font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-bar">これはホームページ制作の見本（架空のサンプル）です。店名・住所・電話番号・商品はすべて架空で、実在のお店とは関係ありません。</div>
+
+<header>
+  <div class="wrap head-in">
+    <a class="logo" href="#top"><b>ひがし窯ベーカリー</b><small>架空市 東坂町のパン屋</small></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav id="gnav" aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#news">お知らせ</a></li>
+        <li><a href="#bread">パンと価格</a></li>
+        <li><a href="#owner">店主より</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="top">
+      <div class="ph"><b>写真差し替え位置（メイン写真）</b>朝7時ごろの店頭。焼きたての食パンが棚に並び、ガラス越しに窯が見える横長の写真が入ります。</div>
+      <div class="board">
+        <h1>朝7時半から、窯の順番で焼いています。</h1>
+        <p class="lead">食パンと、近所の農家さんの野菜を使った惣菜パンの店です。焼き上がりの時間に合わせて来ていただくのがいちばんです。</p>
+        <div class="today">
+          <span class="label">本日の営業</span>
+          <span id="status">確認中…</span>
+          <span class="hours">営業 7:30〜17:00（売り切れ次第終了）／定休 月・火曜</span>
+        </div>
+        <div class="bake">
+          <h2>今日の焼き上がり予定</h2>
+          <table>
+            <tr><td>7:30</td><td>角食パン・山食パン</td><td class="out">売り切れ</td></tr>
+            <tr><td>8:30</td><td>塩バターロール・クロワッサン</td><td class="done">焼き上がり済</td></tr>
+            <tr><td>10:00</td><td>カレーパン・ごぼうとベーコンのフォカッチャ</td><td class="done">焼き上がり済</td></tr>
+            <tr><td>11:30</td><td>あんバター・くるみレーズン</td><td>予定</td></tr>
+            <tr><td>14:00</td><td>角食パン（2回目・8本だけ）</td><td>予定</td></tr>
+          </table>
+          <p class="upd">12月23日 10:40 更新。売り切れは店頭の黒板が先に変わります。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="news">
+    <div class="wrap">
+      <h2 class="sec">お知らせ<small>年末年始の営業もこちらでお知らせします</small></h2>
+      <div class="news-wrap">
+        <ul class="news">
+          <li><time datetime="2026-12-22">2026.12.22</time><div><span class="tag">年末</span>12月30日（水）〜1月5日（火）はお休みです。年内最終営業は29日（火）で、この日は臨時で開けます。</div></li>
+          <li><time datetime="2026-12-20">2026.12.20</time><div><span class="tag">予約</span>シュトーレンの予約は終了しました。店頭分が毎朝3本ほど出ます（なくなったら終わりです）。</div></li>
+          <li><time datetime="2026-12-12">2026.12.12</time><div>角食パンの2回目（14:00）を始めました。朝に買えなかった方はこちらへ。ただし8本だけです。</div></li>
+          <li><time datetime="2026-11-28">2026.11.28</time><div>レジ横の小さい冷蔵ケースで、牛乳（地元・かすみ牧場の瓶）を置き始めました。1本 240円。</div></li>
+          <li><time datetime="2026-11-05">2026.11.05</time><div>駐車場の白線を引き直しました。2台分です。隣のクリーニング店さんの前には停めないでください。</div></li>
+        </ul>
+        <div class="memo">
+          <h3>取り置きについて</h3>
+          <p>前日の16時までにお電話いただければ、食パンだけ取り置きできます（1家族2本まで）。</p>
+          <p>当日の朝のお電話は窯の前にいて出られないことが多いです。ごめんなさい。</p>
+          <p>取り置き分は14時を過ぎると店頭に出します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bread">
+    <div class="wrap">
+      <h2 class="sec">パンと価格<small>価格はすべて税込です。日によって出ないパンがあります</small></h2>
+      <div class="menu-cols">
+        <div>
+          <h3>食パン</h3>
+          <ul class="items">
+            <li><div class="row"><span>角食パン（1斤）</span><span>420円</span></div><small><span class="out">朝の分は売り切れ。14:00 に8本焼きます。</span>7:30／14:00 の2回。耳まで柔らかめ。</small></li>
+            <li><div class="row"><span>山食パン（1.5斤）</span><span>560円</span></div><small>7:30 焼き上がり。トーストすると外がざくっとします。</small></li>
+            <li><div class="row"><span>全粒粉の食パン（1斤）</span><span>480円</span></div><small>土曜だけ。全粒粉3割。</small></li>
+          </ul>
+          <h3>惣菜パン</h3>
+          <ul class="items">
+            <li><div class="row"><span>カレーパン</span><span>260円</span></div><small>揚げずに焼くタイプ。中辛。</small></li>
+            <li><div class="row"><span>ごぼうとベーコンのフォカッチャ</span><span>290円</span></div><small>ごぼうは裏の畑の吉井さんから。</small></li>
+            <li><div class="row"><span>玉ねぎとチーズのパン</span><span>250円</span></div><small>冬の間だけ。</small></li>
+          </ul>
+        </div>
+        <div>
+          <h3>甘いパン</h3>
+          <ul class="items">
+            <li><div class="row"><span>あんバター</span><span>280円</span></div><small>こしあん。バターは冷たいまま挟みます。</small></li>
+            <li class="soldout"><div class="row"><span>くるみレーズン（ハーフ）</span><span>180円</span></div><small>11:30 の回は通常サイズ 330円のみになります。</small></li>
+            <li><div class="row"><span>シュトーレン（小）</span><span>1,600円</span></div><small>12月だけ。店頭分は毎朝3本ほど。</small></li>
+          </ul>
+          <h3>小さいパン</h3>
+          <ul class="items">
+            <li><div class="row"><span>塩バターロール</span><span>140円</span></div><small>いちばん数が出ます。10時ごろまでは大体あります。</small></li>
+            <li><div class="row"><span>クロワッサン</span><span>230円</span></div><small>平日のみ。</small></li>
+            <li><div class="row"><span>こども用のミニあんぱん</span><span>110円</span></div><small>小学生以下のお子さんがいるときにどうぞ。</small></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">お支払いは現金と交通系ICカードです。袋は紙袋を無料でお付けしています。食パンのスライスは 8枚・6枚・5枚・4枚 から選べます（焼き上がり1時間後から）。</p>
+      <div class="menu-ph">
+        <div class="ph"><b>写真差し替え位置</b>角食パンの断面。切ったところが見える写真。</div>
+        <div class="ph"><b>写真差し替え位置</b>惣菜パンの棚。トレーに並んだ状態を斜め上から。</div>
+        <div class="ph"><b>写真差し替え位置</b>店頭の黒板（売り切れ表示のある日のもの）。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="owner">
+    <div class="wrap">
+      <h2 class="sec">店主より</h2>
+      <div class="owner">
+        <div class="ph"><b>写真差し替え位置</b>窯の前で生地を扱う店主の手元（顔は写さなくても可）。</div>
+        <div>
+          <p>朝3時に起きて、4時から仕込みをしています。と書くと大変そうに見えますが、夜は8時に寝ているので、そこまででもないです。</p>
+          <p>窯が1台しかないので、全部のパンを一度には焼けません。だから焼き上がりの時間を上に書いています。カレーパンが欲しい方が7時半に来ても、まだ生地のままです。申し訳ないです。</p>
+          <p>角食パンは、耳を残さず食べてもらえるように柔らかめにしています。子どもが耳を残すのを見て、自分の店ではそうしようと決めました。うちの子は今でも残しますが。</p>
+          <p class="sign">ひがし窯ベーカリー　店主 東（あずま）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div class="wrap">
+      <h2 class="sec">アクセス・店舗情報</h2>
+      <div class="access-grid">
+        <table class="info">
+          <tr><th>住所</th><td>〒000-0000<br>架空県架空市東坂町 1-2-3</td></tr>
+          <tr><th>営業時間</th><td>7:30〜17:00<br>売り切れ次第終了。15時台に閉めることもあります。</td></tr>
+          <tr><th>定休日</th><td>月曜・火曜<br>年末年始 12月30日〜1月5日（12月29日は臨時営業）</td></tr>
+          <tr><th>駐車場</th><td>店の前に2台（白線の内側）。満車のときは、坂の下の東坂町コインパーキングをご利用ください。隣のクリーニング店さんの駐車場には停めないでください。</td></tr>
+          <tr><th>電車・バス</th><td>架空鉄道「東坂駅」から徒歩8分。市営バス「東坂町二丁目」下車すぐ。</td></tr>
+          <tr><th>電話</th><td>000-000-0000（受付 13:00〜16:00）</td></tr>
+        </table>
+        <figure class="map">
+          <svg viewBox="0 0 440 300" role="img" aria-label="東坂駅からお店までの略地図">
+            <rect x="0" y="0" width="440" height="300" fill="#fff"/>
+            <g fill="none" stroke="#2e2722" stroke-width="1">
+              <line x1="0" y1="230" x2="440" y2="230"/>
+              <line x1="0" y1="236" x2="440" y2="236"/>
+              <line x1="90" y1="0" x2="90" y2="300"/>
+              <line x1="96" y1="0" x2="96" y2="300"/>
+              <line x1="96" y1="120" x2="440" y2="120"/>
+              <line x1="96" y1="126" x2="440" y2="126"/>
+              <path d="M300 126 L300 230" stroke-dasharray="4 3"/>
+              <rect x="40" y="245" width="70" height="30"/>
+              <rect x="230" y="80" width="56" height="32"/>
+              <rect x="320" y="80" width="54" height="32"/>
+              <rect x="176" y="140" width="60" height="32"/>
+            </g>
+            <rect x="320" y="80" width="54" height="32" fill="#8a4b1f"/>
+            <g font-size="12" fill="#2e2722" font-family="sans-serif">
+              <text x="48" y="265">東坂駅</text>
+              <text x="236" y="100" font-size="10.5">クリーニング</text>
+              <text x="327" y="100" fill="#fff" font-size="11.5">当店</text>
+              <text x="180" y="160" font-size="10.5">コインP</text>
+              <text x="306" y="182" font-size="10.5">坂道（上り）</text>
+              <text x="104" y="114" font-size="10.5">東坂通り</text>
+              <text x="330" y="74" font-size="10.5">P 2台</text>
+              <text x="104" y="224" font-size="10.5">駅前通り</text>
+            </g>
+          </svg>
+          <figcaption>略地図です（縮尺は正確ではありません）。駅を出て駅前通りを右へ、2本目の角を左に上ると左手です。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="sec">お問い合わせ<small>取り置きは電話のみで承ります</small></h2>
+      <div class="contact-grid">
+        <div class="tel-box">
+          <span>お電話</span>
+          <a class="num" href="tel:000-000-0000">000-000-0000</a>
+          <p>13:00〜16:00 にお願いします。朝は窯の前にいて出られないことが多いです。</p>
+        </div>
+        <div>
+          <form id="form" novalidate>
+            <div class="f"><label for="name">お名前<span class="req">必須</span></label><input type="text" id="name" name="name" autocomplete="name"><p class="err">お名前を入力してください。</p></div>
+            <div class="f"><label for="tel">電話番号<span class="req">必須</span></label><input type="tel" id="tel" name="tel" inputmode="tel" placeholder="例）000-000-0000"><p class="err">電話番号を数字とハイフンで入力してください（10〜11桁）。</p></div>
+            <div class="f"><label for="kind">お問い合わせの種類<span class="req">必須</span></label>
+              <select id="kind" name="kind"><option value="">選んでください</option><option>まとめ買い（20個以上）の相談</option><option>アレルギー・原材料について</option><option>その他</option></select><p class="err">種類を選んでください。</p></div>
+            <div class="f"><label for="msg">内容<span class="req">必須</span></label><textarea id="msg" name="msg" placeholder="まとめ買いの場合は、受け取りたい日と個数をお書きください"></textarea><p class="err">内容を10文字以上で入力してください。</p></div>
+            <div class="f"><label class="chk"><input type="checkbox" id="agree"> 返信は2〜3日後になること、当日の取り置きはできないことを確認しました</label><p class="err">確認のチェックを入れてください。</p></div>
+            <button class="btn" type="submit">内容を確認して送る</button>
+            <p class="form-note">これは見本のフォームです。送信ボタンを押しても、入力内容はどこにも送られず、完了表示が出るだけです。</p>
+          </form>
+          <div id="done" role="status" tabindex="-1">
+            <h3>送信完了（見本の表示です）</h3>
+            <p>実際にはどこにも送信されていません。本番のホームページでは、ここでお店にメールが届く仕組みにします。</p>
+            <p><a href="#contact" id="again">もう一度入力する</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="fname">ひがし窯ベーカリー</p>
+        <p>〒000-0000 架空県架空市東坂町 1-2-3</p>
+        <p>電話 000-000-0000（13:00〜16:00）</p>
+      </div>
+      <div>
+        <p>営業 7:30〜17:00（売り切れ次第終了）</p>
+        <p>定休 月曜・火曜／年末年始</p>
+        <p>駐車場 店の前に2台</p>
+      </div>
+    </div>
+    <p class="foot-sample">このページはホームページ制作の見本として作った架空のサンプルです。店名・住所・電話番号・商品・お知らせはすべて架空で、実在のお店・人物とは関係ありません。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // メニュー開閉（スマホ）
+  var btn = document.querySelector(".menu-btn"), nav = document.getElementById("gnav");
+  btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "閉じる" : "メニュー";
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && nav.classList.contains("open")) btn.click();
+  });
+
+  // 本日の営業状況（定休：月・火、年末年始、臨時営業日）
+  var OPEN = 7 * 60 + 30, CLOSE = 17 * 60;
+  var holidays = ["2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-04","2027-01-05"];
+  var specialOpen = ["2026-12-29"];
+  var wd = ["日","月","火","水","木","金","土"];
+  function key(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function isOpenDay(d) {
+    var k = key(d);
+    if (specialOpen.indexOf(k) >= 0) return true;
+    if (holidays.indexOf(k) >= 0) return false;
+    return d.getDay() !== 1 && d.getDay() !== 2;
+  }
+  function label(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日（" + wd[d.getDay()] + "）"; }
+  function nextOpen(d) { var n = new Date(d); for (var i = 0; i < 30; i++) { n.setDate(n.getDate() + 1); if (isOpenDay(n)) return n; } return n; }
+  var now = new Date(), min = now.getHours() * 60 + now.getMinutes(), el = document.getElementById("status"), t;
+  if (!isOpenDay(now)) { t = "本日 " + label(now) + " はお休みです。次は " + label(nextOpen(now)) + " 7:30 から"; el.className = "closed"; }
+  else if (min < OPEN) t = "本日 " + label(now) + " は 7:30 開店です";
+  else if (min < CLOSE) t = "本日 " + label(now) + " 営業中（17:00まで）";
+  else { t = "本日の営業は終了しました。次は " + label(nextOpen(now)) + " 7:30 から"; el.className = "closed"; }
+  el.textContent = t;
+
+  // フォームの入力チェック（送信はしない）
+  var form = document.getElementById("form"), done = document.getElementById("done");
+  var rules = {
+    name: function (v) { return v.trim().length > 0; },
+    tel: function (v) { var d = v.replace(/[-\s]/g, ""); return /^[0-9\-\s]+$/.test(v) && /^\d{10,11}$/.test(d); },
+    kind: function (v) { return v !== ""; },
+    msg: function (v) { return v.trim().length >= 10; }
+  };
+  function check(id) {
+    var f = document.getElementById(id), ok = id === "agree" ? f.checked : rules[id](f.value);
+    f.closest(".f").classList.toggle("invalid", !ok);
+    f.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
+  var ids = ["name", "tel", "kind", "msg", "agree"];
+  ids.forEach(function (id) {
+    document.getElementById(id).addEventListener("change", function () { if (this.closest(".f").classList.contains("invalid")) check(id); });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var first = null;
+    ids.forEach(function (id) { if (!check(id) && !first) first = id; });
+    if (first) { document.getElementById(first).focus(); return; }
+    form.style.display = "none"; done.style.display = "block"; done.focus();
+  });
+  document.getElementById("again").addEventListener("click", function (e) {
+    e.preventDefault(); form.reset(); done.style.display = "none"; form.style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
