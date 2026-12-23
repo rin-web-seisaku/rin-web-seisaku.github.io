@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハウスクリーニング しらかば住まい清掃（架空サンプル）</title>
+<meta name="description" content="制作サンプル用の架空のハウスクリーニング業者のページです。掲載の会社名・住所・電話番号・料金はすべて架空です。">
+<meta name="robots" content="noindex">
+<style>
+:root{--ac:#6a4a2c;--ink:#222;--mute:#5b5852;--line:#d5d2ca;--sub:#f5f4ef;--err:#a8261c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif;font-size:16px;line-height:1.85;overflow-wrap:anywhere}
+h1,h2,h3,.logo,.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif CJK JP","Noto Serif JP",serif;font-weight:600;line-height:1.5;letter-spacing:.02em}
+a{color:var(--ac)}
+img,svg{max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.sample-bar{background:var(--sub);border-bottom:1px solid var(--line);font-size:13px;line-height:1.6;padding:7px 0}
+.sample-bar strong{border:1px solid var(--ink);padding:0 5px;margin-right:6px;font-weight:600}
+header.site{border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:block;color:var(--ink);text-decoration:none;font-size:22px;margin:0}
+.logo small{display:block;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP",sans-serif;font-weight:400;font-size:12px;color:var(--mute);letter-spacing:0}
+.head-tel{font-size:13px;color:var(--mute);text-align:right;line-height:1.5}
+.head-tel b{display:block;font-size:18px;color:var(--ink);letter-spacing:.04em}
+.menu-btn{display:none;font:inherit;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:6px 12px;cursor:pointer}
+nav.gnav{border-top:1px solid var(--line)}
+nav.gnav ul{list-style:none;margin:0 auto;padding:0 20px;max-width:1060px;display:flex;flex-wrap:wrap}
+nav.gnav li{border-right:1px solid var(--line)}
+nav.gnav li:first-child{border-left:1px solid var(--line)}
+nav.gnav a{display:block;padding:9px 16px;color:var(--ink);text-decoration:none;font-size:14px}
+nav.gnav a:hover{text-decoration:underline}
+section{padding:60px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:26px}
+.sec-head .no{font-size:13px;color:var(--mute);font-family:"Noto Serif CJK JP","Yu Mincho",serif}
+h2{font-size:26px;margin:0}
+h3{font-size:18px;margin:0 0 10px}
+p{margin:0 0 1em}
+.lead{color:var(--mute);margin-top:-8px}
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:34px;margin:0 0 18px}
+.hero .tag{display:inline-block;border:1px solid var(--ac);color:var(--ac);font-size:13px;padding:1px 8px;margin-bottom:14px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ph{position:relative;border:1px solid var(--line);background:#f2f1ec;aspect-ratio:4/3;overflow:hidden}
+.ph.wide{aspect-ratio:16/7}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph line{stroke:#d9d6ce;stroke-width:1;vector-effect:non-scaling-stroke}
+.ph span{position:absolute;left:0;bottom:0;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);font-size:12px;line-height:1.5;padding:4px 9px;color:var(--mute)}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:1px solid var(--ac);border-radius:2px;padding:12px 26px;font:inherit;font-size:15px;line-height:1.5;text-decoration:none;cursor:pointer}
+.btn:hover{background:#51381f}
+.btn.line{background:#fff;color:var(--ac)}
+.btn.line:hover{background:var(--sub)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-top:28px}
+.facts div{padding:12px 16px;border-right:1px solid var(--line);font-size:14px}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{border:1px solid var(--line);padding:18px 20px}
+.box h3{border-bottom:1px solid var(--line);padding-bottom:8px}
+.box.inc h3::before{content:"含む";font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;font-size:12px;font-weight:400;border:1px solid var(--ac);color:var(--ac);padding:0 5px;margin-right:8px;vertical-align:2px}
+.box.exc h3::before{content:"別料金";font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;font-size:12px;font-weight:400;border:1px solid var(--ink);padding:0 5px;margin-right:8px;vertical-align:2px}
+ul.list{margin:0;padding-left:1.25em}
+ul.list li{margin-bottom:4px}
+.formula{border:1px solid var(--ink);padding:16px 20px;margin-bottom:24px;font-size:17px}
+.formula .plus{color:var(--mute);margin:0 8px}
+.table-title{font-size:16px;margin:28px 0 10px}
+table.price{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.price th,.price td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.price thead th{background:var(--sub);font-weight:600}
+.price td.yen{text-align:right}
+.price .c-yen{width:9.5em}
+.small{font-size:13px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:4em 1fr;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
+.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:"Noto Serif CJK JP","Yu Mincho",serif;font-size:22px;color:var(--ac)}
+.steps h3{margin-bottom:4px;font-size:17px}
+.steps p{margin:0}
+.news{margin:0;border-top:1px solid var(--line)}
+.news div{display:grid;grid-template-columns:8em 1fr;gap:16px;border-bottom:1px solid var(--line);padding:12px 0}
+.news dt{color:var(--mute);font-size:14px}
+.news dd{margin:0}
+.voice{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start}
+.voice .ph{aspect-ratio:3/4}
+.voice .sign{text-align:right;margin-top:16px}
+.faq dt{font-weight:600;border-top:1px solid var(--line);padding-top:12px}
+.faq dt::before{content:"問　";color:var(--ac)}
+.faq dd{margin:4px 0 14px;padding-left:2em}
+.faq dd::before{content:"答　";margin-left:-2em;color:var(--mute)}
+/* form */
+.form-wrap{max-width:760px}
+.note-send{border:1px solid var(--ink);padding:12px 16px;font-size:14px;margin-bottom:24px}
+.note-send b{display:block}
+.field{margin-bottom:22px;border:0;padding:0;min-width:0}
+.field > label,.field > legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
+.req,.opt{display:inline-block;font-size:12px;font-weight:400;line-height:1.5;padding:0 5px;margin-left:8px;vertical-align:1px}
+.req{border:1px solid var(--err);color:var(--err)}
+.opt{border:1px solid var(--line);color:var(--mute)}
+.hint{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:2px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{display:block;width:100%;max-width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #8f8b83;border-radius:2px;padding:9px 10px}
+textarea{min-height:120px;resize:vertical}
+.choices{display:flex;flex-wrap:wrap;gap:6px 22px}
+.choices label{display:inline-flex;align-items:center;gap:6px;font-weight:400}
+.choices input{width:18px;height:18px;margin:0;accent-color:var(--ac)}
+.is-error input[type=text],.is-error input[type=email],.is-error input[type=tel],.is-error input[type=date],.is-error input[type=number],.is-error select,.is-error textarea{border-color:var(--err);background:#fdf7f6}
+.err{color:var(--err);font-size:14px;margin-top:4px}
+.err:empty{display:none}
+#errSummary{border:1px solid var(--err);padding:12px 16px;margin-bottom:24px;color:var(--err)}
+#errSummary p{margin:0 0 4px;font-weight:600}
+#errSummary ul{margin:0;padding-left:1.2em}
+#errSummary a{color:var(--err)}
+.form-foot{border-top:1px solid var(--line);padding-top:20px}
+#done{border:1px solid var(--ac);padding:24px}
+#done h3{color:var(--ac)}
+/* footer */
+footer.site{padding:36px 0 28px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.foot-grid dl{margin:0;display:grid;grid-template-columns:6em 1fr;gap:2px 12px}
+.foot-grid dd{margin:0}
+.foot-nav{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot-sample{border:1px solid var(--ink);padding:10px 14px;margin-top:24px;font-size:13px;line-height:1.7}
+.copy{margin-top:16px;font-size:12px;color:var(--mute)}
+@media (max-width:860px){
+  .hero-grid,.cols2,.voice,.foot-grid{grid-template-columns:1fr}
+  .cols3{grid-template-columns:1fr}
+  .voice .ph{max-width:220px;aspect-ratio:4/3}
+}
+@media (max-width:720px){
+  body{font-size:15px}
+  .head{flex-wrap:wrap}
+  .head-tel{display:none}
+  .menu-btn{display:block}
+  nav.gnav{display:none}
+  nav.gnav.open{display:block}
+  nav.gnav ul{flex-direction:column;padding:0}
+  nav.gnav li,nav.gnav li:first-child{border:0;border-bottom:1px solid var(--line)}
+  nav.gnav a{padding:12px 20px}
+  section{padding:42px 0}
+  .hero{padding:28px 0 40px}
+  .hero h1{font-size:25px}
+  h2{font-size:21px}
+  .facts{grid-template-columns:1fr}
+  .facts div{border-right:0;border-bottom:1px solid var(--line)}
+  .facts div:last-child{border-bottom:0}
+  .price th,.price td{padding:8px 8px;font-size:14px}
+  .price .c-yen{width:7.2em}
+  .steps li{grid-template-columns:2.6em 1fr;gap:10px}
+  .news div{grid-template-columns:1fr;gap:0}
+  .btn{width:100%;text-align:center}
+  .foot-grid dl{grid-template-columns:5em 1fr}
+}
+.menu-list{border-top:1px solid var(--line)}
+.menu-item{display:grid;grid-template-columns:200px 1fr 10em;gap:24px;border-bottom:1px solid var(--line);padding:20px 0;align-items:start}
+.menu-item .ph{aspect-ratio:4/3}
+.menu-item h3{margin-bottom:6px}
+.menu-item .yen-big{font-size:20px;font-family:"Noto Serif CJK JP","Yu Mincho",serif;text-align:right;margin:0}
+.menu-item .yen-big small{display:block;font-size:13px;font-family:"Noto Sans CJK JP","Yu Gothic",sans-serif;color:var(--mute)}
+.menu-item dl{margin:0;display:grid;grid-template-columns:6.5em 1fr;gap:4px 12px;font-size:14px}
+.menu-item dt{color:var(--mute)}
+.menu-item dd{margin:0}
+@media (max-width:860px){
+  .menu-item{grid-template-columns:1fr;gap:12px}
+  .menu-item .ph{max-width:320px}
+  .menu-item .yen-big{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div class="sample-bar" id="top">
+  <div class="wrap"><strong>架空サンプル</strong>このページはWebページ制作の見本です。会社名・住所・電話番号・料金・お知らせの内容はすべて架空で、実在の事業者とは関係ありません。</div>
+</div>
+
+<header class="site">
+  <div class="wrap head">
+    <a class="logo" href="#top">しらかば住まい清掃<small>ハウスクリーニング（架空の事業者）</small></a>
+    <div class="head-tel">電話受付 9:00〜17:00（水曜休）<b>000-000-0000</b></div>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+  </div>
+  <nav class="gnav" id="gnav" aria-label="ページ内メニュー">
+    <ul>
+      <li><a href="#menu">作業範囲</a></li>
+      <li><a href="#price">料金表</a></li>
+      <li><a href="#ng">できないこと</a></li>
+      <li><a href="#flow">作業の流れ</a></li>
+      <li><a href="#news">お知らせ</a></li>
+      <li><a href="#apply-sec">作業の申し込み</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">白樺市・緑川町（いずれも架空）</span>
+      <h1>エアコンと水回りの掃除を、<br>作業する範囲を決めてから<br>お引き受けします。</h1>
+      <p>エアコン・キッチン・浴室・トイレ・洗面所のクリーニングを行っています。メニューごとに「どこまで掃除するか」と「できないこと」をこのページに載せています。作業前に現地で汚れの状態を一緒に確認し、落としきれない可能性がある箇所はその場でお伝えします。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#apply-sec">作業を申し込む</a>
+        <a class="btn line" href="#menu">作業範囲を見る</a>
+      </div>
+      <div class="facts">
+        <div><b>作業人数</b>1〜2名</div>
+        <div><b>作業時間</b>1か所 1.5〜3時間</div>
+        <div><b>定休日</b>水曜・年末年始</div>
+      </div>
+    </div>
+    <div class="ph" role="img" aria-label="写真枠：浴室の清掃作業">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>
+      <span>写真枠　浴室の清掃作業（差し替え用）</span>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>メニューと作業範囲</h2></div>
+    <p class="lead">各メニューで掃除する箇所と、作業時間の目安です。ここに書いていない箇所は作業に含まれません。</p>
+    <div class="menu-list">
+      <div class="menu-item">
+        <div class="ph" role="img" aria-label="写真枠：エアコンの分解洗浄"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>写真枠　エアコン</span></div>
+        <div>
+          <h3>エアコン（壁掛け形）</h3>
+          <dl>
+            <dt>作業範囲</dt><dd>前面パネル・フィルター・ルーバーの取り外し洗浄、熱交換器（フィン）と送風ファンの高圧洗浄、本体外側の拭き掃除</dd>
+            <dt>作業時間</dt><dd>1台 約1.5〜2時間</dd>
+            <dt>対象外</dt><dd>室外機（別料金）、天井埋め込み形・床置き形</dd>
+          </dl>
+        </div>
+        <p class="yen-big">12,100円<small>1台・税込</small></p>
+      </div>
+      <div class="menu-item">
+        <div class="ph" role="img" aria-label="写真枠：レンジフードの清掃"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>写真枠　キッチン</span></div>
+        <div>
+          <h3>キッチン</h3>
+          <dl>
+            <dt>作業範囲</dt><dd>レンジフード（ファン・整流板・フィルター）、コンロ周り（五徳・天板）、シンクと水栓、コンロ横の壁面、調理台の天板</dd>
+            <dt>作業時間</dt><dd>約2.5〜3時間</dd>
+            <dt>対象外</dt><dd>吊り戸棚・引き出しの中、食器洗い乾燥機の内部、換気扇のダクト内部</dd>
+          </dl>
+        </div>
+        <p class="yen-big">19,800円<small>税込</small></p>
+      </div>
+      <div class="menu-item">
+        <div class="ph" role="img" aria-label="写真枠：浴室の清掃"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>写真枠　浴室</span></div>
+        <div>
+          <h3>浴室</h3>
+          <dl>
+            <dt>作業範囲</dt><dd>浴槽、壁、床、天井、鏡、水栓とシャワーヘッド、排水口、ドア、換気扇のカバー</dd>
+            <dt>作業時間</dt><dd>約2〜2.5時間</dd>
+            <dt>対象外</dt><dd>浴槽のエプロン内部（別料金）、追い焚き配管の内部、換気扇のモーター内部</dd>
+          </dl>
+        </div>
+        <p class="yen-big">16,500円<small>税込</small></p>
+      </div>
+      <div class="menu-item">
+        <div class="ph" role="img" aria-label="写真枠：トイレの清掃"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>写真枠　トイレ・洗面所</span></div>
+        <div>
+          <h3>トイレ／洗面所</h3>
+          <dl>
+            <dt>作業範囲</dt><dd>トイレ：便器の内側と外側、便座、タンクの外側、床、壁の腰の高さまで。洗面所：洗面ボウル、水栓、鏡、洗面台の扉の外側、床</dd>
+            <dt>作業時間</dt><dd>各 約1〜1.5時間</dd>
+            <dt>対象外</dt><dd>タンクの内部、温水洗浄便座の分解、洗濯機の下と洗濯槽</dd>
+          </dl>
+        </div>
+        <p class="yen-big">各 8,800円<small>税込</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>料金表</h2></div>
+    <p class="lead">表示はすべて税込です（架空の料金です）。</p>
+
+    <h3 class="table-title">メニュー料金</h3>
+    <table class="price">
+      <thead><tr><th>メニュー</th><th class="c-yen">料金（税込）</th></tr></thead>
+      <tbody>
+        <tr><td>エアコン（壁掛け形・お掃除機能なし）1台</td><td class="yen">12,100円</td></tr>
+        <tr><td>エアコン（壁掛け形・お掃除機能付き）1台</td><td class="yen">22,000円</td></tr>
+        <tr><td>キッチン</td><td class="yen">19,800円</td></tr>
+        <tr><td>浴室</td><td class="yen">16,500円</td></tr>
+        <tr><td>トイレ</td><td class="yen">8,800円</td></tr>
+        <tr><td>洗面所</td><td class="yen">8,800円</td></tr>
+        <tr><td>水回り3か所（キッチン・浴室・トイレ）</td><td class="yen">41,800円</td></tr>
+      </tbody>
+    </table>
+    <p class="small">水回り3か所は、各メニューを別々に申し込む場合（45,100円）より3,300円低い料金です。</p>
+
+    <h3 class="table-title">オプション（別料金）</h3>
+    <table class="price">
+      <thead><tr><th>項目</th><th class="c-yen">料金（税込）</th></tr></thead>
+      <tbody>
+        <tr><td>エアコン室外機の洗浄 1台</td><td class="yen">4,400円</td></tr>
+        <tr><td>浴槽エプロン内部の洗浄</td><td class="yen">5,500円</td></tr>
+        <tr><td>浴室の防カビ剤の塗布</td><td class="yen">3,300円</td></tr>
+      </tbody>
+    </table>
+    <p class="small">防カビ剤は塗布後のカビの発生を抑えるためのもので、効き目の続く期間は換気やお手入れの状況によって変わります。</p>
+
+    <div class="cols2" style="margin-top:28px">
+      <div class="box inc">
+        <h3>料金に含まれるもの</h3>
+        <ul class="list">
+          <li>出張費（白樺市・緑川町内）</li>
+          <li>作業に使う洗剤・道具</li>
+          <li>床や家具の養生</li>
+          <li>作業前と作業後の確認（汚れの状態を一緒に見ます）</li>
+        </ul>
+      </div>
+      <div class="box exc">
+        <h3>別料金になるもの</h3>
+        <ul class="list">
+          <li>上のオプション</li>
+          <li>敷地内に駐車できない場合のコインパーキング代（実費）</li>
+          <li>対応地域外への出張：距離に応じて見積もり</li>
+          <li>脚立の2段目以上が必要な高所のエアコン：1台 2,200円</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ng">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">03</span><h2>できないこと・ご了承いただきたいこと</h2></div>
+    <div class="cols2">
+      <div class="box">
+        <h3>お引き受けできない作業</h3>
+        <ul class="list">
+          <li>天井埋め込み形・床置き形・業務用のエアコン</li>
+          <li>家具・家電の移動（20kgを超えるもの）</li>
+          <li>脚立で届かない高所、外壁、屋根、ベランダの手すりの外側</li>
+          <li>設備の修理、部品の交換、取り付けや取り外し</li>
+          <li>害虫の駆除、ごみの片付けを伴う清掃</li>
+          <li>店舗・事務所の清掃</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>汚れについて</h3>
+        <ul class="list">
+          <li>素材の傷、サビ、変色、塗装のはがれは清掃では元に戻りません。</li>
+          <li>素材の内部まで入り込んだカビや水あかは、落としきれない場合があります。</li>
+          <li>素材を傷めるおそれがある箇所は、強い洗剤や研磨を使わずに作業します。そのため汚れが残ることがあります。</li>
+          <li>落としきれない可能性がある箇所は、作業前の確認のときにお伝えします。</li>
+        </ul>
+        <h3 style="margin-top:20px">作業の日にお願いすること</h3>
+        <ul class="list">
+          <li>水道と電気をお借りします。</li>
+          <li>作業する場所の周りの小物は、事前に片付けておいてください。</li>
+          <li>作業開始と終了のときに立ち会いをお願いします。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">04</span><h2>作業の流れ</h2></div>
+    <ol class="steps">
+      <li><div><h3>申し込み</h3><p>下のフォームか電話でお申し込みください。メニューと希望日をお聞きします。</p></div></li>
+      <li><div><h3>日程と金額の確認</h3><p>担当者から連絡し、作業日と料金をお伝えします。エアコンは型番が分かると、お掃除機能の有無を事前に確認できます。</p></div></li>
+      <li><div><h3>作業前の確認</h3><p>当日、汚れの状態と作業範囲を一緒に確認します。落としきれない可能性がある箇所もこのときにお伝えします。</p></div></li>
+      <li><div><h3>作業</h3><p>養生をしてから作業します。作業中は別の部屋でお過ごしいただけます。</p></div></li>
+      <li><div><h3>作業後の確認・お支払い</h3><p>仕上がりを一緒に確認し、気になる箇所があればその場で対応します。お支払いは現金または振込です。</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="voice">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">05</span><h2>事業者の言葉</h2></div>
+    <div class="voice">
+      <div class="ph" role="img" aria-label="写真枠：代表者の写真">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg>
+        <span>写真枠　代表者</span>
+      </div>
+      <div>
+        <p>ハウスクリーニングでは、「思っていたところまで掃除してもらえなかった」という行き違いが起きやすいと感じています。そのため、メニューごとに作業する箇所と、しない箇所をはっきり書くようにしました。</p>
+        <p>長年の汚れや素材の傷みは、掃除で取れるものと取れないものがあります。作業の前に一緒に確かめ、できることとできないことをその場でお話しします。そのうえで、ご自宅の設備を傷めない方法で作業します。</p>
+        <p class="sign serif">しらかば住まい清掃　代表　白樺 浩二（架空の人物）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">06</span><h2>よくある質問</h2></div>
+    <dl class="faq">
+      <dt>留守の間に作業してもらえますか。</dt>
+      <dd>作業前と作業後の確認のため、開始と終了のときは立ち会いをお願いしています。作業中は外出していただいても構いません。</dd>
+      <dt>使う洗剤を教えてもらえますか。</dt>
+      <dd>当日、使用する洗剤の種類をお伝えします。お子さまやペットがいるご家庭は、申し込みのときにお知らせください。</dd>
+      <dt>雨の日でもエアコンの作業はできますか。</dt>
+      <dd>室内機の作業はできます。室外機の洗浄は、強い雨の場合は日を改めることがあります。</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">07</span><h2>お知らせ</h2></div>
+    <dl class="news">
+      <div><dt><time datetime="2026-12-15">2026年12月15日</time></dt><dd>年末年始の休業について：12月28日から1月5日までお休みします。期間中のフォームのお申し込みには1月6日から順にご連絡します。</dd></div>
+      <div><dt><time datetime="2026-11-25">2026年11月25日</time></dt><dd>浴槽エプロン内部の洗浄をオプションに加えました。料金は料金表をご覧ください。</dd></div>
+      <div><dt><time datetime="2026-10-30">2026年10月30日</time></dt><dd>緑川町（架空）を対応地域に加えました。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="apply-sec">
+  <div class="wrap form-wrap">
+    <div class="sec-head"><span class="no">08</span><h2>作業の申し込み</h2></div>
+    <div class="note-send" role="note"><b>このフォームはサンプルです。入力した内容は送信されません。</b>「確認して申し込む」を押すと入力チェックを行い、問題がなければ完了表示に切り替わるだけです。予約は確定せず、料金も発生しません。個人情報は入力しないでください。</div>
+
+    <form id="apply" novalidate>
+      <div id="errSummary" tabindex="-1" hidden></div>
+
+      <div class="field" id="f-name" data-label="お名前" data-req>
+        <label for="name">お名前<span class="req">必須</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="40" placeholder="例：架空 一郎">
+        <div class="err" aria-live="polite"></div>
+      </div>
+      <div class="field" id="f-tel" data-label="電話番号" data-req data-check="tel">
+        <label for="tel">電話番号<span class="req">必須</span><span class="hint">日程の確認に使います</span></label>
+        <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="15" placeholder="例：000-000-0000">
+        <div class="err" aria-live="polite"></div>
+      </div>
+      <div class="field" id="f-email" data-label="メールアドレス" data-req data-check="email">
+        <label for="email">メールアドレス<span class="req">必須</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" maxlength="100" placeholder="例：sample@example.com">
+        <div class="err" aria-live="polite"></div>
+      </div>
+      <div class="field" id="f-area" data-label="作業先の地域" data-req>
+        <label for="area">作業先の地域<span class="req">必須</span></label>
+        <select id="area" name="area">
+          <option value="">選択してください</option>
+          <option>白樺市</option><option>緑川町</option><option>その他（地域外）</option>
+        </select>
+        <div class="err" aria-live="polite"></div>
+      </div>
+      <fieldset class="field" id="f-menu" data-label="メニュー" data-check="group" data-msg="メニューを1つ以上選んでください。">
+        <legend>メニュー<span class="req">必須</span><span class="hint">複数選べます</span></legend>
+        <div class="choices">
+          <label><input type="checkbox" name="menu" value="エアコン">エアコン</label>
+          <label><input type="checkbox" name="menu" value="キッチン">キッチン</label>
+          <label><input type="checkbox" name="menu" value="浴室">浴室</label>
+          <label><input type="checkbox" name="menu" value="トイレ">トイレ</label>
+          <label><input type="checkbox" name="menu" value="洗面所">洗面所</label>
+        </div>
+        <div class="err" aria-live="polite"></div>
+      </fieldset>
+      <div class="field" id="f-detail" data-label="エアコンの台数・気になる箇所">
+        <label for="detail">エアコンの台数・気になる箇所<span class="opt">任意</span><span class="hint">エアコンは型番が分かればご記入ください</span></label>
+        <textarea id="detail" name="detail" maxlength="500"></textarea>
+        <div class="err" aria-live="polite"></div>
+      </div>
+      <div class="field" id="f-date1" data-label="第1希望日" data-req data-check="date">
+        <label for="date1">第1希望日<span class="req">必須</span><span class="hint">3日後から60日後までの日付を選べます（水曜は定休日です）</span></label>
+        <input type="date" id="date1" name="date1" data-min-days="3" data-max-days="60">
+        <div class="err" aria-live="polite"></div>
+      </div>
+      <div class="field" id="f-date2" data-label="第2希望日" data-check="date">
+        <label for="date2">第2希望日<span class="opt">任意</span></label>
+        <input type="date" id="date2" name="date2" data-min-days="3" data-max-days="60">
+        <div class="err" aria-live="polite"></div>
+      </div>
+      <fieldset class="field" id="f-parking" data-label="作業車を停める場所" data-check="group">
+        <legend>作業車を停める場所<span class="req">必須</span></legend>
+        <div class="choices">
+          <label><input type="radio" name="parking" value="あり">敷地内に停められる</label>
+          <label><input type="radio" name="parking" value="なし">停められない</label>
+          <label><input type="radio" name="parking" value="不明">わからない</label>
+        </div>
+        <div class="err" aria-live="polite"></div>
+      </fieldset>
+      <fieldset class="field" id="f-agree" data-check="group" data-msg="作業範囲とできないことの確認にチェックを入れてください。">
+        <legend>確認事項<span class="req">必須</span></legend>
+        <div class="choices"><label><input type="checkbox" name="agree" value="1">メニューの作業範囲と「できないこと」を確認しました</label></div>
+        <div class="err" aria-live="polite"></div>
+      </fieldset>
+
+      <div class="form-foot"><button type="submit" class="btn">確認して申し込む</button></div>
+    </form>
+
+    <div id="done" tabindex="-1" hidden>
+      <h3>お申し込みを受け付けました（サンプル表示）</h3>
+      <p>実際のページでは、ここで受付完了と、日程確認の連絡についてお知らせします。このページは架空サンプルのため、入力内容はどこにも送信されていません。予約も確定していません。</p>
+      <button type="button" class="btn line" id="again">入力画面に戻る</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="logo" style="font-size:19px">しらかば住まい清掃</p>
+        <dl>
+          <dt>所在地</dt><dd>〒000-0000 架空県白樺市本町7-8-9（架空の住所）</dd>
+          <dt>電話</dt><dd>000-000-0000（ダミー番号）</dd>
+          <dt>受付</dt><dd>9:00〜17:00　水曜・年末年始休み</dd>
+        </dl>
+      </div>
+      <ul class="foot-nav">
+        <li><a href="#menu">作業範囲</a></li>
+        <li><a href="#price">料金表</a></li>
+        <li><a href="#ng">できないこと</a></li>
+        <li><a href="#flow">作業の流れ</a></li>
+        <li><a href="#news">お知らせ</a></li>
+        <li><a href="#apply-sec">作業の申し込み</a></li>
+      </ul>
+    </div>
+    <p class="foot-sample"><strong>架空サンプル</strong>　このページはWebページ制作の見本として作成したものです。会社名・人物名・住所・電話番号・料金・お知らせはすべて架空で、実在の事業者・人物とは関係ありません。申し込みフォームの内容は送信されず、予約は確定しません。</p>
+    <p class="copy">© しらかば住まい清掃（架空サンプル）</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('gnav');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false');});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+
+  var form=document.getElementById('apply'),done=document.getElementById('done'),sum=document.getElementById('errSummary'),tried=false;
+  function toHalf(s){return s.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[－ー―‐]/g,'-').replace(/＠/g,'@').replace(/．/g,'.');}
+  function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function jp(s){var p=s.split('-');return (+p[0])+'年'+(+p[1])+'月'+(+p[2])+'日';}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  [].forEach.call(form.querySelectorAll('input[type=date]'),function(i){
+    var a=new Date();a.setDate(a.getDate()+(+i.dataset.minDays||0));i.min=ymd(a);
+    var b=new Date();b.setDate(b.getDate()+(+i.dataset.maxDays||90));i.max=ymd(b);
+  });
+  function check(f){
+    var ctrls=f.querySelectorAll('input,select,textarea'),el=ctrls[0],kind=f.dataset.check||'',label=f.dataset.label||'',msg='';
+    if(kind==='group'){
+      if(![].some.call(ctrls,function(c){return c.checked;})) msg=f.dataset.msg||(label+'を選択してください。');
+    }else{
+      var v=toHalf(el.value.trim());
+      if(!v){ if(f.hasAttribute('data-req')) msg=label+(el.tagName==='SELECT'?'を選択してください。':'を入力してください。'); }
+      else if(kind==='tel'){ if(!/^0\d{9,10}$/.test(v.replace(/[-\s()]/g,''))) msg='電話番号は0から始まる10桁または11桁の数字で入力してください。'; }
+      else if(kind==='email'){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg='メールアドレスの形式を確認してください（例：sample@example.com）。'; }
+      else if(kind==='zip'){ if(!/^\d{3}-?\d{4}$/.test(v)) msg='郵便番号は7桁の数字で入力してください（例：000-0000）。'; }
+      else if(kind==='num'){ var n=+v; if(!/^\d+$/.test(v)||n<+f.dataset.min||n>+f.dataset.max) msg=label+'は'+f.dataset.min+'から'+f.dataset.max+'の数字で入力してください。'; }
+      else if(kind==='minlen'){ if(v.length<+f.dataset.min) msg=label+'をもう少し詳しく入力してください（'+f.dataset.min+'文字以上）。'; }
+      else if(kind==='date'){ if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||v<el.min||v>el.max) msg=label+'は'+jp(el.min)+'から'+jp(el.max)+'までの日付を選んでください。'; }
+    }
+    f.classList.toggle('is-error',!!msg);
+    f.querySelector('.err').textContent=msg;
+    [].forEach.call(ctrls,function(c){if(msg)c.setAttribute('aria-invalid','true');else c.removeAttribute('aria-invalid');});
+    return msg;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();tried=true;var list=[];
+    [].forEach.call(form.querySelectorAll('.field'),function(f){var m=check(f);if(m)list.push({id:f.id,m:m});});
+    if(list.length){
+      sum.innerHTML='<p>入力内容に'+list.length+'件の確認事項があります。</p><ul>'+list.map(function(x){return '<li><a href="#'+x.id+'">'+esc(x.m)+'</a></li>';}).join('')+'</ul>';
+      sum.hidden=false;sum.focus();return;
+    }
+    sum.hidden=true;form.hidden=true;done.hidden=false;done.focus();
+  });
+  function live(e){if(!tried)return;var f=e.target.closest('.field');if(f)check(f);}
+  form.addEventListener('input',live);form.addEventListener('change',live);
+  document.getElementById('again').addEventListener('click',function(){
+    form.reset();tried=false;sum.hidden=true;
+    [].forEach.call(form.querySelectorAll('.field'),function(f){f.classList.remove('is-error');f.querySelector('.err').textContent='';});
+    [].forEach.call(form.querySelectorAll('[aria-invalid]'),function(c){c.removeAttribute('aria-invalid');});
+    done.hidden=true;form.hidden=false;document.getElementById('name').focus();
+  });
+})();
+</script>
+</body>
+</html>
