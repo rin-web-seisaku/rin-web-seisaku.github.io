@@ -26,12 +26,12 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 0}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--ai)}
-:focus-visible{outline:3px solid #F5B700;outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid #F5B700;outline-offset:3px}
 h1,h2,h3{font-feature-settings:"palt" 1;margin:0}
 p{margin:0}
 
 /* ---------- ボタン ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;border:2px solid var(--ai);background:var(--ai);color:#fff;transition:background .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:4px;font-size:15px;font-weight:700;text-decoration:none;border:2px solid var(--ai);background:var(--ai);color:#fff;transition:background .15s,color .15s}
 .btn:hover{background:var(--ai-deep);border-color:var(--ai-deep)}
 .btn.line{background:transparent;color:var(--ai)}
 .btn.line:hover{background:var(--ai);color:#fff}
@@ -39,7 +39,7 @@ p{margin:0}
 .btn.white:hover{background:var(--sky);border-color:var(--sky)}
 .btn.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
 .btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
-.btn.sm{min-height:42px;padding:0 20px;font-size:15px}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14.5px}
 
 /* ---------- ヘッダー ---------- */
 .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
@@ -52,27 +52,17 @@ p{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 
 /* ---------- ヒーロー ---------- */
-.hero{padding:120px 0 0;overflow:hidden}
-.hero h1{font-size:clamp(44px,7.4vw,108px);line-height:1.12;font-weight:900;letter-spacing:-.03em;margin-left:-.06em}
+.hero{padding:80px 0 96px}
+.hero h1{font-size:clamp(30px,4.4vw,56px);line-height:1.3;font-weight:900;letter-spacing:-.01em}
 .hero h1 .nb{display:block}
 .nb{display:inline-block}
-.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-top:44px;flex-wrap:wrap}
-.hero .lead{font-size:clamp(17px,1.6vw,21px);color:var(--ink-2);max-width:31em;line-height:1.85}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-
-/* 見本の画面を3枚重ねた帯：このページの見せ場 */
-.stage{position:relative;margin-top:96px;height:clamp(300px,46vw,600px)}
-.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:var(--mist);border-radius:28px 28px 0 0}
-.shot{position:absolute;bottom:0;background:#fff;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 80px -30px rgba(19,36,89,.45),0 0 0 1px rgba(26,31,43,.08)}
-.shot .bar{height:28px;background:#F4F5F8;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px}
-.shot .bar i{width:9px;height:9px;border-radius:50%;background:#D3D7E0}
-.shot img{width:100%;height:calc(100% - 28px);object-fit:cover;object-position:top left}
-.shot.a{left:4%;width:40%;bottom:0;z-index:1}
-.shot.b{left:28%;width:48%;z-index:3;bottom:0}
-.shot.c{right:4%;width:38%;z-index:2;bottom:0}
-.shot.a,.shot.c{height:78%}
-.shot.b{height:100%}
-.stage-cap{font-size:13.5px;color:var(--ink-3);text-align:center;padding:18px 0 0}
+.hero .lead{font-size:clamp(16px,1.4vw,18px);color:var(--ink-2);max-width:34em;line-height:1.9;margin-top:24px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+.samples figure{margin:0}
+.samples a{display:block;border:1px solid var(--line)}
+.samples img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left}
+.samples figcaption{font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.6}
 
 /* ---------- 共通セクション ---------- */
 .sec{padding:140px 0}
@@ -94,10 +84,7 @@ p{margin:0}
 .price small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.42em;font-weight:700;color:var(--ink-2);margin-left:4px}
 .svc-text p.body{font-size:17px;color:var(--ink-2);line-height:1.9;max-width:28em}
 .svc-text .btn{margin-top:34px}
-.frame{display:block;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 34px 70px -34px rgba(19,36,89,.5),0 0 0 1px rgba(26,31,43,.08);text-decoration:none}
-.frame .bar{height:34px;background:#F4F5F8;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px}
-.frame .bar i{width:10px;height:10px;border-radius:50%;background:#D3D7E0}
-.frame .bar span{margin-left:12px;font-size:12px;color:var(--ink-3);background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 10px;line-height:20px}
+.frame{display:block;background:#fff;border:1px solid var(--line);text-decoration:none}
 
 /* ---------- 動画 ---------- */
 .film{background:var(--ai-deep);color:#fff;padding:140px 0}
@@ -166,29 +153,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .wrap,.top-in{padding:0 20px}
   .top-in{height:58px}
   .logo{font-size:17px}
-  .hero{padding:64px 0 0}
-  .hero h1{font-size:clamp(26px,9vw,44px);letter-spacing:-.04em}
-  .hero-row{margin-top:28px;gap:28px}
-  .hero .cta{width:100%}
-  .hero .cta .btn{flex:1 1 140px;padding:0 18px}
-  .stage{margin-top:56px;height:auto}
-  .stage::before{height:70%;border-radius:20px 20px 0 0}
-  .shot.a,.shot.c{display:none}
-  .shot.b{position:relative;left:auto;width:auto;height:auto;margin:0 12px}
+  .hero{padding:48px 0 64px}
+  .hero h1{font-size:clamp(25px,7.4vw,30px);line-height:1.4}
+  .hero .lead{margin-top:18px}
+  .hero .cta{margin-top:26px}
+  .samples{grid-template-columns:1fr;margin-top:44px}
+  .samples figure+figure{display:none}
   .sec,.svc,.film{padding:84px 0}
   .contact{padding:96px 0}
   .sec-head{margin-bottom:44px}
   .svc-in{gap:36px}
-  .svc-text .btn{width:100%}
-  .frame .bar{height:26px}
-  .frame .bar span{display:none}
   .videos{grid-template-columns:1fr;max-width:320px;margin:0 auto;gap:44px}
   .ptable,.ptable tbody,.ptable tr,.ptable th,.ptable td{display:block;width:100%}
   .ptable tr{border-bottom:1px solid var(--line);padding:22px 2px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
   .ptable th,.ptable td{border:none;padding:0}
   .ptable td.p{grid-column:2;grid-row:1;font-size:22px}
   .ptable td.d{grid-column:1/3}
-  .contact .cta .btn{width:100%}
   footer .wrap{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
@@ -217,19 +197,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="hero">
   <div class="wrap">
     <h1><span class="nb">商品が多いお店の</span><span class="nb">「選びにくい」を、</span><span class="nb">ページで楽に。</span></h1>
-    <div class="hero-row">
-      <p class="lead">条件で絞って比べられるページ、質問に答えるとおすすめが出る診断ページ。お店の商品に合わせて作ります。ホームページ、LP、料金シミュレーターも作れます。</p>
-      <div class="cta">
-        <a class="btn" href="#dekiru">見本を見る</a>
-        <a class="btn line" href="#contact">相談する</a>
-      </div>
+    <p class="lead">条件で絞って比べられるページ、質問に答えるとおすすめが出る診断ページ。お店の商品に合わせて作ります。ホームページ、LP、料金シミュレーターも作れます。</p>
+    <div class="cta">
+      <a class="btn" href="#dekiru">見本を見る</a>
+      <a class="btn line" href="#contact">相談する</a>
     </div>
-    <div class="stage">
-      <div class="shot a" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><img src="images/shindan-coffee.jpg" alt=""></div>
-      <div class="shot c" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><img src="images/simulator-cleaning.jpg" alt=""></div>
-      <div class="shot b"><div class="bar"><i></i><i></i><i></i></div><img src="images/search-coffee.jpg" alt="商品検索・比較ページの見本（架空の珈琲豆店）"></div>
+    <div class="samples">
+      <figure><a href="samples/search-coffee/"><img src="images/search-coffee.jpg" alt="商品検索・比較ページの見本画面"></a><figcaption>商品検索・比較ページの見本（架空の珈琲豆店）</figcaption></figure>
+      <figure><a href="samples/shindan-coffee/"><img src="images/shindan-coffee.jpg" alt="診断ページの見本画面" loading="lazy"></a><figcaption>診断ページの見本（架空の焙煎所）</figcaption></figure>
+      <figure><a href="samples/simulator-cleaning/"><img src="images/simulator-cleaning.jpg" alt="料金シミュレーターの見本画面" loading="lazy"></a><figcaption>料金シミュレーターの見本（架空のハウスクリーニング）</figcaption></figure>
     </div>
-    <p class="stage-cap">中央は商品検索・比較ページの見本です（架空の珈琲豆店）。</p>
   </div>
 </section>
 
@@ -250,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="body">種類・味・サイズ・価格帯などで絞り込み、気になる商品を並べて比べられます。商品点数が多く、お客さんが迷いやすいお店向けです。30点までが基本料金で、100点は¥15,000、300点は¥25,000です。</p>
       <a class="btn" href="samples/search-coffee/">見本を開く</a>
     </div>
-    <a class="frame" href="samples/search-coffee/" aria-label="商品検索・比較ページの見本を開く"><div class="bar"><i></i><i></i><i></i><span>架空の珈琲豆店</span></div><img src="images/search-coffee.jpg" alt="商品検索・比較ページの見本画面" loading="lazy"></a>
+    <a class="frame" href="samples/search-coffee/" aria-label="商品検索・比較ページの見本を開く"><img src="images/search-coffee.jpg" alt="商品検索・比較ページの見本画面" loading="lazy"></a>
   </div>
 </section>
 
@@ -262,7 +239,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="body">いくつかの質問に答えると、おすすめの商品が出るページです。「どれがいいですか」と聞かれることが多いお店向けです。質問5つ前後、おすすめ15点前後が目安です。</p>
       <a class="btn" href="samples/shindan-coffee/">見本を開く</a>
     </div>
-    <a class="frame" href="samples/shindan-coffee/" aria-label="診断ページの見本を開く"><div class="bar"><i></i><i></i><i></i><span>架空の焙煎所</span></div><img src="images/shindan-coffee.jpg" alt="診断ページの見本画面" loading="lazy"></a>
+    <a class="frame" href="samples/shindan-coffee/" aria-label="診断ページの見本を開く"><img src="images/shindan-coffee.jpg" alt="診断ページの見本画面" loading="lazy"></a>
   </div>
 </section>
 
@@ -274,7 +251,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="body">営業時間、場所、メニュー、問い合わせ先を1か所にまとめます。スマートフォン対応、Googleマップ埋め込み、SNSリンク付きです。</p>
       <a class="btn" href="samples/homepage-bakery/">見本を開く</a>
     </div>
-    <a class="frame" href="samples/homepage-bakery/" aria-label="個人店ホームページの見本を開く"><div class="bar"><i></i><i></i><i></i><span>架空のパン屋</span></div><img src="images/homepage-bakery.jpg" alt="個人店ホームページの見本画面" loading="lazy"></a>
+    <a class="frame" href="samples/homepage-bakery/" aria-label="個人店ホームページの見本を開く"><img src="images/homepage-bakery.jpg" alt="個人店ホームページの見本画面" loading="lazy"></a>
   </div>
 </section>
 
@@ -286,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="body">商品やサービス1つを、料金表とよくある質問付きで紹介する1ページです。</p>
       <a class="btn" href="samples/lp-cleaning/">見本を開く</a>
     </div>
-    <a class="frame" href="samples/lp-cleaning/" aria-label="LPの見本を開く"><div class="bar"><i></i><i></i><i></i><span>架空のハウスクリーニング</span></div><img src="images/lp-cleaning.jpg" alt="LP（紹介ページ）の見本画面" loading="lazy"></a>
+    <a class="frame" href="samples/lp-cleaning/" aria-label="LPの見本を開く"><img src="images/lp-cleaning.jpg" alt="LP（紹介ページ）の見本画面" loading="lazy"></a>
   </div>
 </section>
 
@@ -298,7 +275,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="body">間取りや台数などの条件を選ぶと、概算金額と内訳がその場で出るページです。選んだ内容は問い合わせ文面としてコピーできます。</p>
       <a class="btn" href="samples/simulator-cleaning/">見本を開く</a>
     </div>
-    <a class="frame" href="samples/simulator-cleaning/" aria-label="料金シミュレーターの見本を開く"><div class="bar"><i></i><i></i><i></i><span>架空のハウスクリーニング</span></div><img src="images/simulator-cleaning.jpg" alt="料金シミュレーターの見本画面" loading="lazy"></a>
+    <a class="frame" href="samples/simulator-cleaning/" aria-label="料金シミュレーターの見本を開く"><img src="images/simulator-cleaning.jpg" alt="料金シミュレーターの見本画面" loading="lazy"></a>
   </div>
 </section>
 
