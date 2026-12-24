@@ -7,180 +7,171 @@
 <meta name="description" content="個人店向けのWebページ制作。商品検索・比較ページ、診断ページ、ホームページ、LP、料金シミュレーターを作ります。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#1A1F2B;
-  --ink-2:#4A5163;
-  --ink-3:#7A8194;
-  --line:#DCE0E8;
-  --mist:#EEF1F6;
-  --ai:#1E3A8A;        /* 藍：ボタン・価格 */
-  --ai-deep:#132459;   /* 動画・問い合わせの帯 */
-  --sky:#C9D6F5;
-  --paper:#FFFFFF;
-  --num:"Manrope","Zen Kaku Gothic New",sans-serif;
-}
+/* 自分のページ。見本より控えめに崩す。余白・画像の大きさ・表の罫はそのつど合わせる */
+:root{--ink:#1d2327;--ink-2:#4c565c;--line:#c5ccd0;--ai:#165E83;--ai-deep:#0F4662;--link:#1a4fb0}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 0}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;font-family:"BIZ UDPGothic","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:16px;line-height:1.8;color:var(--ink);background:#fff;line-break:strict;overflow-wrap:anywhere}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--ai)}
-:focus-visible{outline:3px solid #F5B700;outline-offset:3px}
-h1,h2,h3{font-feature-settings:"palt" 1;margin:0}
-p{margin:0}
+h1,h2,h3,p,figure,dl,dd,ol{margin:0;padding:0}
+h1,h2,h3{font-weight:700}
+a{color:var(--link);text-underline-offset:2px}
+a:hover{color:#c0392b}
+:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+.nb{display:inline-block}
+.wrap{max-width:1064px;margin:0 auto;padding:0 22px}
 
-/* ---------- ボタン ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:4px;font-size:15px;font-weight:700;text-decoration:none;border:2px solid var(--ai);background:var(--ai);color:#fff;transition:background .15s,color .15s}
-.btn:hover{background:var(--ai-deep);border-color:var(--ai-deep)}
-.btn.line{background:transparent;color:var(--ai)}
-.btn.line:hover{background:var(--ai);color:#fff}
-.btn.white{background:#fff;border-color:#fff;color:var(--ai-deep)}
-.btn.white:hover{background:var(--sky);border-color:var(--sky)}
-.btn.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
-.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
-.btn.sm{min-height:40px;padding:0 16px;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;min-height:47px;padding:0 21px;border-radius:5px;font-weight:700;text-decoration:none;background:var(--ai);color:#fff}
+.btn:hover{background:var(--ai-deep);color:#fff}
+.btn.sm{min-height:38px;padding:0 13px;font-size:14px;font-weight:400;border-radius:3px}
+.link{display:inline-flex;align-items:center;min-height:42px}
 
 /* ---------- ヘッダー ---------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
-.top-in{max-width:1200px;margin:0 auto;padding:0 28px;height:64px;display:flex;align-items:center;gap:28px}
-.logo{font-size:19px;font-weight:900;color:var(--ink);text-decoration:none;white-space:nowrap;letter-spacing:.02em}
-.top nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px}
-.top nav a{color:var(--ink-2);text-decoration:none;white-space:nowrap}
-.top nav a:hover{color:var(--ai)}
-
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.top{position:relative;z-index:20;border-top:5px solid var(--ai)}
+.top-in{display:flex;align-items:center;gap:19px;min-height:59px}
+.logo{font-size:21px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:17px;margin-left:auto;font-size:14px}
+.top nav a{white-space:nowrap}
+.menu{display:none}
 
 /* ---------- ヒーロー ---------- */
-.hero{padding:80px 0 96px}
-.hero h1{font-size:clamp(30px,4.4vw,56px);line-height:1.3;font-weight:900;letter-spacing:-.01em}
-.hero h1 .nb{display:block}
-.nb{display:inline-block}
-.hero .lead{font-size:clamp(16px,1.4vw,18px);color:var(--ink-2);max-width:34em;line-height:1.9;margin-top:24px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
-.samples figure{margin:0}
-.samples a{display:block;border:1px solid var(--line)}
-.samples img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top left}
-.samples figcaption{font-size:14px;color:var(--ink-2);margin-top:10px;line-height:1.6}
+.hero{padding:33px 0 41px}
+.hero h1{font-size:37px;line-height:1.45}
+.hero h1 .l{display:block}
+.hero-sub{margin-top:13px}
+.hero .lead{max-width:41em}
+.hero .cta{display:flex;align-items:center;gap:19px;margin-top:17px}
+.hero .upd{font-size:14px;color:var(--ink-2);margin-top:11px}
+.samples{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(0,1fr);gap:15px 27px;margin-top:29px;align-items:start}
+.samples figure:first-child{grid-row:1/3;margin-left:-22px}
+.samples figure:nth-child(3){margin-right:41px}
+.samples a{display:block}
+.samples img{width:100%;border:1px solid #9aa5ab;aspect-ratio:4/3;object-fit:cover;object-position:top left}
+.samples figure:nth-child(2) img{aspect-ratio:16/11}
+figcaption{font-size:13px;line-height:1.6;color:var(--ink-2);margin-top:5px}
 
-/* ---------- 共通セクション ---------- */
-.sec{padding:140px 0}
-.sec.mist{background:var(--mist)}
-.sec-head{margin-bottom:72px;max-width:760px}
-.sec-head h2{font-size:clamp(36px,5vw,64px);line-height:1.2;font-weight:900;letter-spacing:-.015em}
-.sec-head p{font-size:clamp(16px,1.4vw,19px);color:var(--ink-2);margin-top:22px;line-height:1.85}
+/* ---------- 共通 ---------- */
+.sec h2{font-size:25px;line-height:1.45}
+.sec-head p{margin-top:5px;max-width:44em}
 
-#dekiru{padding-bottom:0}
-#dekiru .sec-head{margin-bottom:0}
-/* サービスごとの帯 */
-.svc{padding:110px 0}
-.svc:nth-of-type(even){background:var(--mist);border-top:none}
-.svc-in{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
-.svc.flip .svc-in{grid-template-columns:7fr 5fr}
-.svc.flip .svc-text{order:2}
-.svc h3{font-size:clamp(30px,3.6vw,50px);line-height:1.22;font-weight:900;letter-spacing:-.015em}
-.price{font-family:var(--num);font-weight:800;font-size:clamp(30px,3.4vw,44px);color:var(--ai);margin:18px 0 22px;letter-spacing:-.01em}
-.price small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:.42em;font-weight:700;color:var(--ink-2);margin-left:4px}
-.svc-text p.body{font-size:17px;color:var(--ink-2);line-height:1.9;max-width:28em}
-.svc-text .btn{margin-top:34px}
-.frame{display:block;background:#fff;border:1px solid var(--line);text-decoration:none}
+.item{display:flex;align-items:baseline;gap:15px;flex-wrap:wrap}
+.item .price{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:#b4311f}
+
+/* ---------- できること ---------- */
+#dekiru{padding:47px 0 39px;background:#f1f4f2}
+#dekiru h2{font-size:28px}
+.svc .body{margin-top:7px}
+.shot{display:block;overflow:hidden;border:1px solid #9aa5ab;aspect-ratio:3/2;position:relative}
+.shot img{position:absolute;max-width:none;width:var(--w);left:var(--x);top:var(--y)}
+.svc.main{display:grid;gap:15px 37px;margin-top:29px;align-items:start}
+#s-search{grid-template-columns:minmax(0,1fr) minmax(0,1.42fr)}
+#s-search figure{margin-right:-46px}
+#s-shindan{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:43px}
+#s-shindan figure{order:-1}
+#s-shindan .shot{aspect-ratio:2/1}
+.svc.main h3,.svc.main .price{font-size:21px}
+.more{display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:25px;margin-top:49px;align-items:start}
+.more .svc{display:flex;flex-direction:column}
+.more figure{order:-1;margin-bottom:9px}
+.more .svc:nth-child(2) .shot{aspect-ratio:4/3}
+.more h3,.more .price{font-size:17px}
+.more .body{font-size:15px;margin-top:3px;line-height:1.7}
 
 /* ---------- 動画 ---------- */
-.film{background:var(--ai-deep);color:#fff;padding:140px 0}
-.film .sec-head p{color:#B9C4E6}
-.videos{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.videos figure{margin:0}
-.videos video{width:100%;aspect-ratio:9/16;background:#000;display:block;border-radius:22px}
-.videos figcaption{font-size:16px;font-weight:700;margin-top:18px;color:#fff}
+#video{padding:43px 0 35px}
+.videos{display:flex;gap:17px;margin-top:15px;align-items:flex-start}
+.videos figure{flex:0 0 221px}
+.videos figure:nth-child(1){flex-basis:262px}
+.videos video{width:100%;aspect-ratio:9/16;background:#26211C;display:block}
 
 /* ---------- 料金 ---------- */
-.ptable{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
-.ptable th,.ptable td{text-align:left;padding:30px 4px;border-bottom:1px solid var(--line);vertical-align:baseline}
-.ptable th{font-size:clamp(18px,1.8vw,22px);font-weight:900;width:34%}
-.ptable td.d{font-size:15.5px;color:var(--ink-2);line-height:1.8}
-.ptable td.p{font-family:var(--num);font-weight:800;font-size:clamp(24px,2.6vw,34px);color:var(--ai);text-align:right;white-space:nowrap}
-.pnote{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
-.pnote div{border-top:1px solid var(--ink);padding-top:18px}
-.pnote h3{font-size:17px;font-weight:900;margin-bottom:8px}
-.pnote p{font-size:15.5px;color:var(--ink-2);line-height:1.85}
+#price{padding:21px 0 51px}
+#price .sec-head{display:flex;gap:2px 17px;align-items:baseline;flex-wrap:wrap}
+.price-in{display:grid;grid-template-columns:minmax(0,1fr) 287px;gap:31px;margin-top:11px;align-items:start}
+.plist{border:1px solid #8b979d;border-bottom:0}
+.plist>div{border-bottom:1px solid #8b979d;padding:9px 13px 10px}
+.plist>div:nth-child(-n+2){background:#fffbe3}
+.plist .item{justify-content:space-between;flex-wrap:nowrap;gap:12px}
+.plist dt{font-weight:700}
+.plist .price{font-size:19px}
+.plist .d{font-size:14px;line-height:1.6;color:var(--ink-2)}
+.pnote>div+div{margin-top:15px}
+.pnote>div:first-child{border:2px solid #d9a21b;padding:8px 13px 11px}
+.pnote>div:first-child h3{color:#b4311f}
+.pnote h3{font-size:15px}
+.pnote p{font-size:14px;line-height:1.7}
 
 /* ---------- 制作の流れ ---------- */
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
-.steps li{position:relative;padding:0 24px 0 0;counter-increment:s}
-.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--ai);color:#fff;font-family:var(--num);font-weight:800;font-size:22px;position:relative;z-index:1}
-.steps li::after{content:"";position:absolute;top:27px;left:56px;right:0;height:2px;background:var(--sky)}
-.steps li:last-child::after{display:none}
-.steps h3{font-size:22px;font-weight:900;margin:24px 0 10px}
-.steps p{font-size:15px;color:var(--ink-2);line-height:1.85}
+#flow{padding:0 0 45px}
+#flow h2{font-size:22px}
+.steps{list-style:none;counter-reset:s;margin-top:13px;max-width:905px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:27px 127px minmax(0,1fr);align-items:baseline;padding:7px 0;border-top:1px dotted #8b979d}
+.steps li::before{content:counter(s) ".";color:var(--ink-2)}
+.steps h3{font-size:16px}
 
 /* ---------- よくある質問 ---------- */
-.faq{border-top:2px solid var(--ink);max-width:880px}
+#faq{padding:0 0 63px}
+.faq{max-width:797px;margin-top:9px}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 4px;font-size:clamp(17px,1.7vw,21px);font-weight:700}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:14px;height:14px;border-right:2.5px solid var(--ai);border-bottom:2.5px solid var(--ai);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
-.faq details p{font-size:16.5px;color:var(--ink-2);line-height:1.95;padding:0 4px 30px;max-width:40em}
+.faq summary{cursor:pointer;padding:10px 0;font-weight:700}
+.faq summary:hover{color:var(--link)}
+.faq details p{padding:0 0 15px 19px}
 
 /* ---------- 問い合わせ ---------- */
-.contact{background:var(--ai-deep);color:#fff;padding:150px 0 140px;text-align:center}
-.contact h2 .nb{display:inline-block}
-.contact h2{font-size:clamp(40px,6.4vw,88px);font-weight:900;line-height:1.15;letter-spacing:-.02em}
-.contact .lead{font-size:clamp(16px,1.5vw,20px);color:#C6CFEB;max-width:34em;margin:30px auto 0;line-height:1.9}
-.contact .mail{display:inline-block;font-family:var(--num);font-weight:800;font-size:clamp(20px,3vw,36px);color:#fff;margin:48px 0 40px;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:4px;word-break:break-all}
-.contact .mail:hover{border-color:#fff}
-.contact .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contact{background:#fff8dc;border-top:1px solid #dccb8a;padding:35px 0 43px}
+.contact h2{font-size:27px;line-height:1.45}
+.contact .lead{margin-top:5px;max-width:44em}
+.contact .mail{display:inline-block;font-size:25px;font-weight:700;margin:13px 0 9px}
+.contact .other{display:flex;flex-wrap:wrap;gap:0 25px;margin-top:9px}
 
-footer{padding:40px 0 52px;font-size:13.5px;color:var(--ink-3)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{padding:15px 0 27px;font-size:13px;color:var(--ink-2)}
 
-/* ---------- タブレット ---------- */
-@media (max-width:1000px){
+@media (max-width:860px){
   .top nav{display:none}
-  .top .btn{margin-left:auto}
-  .svc-in,.svc.flip .svc-in{grid-template-columns:1fr;gap:48px}
-  .svc.flip .svc-text{order:0}
-  .steps{grid-template-columns:1fr;gap:0}
-  .steps li{display:grid;grid-template-columns:56px 1fr;column-gap:24px;padding:0 0 40px}
-  .steps li::before{grid-row:1/3}
-  .steps li::after{top:56px;bottom:0;left:27px;right:auto;width:2px;height:auto}
-  .steps h3{margin:12px 0 6px}
-  .pnote{grid-template-columns:1fr;gap:28px}
+  .menu{display:block;margin-left:auto;font-size:14px}
+  .menu summary{cursor:pointer;min-height:44px;padding:9px 4px 0}
+  .menu div{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:2px solid var(--ai);padding:5px 22px 13px}
+  .menu a{display:flex;align-items:center;min-height:44px;font-size:16px}
+  #s-search,#s-shindan,.price-in{grid-template-columns:minmax(0,1fr)}
+  #s-search figure{margin-right:0;order:-1}
+  .more{grid-template-columns:1fr 1fr}
 }
-/* ---------- スマートフォン ---------- */
-@media (max-width:640px){
-  .wrap,.top-in{padding:0 20px}
-  .top-in{height:58px}
-  .logo{font-size:17px}
-  .hero{padding:48px 0 64px}
-  .hero h1{font-size:clamp(25px,7.4vw,30px);line-height:1.4}
-  .hero .lead{margin-top:18px}
-  .hero .cta{margin-top:26px}
-  .samples{grid-template-columns:1fr;margin-top:44px}
+@media (max-width:700px){
+  .wrap{padding:0 15px}
+  .top-in{gap:11px}
+  .logo{font-size:18px}
+  .hero{padding:21px 0 31px}
+  .hero h1{font-size:clamp(21px,6.7vw,33px)}
+  .hero h1 .nb{display:block}
+  .samples{grid-template-columns:minmax(0,1fr);margin-top:23px}
+  .samples figure:first-child{margin:0 21px 0 -15px}
+  .samples figure:first-child figcaption{padding-left:15px}
   .samples figure+figure{display:none}
-  .sec,.svc,.film{padding:84px 0}
-  .contact{padding:96px 0}
-  .sec-head{margin-bottom:44px}
-  .svc-in{gap:36px}
-  .videos{grid-template-columns:1fr;max-width:320px;margin:0 auto;gap:44px}
-  .ptable,.ptable tbody,.ptable tr,.ptable th,.ptable td{display:block;width:100%}
-  .ptable tr{border-bottom:1px solid var(--line);padding:22px 2px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
-  .ptable th,.ptable td{border:none;padding:0}
-  .ptable td.p{grid-column:2;grid-row:1;font-size:22px}
-  .ptable td.d{grid-column:1/3}
-  footer .wrap{flex-direction:column}
+  #dekiru{padding:33px 0 29px}
+  #dekiru h2{font-size:24px}
+  .sec h2{font-size:22px}
+  #s-search figure{margin:0 -15px 0 0}
+  #s-shindan figure{margin-right:27px}
+  .more{grid-template-columns:minmax(0,1fr);gap:35px;margin-top:39px}
+  .more .svc:nth-child(2) figure{width:69%}
+  .more .svc:nth-child(3) figure{margin-left:-15px}
+  .more .body{font-size:16px}
+  .videos{overflow-x:auto;margin-right:-15px;padding:0 15px 8px 0}
+  .videos figure{flex-basis:205px}.videos figure:nth-child(1){flex-basis:239px}
+  .steps li{grid-template-columns:25px minmax(0,1fr)}
+  .steps p{grid-column:2}
+  .faq summary{padding:12px 0}
+  .contact .mail{font-size:21px}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="top-in">
+  <div class="wrap top-in">
     <a class="logo" href="#">りん＠Web制作</a>
     <nav aria-label="ページ内メニュー">
       <a href="#dekiru">できること</a>
@@ -189,6 +180,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <a href="#flow">制作の流れ</a>
       <a href="#faq">よくある質問</a>
     </nav>
+    <details class="menu">
+      <summary>メニュー</summary>
+      <div>
+        <a href="#dekiru">できること</a>
+        <a href="#video">動画</a>
+        <a href="#price">料金</a>
+        <a href="#flow">制作の流れ</a>
+        <a href="#faq">よくある質問</a>
+      </div>
+    </details>
     <a class="btn sm" href="#contact">相談する</a>
   </div>
 </header>
@@ -196,11 +197,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <main>
 <section class="hero">
   <div class="wrap">
-    <h1><span class="nb">商品が多いお店の</span><span class="nb">「選びにくい」を、</span><span class="nb">ページで楽に。</span></h1>
+    <h1><span class="l">商品が多いお店の</span><span class="nb">「選びにくい」を、</span><span class="nb">ページで楽に。</span></h1>
+    <div class="hero-sub">
     <p class="lead">条件で絞って比べられるページ、質問に答えるとおすすめが出る診断ページ。お店の商品に合わせて作ります。ホームページ、LP、料金シミュレーターも作れます。</p>
     <div class="cta">
       <a class="btn" href="#dekiru">見本を見る</a>
-      <a class="btn line" href="#contact">相談する</a>
+      <a class="link" href="#contact">相談する</a>
+    </div>
+    <p class="upd">12月24日 見本ページ5つの見た目を直しました。</p>
     </div>
     <div class="samples">
       <figure><a href="samples/search-coffee/"><img src="images/search-coffee.jpg" alt="商品検索・比較ページの見本画面"></a><figcaption>商品検索・比較ページの見本（架空の珈琲豆店）</figcaption></figure>
@@ -216,71 +220,53 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <h2>できること</h2>
       <p>今ある公式ホームページにボタンや埋め込みで付ける形でも、単体のページでも作れます。どれもスマートフォン対応で、修正は2回まで料金に含みます。</p>
     </div>
-  </div>
-</section>
-
-<section class="svc" id="s-search">
-  <div class="wrap svc-in">
-    <div class="svc-text">
-      <h3><span class="nb">商品検索・</span><span class="nb">比較ページ</span></h3>
-      <p class="price">¥8,000<small>〜</small></p>
-      <p class="body">種類・味・サイズ・価格帯などで絞り込み、気になる商品を並べて比べられます。商品点数が多く、お客さんが迷いやすいお店向けです。30点までが基本料金で、100点は¥15,000、300点は¥25,000です。</p>
-      <a class="btn" href="samples/search-coffee/">見本を開く</a>
+    <article class="svc main" id="s-search">
+      <div>
+        <div class="item"><h3><span class="nb">商品検索・</span><span class="nb">比較ページ</span></h3><p class="price">¥8,000〜</p></div>
+        <p class="body">種類・味・サイズ・価格帯などで絞り込み、気になる商品を並べて比べられます。商品点数が多く、お客さんが迷いやすいお店向けです。30点までが基本料金で、100点は¥15,000、300点は¥25,000です。</p>
+        <a class="link" href="samples/search-coffee/">見本を開く</a>
+      </div>
+      <figure><a class="shot" href="samples/search-coffee/" aria-label="商品検索・比較ページの見本を開く" style="--w:131.5%;--x:-28%;--y:-48.5%"><img src="images/search-coffee.jpg" width="1200" height="900" alt="商品検索・比較ページの見本画面" loading="lazy"></a><figcaption>見本（架空の珈琲豆店）</figcaption></figure>
+    </article>
+    <article class="svc main" id="s-shindan">
+      <div>
+        <div class="item"><h3>診断ページ</h3><p class="price">¥8,000〜</p></div>
+        <p class="body">いくつかの質問に答えると、おすすめの商品が出るページです。「どれがいいですか」と聞かれることが多いお店向けです。質問5つ前後、おすすめ15点前後が目安です。</p>
+        <a class="link" href="samples/shindan-coffee/">見本を開く</a>
+      </div>
+      <figure><a class="shot" href="samples/shindan-coffee/" aria-label="診断ページの見本を開く" style="--w:150%;--x:-14%;--y:-80%"><img src="images/shindan-coffee.jpg" width="1200" height="900" alt="診断ページの見本画面" loading="lazy"></a><figcaption>見本（架空の焙煎所）</figcaption></figure>
+    </article>
+    <div class="more">
+    <article class="svc" id="s-homepage">
+      <div>
+        <div class="item"><h3><span class="nb">個人店</span><span class="nb">ホームページ</span></h3><p class="price">¥20,000〜</p></div>
+        <p class="body">営業時間、場所、メニュー、問い合わせ先を1か所にまとめます。スマートフォン対応、Googleマップ埋め込み、SNSリンク付きです。</p>
+        <a class="link" href="samples/homepage-bakery/">見本を開く</a>
+      </div>
+      <figure><a class="shot" href="samples/homepage-bakery/" aria-label="個人店ホームページの見本を開く" style="--w:112%;--x:-10%;--y:-2%"><img src="images/homepage-bakery.jpg" width="1200" height="900" alt="個人店ホームページの見本画面" loading="lazy"></a><figcaption>見本（架空のベーカリー）</figcaption></figure>
+    </article>
+    <article class="svc" id="s-lp">
+      <div>
+        <div class="item"><h3>LP（紹介ページ）</h3><p class="price">¥15,000〜</p></div>
+        <p class="body">商品やサービス1つを、料金表とよくある質問付きで紹介する1ページです。</p>
+        <a class="link" href="samples/lp-cleaning/">見本を開く</a>
+      </div>
+      <figure><a class="shot" href="samples/lp-cleaning/" aria-label="LPの見本を開く" style="--w:122%;--x:-11%;--y:-9%"><img src="images/lp-cleaning.jpg" width="1200" height="900" alt="LP（紹介ページ）の見本画面" loading="lazy"></a><figcaption>見本（架空のハウスクリーニング）</figcaption></figure>
+    </article>
+    <article class="svc" id="s-sim">
+      <div>
+        <div class="item"><h3><span class="nb">料金</span><span class="nb">シミュレーター</span></h3><p class="price">¥15,000〜</p></div>
+        <p class="body">間取りや台数などの条件を選ぶと、概算金額と内訳がその場で出るページです。選んだ内容は問い合わせ文面としてコピーできます。</p>
+        <a class="link" href="samples/simulator-cleaning/">見本を開く</a>
+      </div>
+      <figure><a class="shot" href="samples/simulator-cleaning/" aria-label="料金シミュレーターの見本を開く" style="--w:113%;--x:-6.5%;--y:-15%"><img src="images/simulator-cleaning.jpg" width="1200" height="900" alt="料金シミュレーターの見本画面" loading="lazy"></a><figcaption>見本（架空のハウスクリーニング）</figcaption></figure>
+    </article>
     </div>
-    <a class="frame" href="samples/search-coffee/" aria-label="商品検索・比較ページの見本を開く"><img src="images/search-coffee.jpg" alt="商品検索・比較ページの見本画面" loading="lazy"></a>
   </div>
 </section>
 
-<section class="svc flip" id="s-shindan">
-  <div class="wrap svc-in">
-    <div class="svc-text">
-      <h3>診断ページ</h3>
-      <p class="price">¥8,000<small>〜</small></p>
-      <p class="body">いくつかの質問に答えると、おすすめの商品が出るページです。「どれがいいですか」と聞かれることが多いお店向けです。質問5つ前後、おすすめ15点前後が目安です。</p>
-      <a class="btn" href="samples/shindan-coffee/">見本を開く</a>
-    </div>
-    <a class="frame" href="samples/shindan-coffee/" aria-label="診断ページの見本を開く"><img src="images/shindan-coffee.jpg" alt="診断ページの見本画面" loading="lazy"></a>
-  </div>
-</section>
-
-<section class="svc" id="s-homepage">
-  <div class="wrap svc-in">
-    <div class="svc-text">
-      <h3><span class="nb">個人店</span><span class="nb">ホームページ</span></h3>
-      <p class="price">¥20,000<small>〜</small></p>
-      <p class="body">営業時間、場所、メニュー、問い合わせ先を1か所にまとめます。スマートフォン対応、Googleマップ埋め込み、SNSリンク付きです。</p>
-      <a class="btn" href="samples/homepage-bakery/">見本を開く</a>
-    </div>
-    <a class="frame" href="samples/homepage-bakery/" aria-label="個人店ホームページの見本を開く"><img src="images/homepage-bakery.jpg" alt="個人店ホームページの見本画面" loading="lazy"></a>
-  </div>
-</section>
-
-<section class="svc flip" id="s-lp">
-  <div class="wrap svc-in">
-    <div class="svc-text">
-      <h3>LP（紹介ページ）</h3>
-      <p class="price">¥15,000<small>〜</small></p>
-      <p class="body">商品やサービス1つを、料金表とよくある質問付きで紹介する1ページです。</p>
-      <a class="btn" href="samples/lp-cleaning/">見本を開く</a>
-    </div>
-    <a class="frame" href="samples/lp-cleaning/" aria-label="LPの見本を開く"><img src="images/lp-cleaning.jpg" alt="LP（紹介ページ）の見本画面" loading="lazy"></a>
-  </div>
-</section>
-
-<section class="svc" id="s-sim">
-  <div class="wrap svc-in">
-    <div class="svc-text">
-      <h3><span class="nb">料金</span><span class="nb">シミュレーター</span></h3>
-      <p class="price">¥15,000<small>〜</small></p>
-      <p class="body">間取りや台数などの条件を選ぶと、概算金額と内訳がその場で出るページです。選んだ内容は問い合わせ文面としてコピーできます。</p>
-      <a class="btn" href="samples/simulator-cleaning/">見本を開く</a>
-    </div>
-    <a class="frame" href="samples/simulator-cleaning/" aria-label="料金シミュレーターの見本を開く"><img src="images/simulator-cleaning.jpg" alt="料金シミュレーターの見本画面" loading="lazy"></a>
-  </div>
-</section>
-
-<section class="film" id="video">
-  <div class="wrap">
+<section class="sec" id="video">
+  <div class="wrap side">
     <div class="sec-head">
       <h2>動画で見る</h2>
       <p>各30秒です。見本のお店と商品はすべて架空です。</p>
@@ -308,25 +294,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <h2>料金</h2>
       <p>料金は最初から公開しています。</p>
     </div>
-    <table class="ptable">
-      <tbody>
-        <tr><th scope="row">商品検索・比較ページ</th><td class="d">30点まで／100点 ¥15,000／300点 ¥25,000</td><td class="p">¥8,000〜</td></tr>
-        <tr><th scope="row">診断ページ</th><td class="d">質問5つ前後、おすすめ15点前後</td><td class="p">¥8,000〜</td></tr>
-        <tr><th scope="row">個人店ホームページ</th><td class="d">メニュー・アクセス・問い合わせ含む</td><td class="p">¥20,000〜</td></tr>
-        <tr><th scope="row">LP（紹介ページ）</th><td class="d">1ページ、料金表・よくある質問付き</td><td class="p">¥15,000〜</td></tr>
-        <tr><th scope="row">料金シミュレーター</th><td class="d">条件選択で概算と内訳、問い合わせ文面コピー付き</td><td class="p">¥15,000〜</td></tr>
-      </tbody>
-    </table>
+    <div class="price-in">
+    <div class="plist">
+      <div><dl class="item"><dt>商品検索・比較ページ</dt><dd class="price">¥8,000〜</dd></dl><p class="d">30点まで／100点 ¥15,000／300点 ¥25,000</p></div>
+      <div><dl class="item"><dt>診断ページ</dt><dd class="price">¥8,000〜</dd></dl><p class="d">質問5つ前後、おすすめ15点前後</p></div>
+      <div><dl class="item"><dt>個人店ホームページ</dt><dd class="price">¥20,000〜</dd></dl><p class="d">メニュー・アクセス・問い合わせ含む</p></div>
+      <div><dl class="item"><dt>LP（紹介ページ）</dt><dd class="price">¥15,000〜</dd></dl><p class="d">1ページ、料金表・よくある質問付き</p></div>
+      <div><dl class="item"><dt>料金シミュレーター</dt><dd class="price">¥15,000〜</dd></dl><p class="d">条件選択で概算と内訳、問い合わせ文面コピー付き</p></div>
+    </div>
     <div class="pnote">
       <div><h3>最初の数店</h3><p>直接ご相談いただいた最初の数店は、検索・比較ページと診断ページを¥5,000〜でお受けします。</p></div>
       <div><h3>修正</h3><p>修正は2回まで料金に含みます。</p></div>
       <div><h3>サーバー・ドメイン</h3><p>必要な場合は、お店名義でご用意いただく形を基本とし、設定の手順はご案内します。</p></div>
     </div>
+    </div>
   </div>
 </section>
 
-<section class="sec mist" id="flow">
-  <div class="wrap">
+<section class="sec" id="flow">
+  <div class="wrap side">
     <div class="sec-head">
       <h2>制作の流れ</h2>
       <p>相談から納品まで、この順番で進みます。</p>
@@ -342,7 +328,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <section class="sec" id="faq">
-  <div class="wrap">
+  <div class="wrap side">
     <div class="sec-head">
       <h2>よくある質問</h2>
     </div>
@@ -358,14 +344,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 
 <section class="contact" id="contact">
-  <div class="wrap">
+  <div class="wrap contact-in">
+    <div>
     <h2><span class="nb">まずは、</span><span class="nb">相談から。</span></h2>
     <p class="lead">お店の商品数と、困っていることを一言いただければ、できるかどうかと料金の目安をお返しします。</p>
+    </div>
+    <div>
     <a class="mail" href="mailto:rin.aitool.jp@gmail.com">rin.aitool.jp@gmail.com</a>
-    <div class="cta">
-      <a class="btn white" href="mailto:rin.aitool.jp@gmail.com">メールで相談する</a>
-      <a class="btn ghost" href="https://coconala.com/users/6348858">Coconalaで相談する</a>
-      <a class="btn ghost" href="https://www.instagram.com/rin.web.jp/">Instagram @rin.web.jp</a>
+    <div><a class="btn" href="mailto:rin.aitool.jp@gmail.com">メールで相談する</a></div>
+    <div class="other">
+      <a class="link" href="https://coconala.com/users/6348858">Coconalaで相談する</a>
+      <a class="link" href="https://www.instagram.com/rin.web.jp/">Instagram @rin.web.jp</a>
+    </div>
     </div>
   </div>
 </section>
@@ -377,5 +367,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p>見本ページのお店・商品はすべて架空です。</p>
   </div>
 </footer>
+<script>
+// スマートフォンのメニュー：項目を選んだら閉じる
+document.querySelector('.menu').addEventListener('click',function(e){if(e.target.closest('a'))this.open=false});
+</script>
 </body>
 </html>

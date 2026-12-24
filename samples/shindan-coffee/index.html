@@ -7,173 +7,181 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #222; --sub: #63656b; --line: #d6d8dc; --navy: #23395b; --nt: #eef1f6; }
-  * { box-sizing: border-box; }
+/* 店主が文章を書きためてきた、古いブログの2段組み。診断はあとから本文欄に入れた */
+  :root { --ink: #2b2b26; --sub: #5d6157; --leaf: #2e5f3e; --leaf-d: #234a30; --kraft: #dcc5a0; --link: #1d55a6; }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #fff; color: var(--ink); line-height: 1.8; font-size: 15.5px; overflow-wrap: anywhere;
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
-  a { color: var(--navy); }
+  body { margin: 0; background: #fdfdfa; color: var(--ink); line-height: 1.85; font-size: 15px; overflow-wrap: anywhere; line-break: strict;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif; }
+  a { color: var(--link); }
   button { font: inherit; color: inherit; }
-  h1, h2, h3, h4, .mincho { font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 700; line-height: 1.5; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  :focus-visible { outline: 2px solid #c58a00; outline-offset: 2px; }
+  h1, h2, h3, h4, h5 { font-weight: 700; line-height: 1.5; word-break: auto-phrase; }
+  .wrap { max-width: 984px; margin: 0 auto; padding: 0 17px; }
+  :focus-visible { outline: 3px solid #d08a1e; outline-offset: 2px; }
+  .sample-bar, .gnav, .crumbs, .small, .info, .specs, .answers, .result-actions, footer, .progress { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
 
-  .sample-bar { font-size: 12.5px; color: var(--sub); border-bottom: 1px solid var(--line); padding: 6px 20px; text-align: center; line-height: 1.6; }
-  .sample-bar b { color: var(--ink); }
-  header.site { border-bottom: 1px solid var(--ink); }
-  header.site .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 0; }
-  .logo { text-decoration: none; color: var(--ink); padding-bottom: 12px; }
-  .logo .name { display: block; font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 25px; letter-spacing: .08em; line-height: 1.3; }
-  .logo .tag { display: block; font-size: 12px; color: var(--sub); }
+  .sample-bar { font-size: 12px; line-height: 1.6; background: #fff4c9; padding: 6px 17px; }
+  header.site { border-top: 7px solid var(--leaf); }
+  header.site .wrap { padding-top: 19px; }
+  .logo { text-decoration: none; color: var(--leaf-d); display: inline-block; }
+  .logo .name { display: block; font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; font-weight: 700; font-size: 30px; line-height: 1.3; }
+  .logo .tag { display: block; font-size: 13px; color: var(--sub); margin-left: 3px; }
+  .gnav { margin: 14px 0 0; border: 1px solid #cdb78f; border-width: 1px 0; background: #f3e9d6; }
   .gnav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
-  .gnav a { display: block; padding: 10px 14px 12px; font-size: 14px; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; }
-  .gnav a:hover { text-decoration: underline; }
-  .gnav a[aria-current] { border-bottom-color: var(--navy); color: var(--navy); font-weight: 700; }
-  .crumbs { font-size: 12.5px; color: var(--sub); }
-  .crumbs ol { list-style: none; margin: 0; padding: 10px 0; display: flex; flex-wrap: wrap; }
-  .crumbs li + li::before { content: "＞"; margin: 0 6px; }
-  .crumbs a { color: var(--sub); }
+  .gnav li { border-right: 1px solid #cdb78f; }
+  .gnav a { display: block; padding: 7px 15px; font-size: 13px; line-height: 1.5; }
+  .gnav a[aria-current] { background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; }
+  .crumbs { font-size: 11px; color: var(--sub); }
+  .crumbs ol { list-style: none; margin: 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; }
+  .crumbs li + li::before { content: "＞"; margin: 0 5px; }
 
-  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 48px; padding-top: 8px; padding-bottom: 60px; align-items: start; }
-  h1 { font-size: 30px; margin: 4px 0 12px; }
-  .lead { margin: 0 0 20px; max-width: 40em; }
-  .small { font-size: 13px; color: var(--sub); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 246px; gap: 43px; align-items: start; padding-top: 11px; padding-bottom: 52px; }
+  .small { font-size: 12px; line-height: 1.7; color: var(--sub); }
 
-  .ph { position: relative; background: #f2f3f5; border: 1px solid var(--line); display: flex; align-items: flex-end; overflow: hidden; }
-  .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .ph svg line { stroke: #dcdee2; stroke-width: .4; }
-  .ph span { position: relative; background: #fff; border-top: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 12px; color: var(--sub); padding: 1px 8px; }
-  .ph.hero { aspect-ratio: 16 / 7; margin: 0 0 22px; }
-  .ph.sq { aspect-ratio: 1; }
-  .ph.r43 { aspect-ratio: 4 / 3; }
+  .btn { display: inline-block; min-height: 40px; padding: 6px 17px; border: 1px solid #a5a591; border-radius: 3px; background: #f4f4ea; font-size: 14px; cursor: pointer; }
+  .btn:hover { background: #e9e9d9; }
+  .btn-primary { background: var(--leaf); border-color: var(--leaf-d); color: #fff; font-weight: 700; }
+  .btn-primary:hover { background: var(--leaf-d); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 22px; border: 1px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; }
-  .btn:hover { background: var(--nt); }
-  .btn-primary { background: var(--navy); color: #fff; }
-  .btn-primary:hover { background: #172a47; }
-  .btn-sub { border-color: #9aa0aa; color: var(--ink); font-weight: 400; }
-
-  /* はじめの画面：問診票の表紙 */
-  .sheet-intro { border: 1px solid var(--ink); }
-  .sheet-intro h2 { margin: 0; padding: 10px 16px; font-size: 17px; border-bottom: 1px solid var(--ink); background: var(--nt); }
-  .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
-  .steps li { counter-increment: s; display: block; padding-left: calc(16px + 3.6em) !important; text-indent: -3.6em; border-bottom: 1px solid var(--line); padding: 8px 16px; font-size: 15px; }
-  .steps li:last-child { border-bottom: none; }
-  .steps li::before { content: "問" counter(s); display: inline-block; width: 3.6em; text-indent: 0; font-family: "Shippori Mincho", serif; font-weight: 700; color: var(--navy); }
-  .steps li small { color: var(--sub); margin-left: 10px; font-size: 13px; text-indent: 0; display: inline-block; }
-  .start-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 22px 0 26px; }
-  .points { margin: 0; padding: 14px 0 0 1.2em; border-top: 1px solid var(--line); font-size: 14.5px; }
-  .points li { margin-bottom: 4px; }
+  /* はじめの画面 */
+  h1 { font-size: 27px; margin: 9px 0 13px; letter-spacing: .01em; }
+  .lead { margin: 0 0 17px; }
+  /* 焙煎度の色見本。幅は種類の多さで変わる */
+  .tones { margin: 0 0 25px; }
+  .tones div { display: flex; }
+  .tones i { font-style: normal; font-size: 13px; color: #fff; padding: 47px 0 5px 9px; flex: 3; }
+  .tones i:nth-child(1) { background: #a96c37; } .tones i:nth-child(2) { background: #925630; flex: 5; } .tones i:nth-child(3) { background: #633620; flex: 2.4; } .tones i:nth-child(4) { background: #351d13; flex: 6; }
+  .tones figcaption { font-size: 12px; color: var(--sub); margin-top: 3px; }
+  .sheet-intro h2 { margin: 0 0 3px; font-size: 16px; color: var(--leaf); }
+  .steps { list-style: none; margin: 0 0 21px; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 41px 88px 1fr; align-items: baseline; padding: 3px 0; font-size: 15px; border-bottom: 1px dotted #b9b9a5; }
+  .steps li::before { content: "問" counter(s); font-size: 13px; color: var(--leaf); }
+  .steps li small { color: var(--sub); font-size: 13px; }
+  .start-actions { margin: 0 0 27px; }
+  .start-actions .btn { display: block; min-height: 54px; padding: 0 47px; font-size: 18px; margin-bottom: 7px; border-radius: 6px; }
+  .points { margin: 0; padding: 0 0 0 1.3em; font-size: 14px; }
 
   /* 質問 */
-  .progress { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; font-size: 13.5px; color: var(--sub); }
-  .progress .bar { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; max-width: 200px; }
+  .progress { display: flex; align-items: center; gap: 11px; font-size: 12px; color: var(--sub); margin-top: 9px; }
+  .progress .bar { width: 190px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
   .bar i { display: none; }
-  .bar b { height: 6px; background: var(--line); }
-  .bar b.on { background: var(--navy); }
-  .q-num { font-family: "Shippori Mincho", serif; font-weight: 700; color: var(--navy); font-size: 18px; margin: 10px 0 0; }
-  .q-title { font-size: 26px; margin: 0 0 4px; }
-  .q-help { margin: 0 0 18px; color: var(--sub); font-size: 14.5px; }
-  .options { border-top: 1px solid var(--ink); }
-  .opt { display: grid; grid-template-columns: 22px 1fr; gap: 14px; align-items: start; width: 100%; text-align: left; padding: 13px 12px; background: #fff; border: none; border-bottom: 1px solid var(--line); cursor: pointer; }
-  .opt::before { content: ""; width: 18px; height: 18px; border: 1.5px solid #6b7080; margin-top: 3px; background: #fff; }
-  .opt:hover { background: var(--nt); }
-  .opt[aria-pressed="true"] { background: var(--nt); }
-  .opt[aria-pressed="true"]::before { background: var(--navy); background-clip: content-box; padding: 2px; border-color: var(--navy); }
-  .opt b { display: block; font-size: 16px; }
-  .opt small { display: block; font-size: 13.5px; color: var(--sub); line-height: 1.6; }
-  .q-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+  .bar b { height: 11px; background: #dcdccb; }
+  .bar b.on { background: #7f9f5f; }
+  .q-num { font-weight: 700; color: var(--leaf); font-size: 15px; margin: 19px 0 0; }
+  .q-title { font-size: 23px; margin: 0 0 5px; }
+  .q-help { margin: 0 0 15px; font-size: 14px; color: var(--sub); }
+  .options { border-top: 1px solid #b9b9a5; }
+  .opt { position: relative; display: block; width: 100%; min-height: 60px; text-align: left; padding: 9px 12px 10px 43px; background: #fff; border: 0; border-bottom: 1px solid #b9b9a5; cursor: pointer; }
+  .opt::before { content: ""; position: absolute; left: 13px; top: 17px; width: 16px; height: 16px; border: 1px solid #6b6b60; border-radius: 50%; background: #fff; }
+  .opt:hover { background: #fbf6e3; }
+  .opt[aria-pressed="true"] { background: #fff4c9; }
+  .opt[aria-pressed="true"]::before { border: 5px solid var(--leaf); }
+  .opt b { display: block; font-size: 16px; line-height: 1.6; }
+  .opt small { display: block; font-size: 13px; color: var(--sub); line-height: 1.5; }
+  .q-foot { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; margin-top: 13px; }
 
   /* 結果 */
-  .result-head { border-bottom: 1px solid var(--ink); padding-bottom: 12px; margin-bottom: 22px; }
-  .result-head .q-title { font-size: 28px; }
-  .result-head p { margin: 4px 0 0; }
-  .best { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
-  .best h3 { font-size: 24px; margin: 0 0 2px; }
-  .best h3 .no { color: var(--navy); margin-right: 6px; }
-  .cat { margin: 0 0 10px; font-size: 13.5px; color: var(--sub); }
-  .desc { margin: 0 0 14px; }
-  .specs { display: grid; grid-template-columns: 6em 1fr; margin: 0 0 16px; border-top: 1px solid var(--ink); font-size: 14.5px; }
-  .specs dt, .specs dd { margin: 0; padding: 6px 10px; border-bottom: 1px solid var(--line); }
-  .specs dt { background: var(--nt); font-weight: 700; }
-  .reasons { margin: 0 0 16px; }
-  .reasons b { display: block; font-size: 14.5px; margin-bottom: 2px; }
-  .reasons ul { margin: 0; padding-left: 1.2em; }
-  .price { margin: 0 0 14px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; font-size: 14px; }
-  .price strong { font-family: "Shippori Mincho", serif; font-size: 28px; font-variant-numeric: tabular-nums; }
-  .memo { margin: 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--navy); font-size: 14.5px; }
-  .memo b { display: block; color: var(--navy); }
-  .alts { margin-top: 26px; }
-  .alts h4 { font-size: 19px; margin: 0 0 4px; }
-  .alt { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .alt:first-of-type { border-top: 1px solid var(--ink); }
+  .result-head .q-title { font-size: 25px; margin-top: 11px; }
+  .result-head p { margin: 0 0 21px; }
+  /* 豆の写真の代わりに、焙煎度の色 */
+  .tone { display: block; color: #fff; font-size: 13px; }
+  .best { border: 1px solid #cdb78f; background: #fff; padding: 0 19px 21px; }
+  .best .tone { margin: 0 -19px; padding: 31px 19px 4px; }
+  .best h3 { font-size: 24px; margin: 13px 0 0; }
+  .best h3 .no { color: var(--leaf); margin-right: 6px; }
+  .cat { margin: 0 0 7px; font-size: 13px; color: var(--sub); }
+  .desc { margin: 0 0 13px; }
+  .specs { display: grid; grid-template-columns: 78px 1fr; margin: 0 0 17px; font-size: 13px; border-top: 1px solid #d3d3c2; max-width: 390px; }
+  .specs dt, .specs dd { margin: 0; padding: 4px 8px; border-bottom: 1px solid #d3d3c2; }
+  .specs dt { background: #f4f1e6; }
+  .reasons { margin: 0 0 13px; }
+  .reasons b { display: block; font-size: 14px; color: var(--leaf); }
+  .reasons ul { margin: 0; padding-left: 1.3em; font-size: 14px; }
+  .price { margin: 0 0 13px; font-size: 14px; }
+  .price strong { font-size: 27px; line-height: 1.4; margin: 0 5px 0 11px; color: #b3261e; font-variant-numeric: tabular-nums; }
+  .memo { margin: 0; font-family: "Klee One", "Hiragino Maru Gothic ProN", sans-serif; font-weight: 600; font-size: 16px; line-height: 1.75; color: #3a4f7a; }
+  .memo b { display: block; font-size: 13px; }
+  .alts { margin-top: 29px; }
+  .alts h4 { font-size: 17px; margin: 0; border-bottom: 2px solid var(--leaf); }
+  .alt { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 13px; padding: 13px 0 11px; }
+  .alt + .alt { border-top: 1px dotted #b9b9a5; }
+  .alt .tone { font-size: 11px; line-height: 1.35; padding: 21px 0 4px 5px; align-self: start; }
   .alt h5 { margin: 0; font-size: 16px; }
-  .alt p { margin: 2px 0 0; font-size: 14px; }
-  .alt p.spec { color: var(--sub); font-size: 13px; }
-  .alt .alt-price { font-size: 17px; font-weight: 700; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
-  .alt .alt-price span { display: block; font-size: 12px; font-weight: 400; color: var(--sub); }
-  .caution { margin: 26px 0 0; border: 1px solid var(--line); padding: 12px 16px; font-size: 14px; }
-  .caution b { display: block; }
-  .caution p { margin: 4px 0 0; }
-  .answers { margin-top: 26px; }
-  .answers h4 { font-size: 17px; margin: 0 0 6px; }
-  .answers dl { display: grid; grid-template-columns: 7em 1fr; margin: 0; border-top: 1px solid var(--ink); font-size: 14.5px; }
-  .answers dt, .answers dd { margin: 0; padding: 6px 10px; border-bottom: 1px solid var(--line); }
-  .answers dt { color: var(--sub); }
-  .result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .alt p { margin: 2px 0 0; font-size: 13px; line-height: 1.7; }
+  .alt p.spec { color: var(--sub); font-size: 12px; margin: 0; }
+  .alt .alt-price { font-size: 17px; font-weight: 700; white-space: nowrap; text-align: right; }
+  .alt .alt-price span { display: block; font-size: 11px; font-weight: 400; color: var(--sub); }
+  .caution { margin: 23px 0 0; font-size: 13px; line-height: 1.8; background: #fdeeee; border: 1px solid #dba9a5; padding: 9px 13px 11px; }
+  .caution b { color: #b3261e; } .caution p { margin: 3px 0 0; }
+  .answers { margin-top: 25px; }
+  .answers h4 { font-size: 14px; margin: 0 0 3px; }
+  .answers dl { display: grid; grid-template-columns: 80px 1fr; margin: 0; font-size: 13px; }
+  .answers dt { color: var(--sub); } .answers dd { margin: 0; }
+  .result-actions { display: flex; gap: 8px 9px; flex-wrap: wrap; align-items: center; margin-top: 23px; }
+  .result-actions .btn-primary { background: #c9571c; border-color: #a34110; font-size: 16px; padding: 10px 26px; border-radius: 24px; }
+  .result-actions .btn-primary:hover { background: #a34110; }
+  #retryBtn { border: 0; background: none; color: var(--link); text-decoration: underline; padding: 6px 7px; }
 
-  /* サイド */
-  aside.side { border-top: 1px solid var(--ink); }
-  .side section { padding: 14px 0 18px; border-bottom: 1px solid var(--line); }
-  .side h2 { font-size: 17px; margin: 0 0 8px; }
-  .news { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-  .news li { padding: 5px 0; }
-  .news time { display: block; color: var(--sub); font-size: 12.5px; }
-  .words .ph { margin-bottom: 10px; }
-  .words blockquote { margin: 0; font-family: "Shippori Mincho", serif; font-weight: 600; font-size: 15px; line-height: 1.95; }
-  .words blockquote p { margin: 0 0 8px; }
-  .words .by { font-size: 12.5px; color: var(--sub); margin: 4px 0 0; }
-  .info { display: grid; grid-template-columns: 5em 1fr; margin: 0; font-size: 14px; }
-  .info dt { color: var(--sub); }
-  .info dd { margin: 0 0 4px; }
+  /* 右の欄 */
+  aside.side { font-size: 13px; }
+  .side section { margin-bottom: 27px; }
+  .side h2 { font-size: 14px; margin: 0 0 7px; padding: 3px 9px; background: var(--leaf); color: #fff; }
+  .side .words h2 { background: none; color: var(--leaf); padding: 0; font-size: 18px; margin-bottom: 1px; }
+  .side section:last-child h2 { background: var(--kraft); color: var(--ink); }
+  .news { list-style: none; margin: 0; padding: 0; line-height: 1.6; }
+  .news li { padding: 0 0 8px; }
+  .news time { display: block; color: var(--sub); font-size: 11px; }
+  .news .past { font-size: 12px; } .news .past a { color: #6a4f8f; }
+  .words { padding-left: 2px; }
+  .words blockquote { margin: 0; line-height: 1.95; }
+  .words blockquote p { margin: 0 0 7px; }
+  .words .by { font-size: 11px; color: var(--sub); margin: 0; }
+  .info { margin: 0; line-height: 1.7; border: 1px solid #cdb78f; padding: 7px 9px 3px; }
+  .info dt { font-weight: 700; font-size: 12px; } .info dd { margin: 0 0 6px; }
 
-  footer { border-top: 1px solid var(--ink); font-size: 13.5px; }
-  .foot { display: grid; grid-template-columns: 1fr auto; gap: 18px 40px; padding-top: 24px; padding-bottom: 18px; }
-  .foot .fname { font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 18px; letter-spacing: .06em; }
-  .foot p { margin: 4px 0 0; }
-  .foot ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 26px; }
-  .foot li a { color: var(--ink); }
-  .foot .demo { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12.5px; color: var(--sub); }
-  .foot .demo b { color: var(--ink); }
-  .foot .demo p { margin: 2px 0 0; }
-  .copy { font-size: 12px; color: var(--sub); padding: 0 20px 24px; max-width: 1080px; margin: 0 auto; }
-  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #fff; border: 1px solid var(--ink); padding: 8px 18px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100% - 32px); }
+  footer { border-top: 1px solid #cdb78f; background: #f3e9d6; font-size: 12px; line-height: 1.8; }
+  .foot { display: grid; grid-template-columns: 1fr auto; gap: 11px 37px; padding-top: 19px; padding-bottom: 9px; }
+  .foot .fname { font-weight: 700; font-size: 14px; }
+  .foot p { margin: 1px 0 0; }
+  .foot ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 25px; }
+  .foot .demo { grid-column: 1 / -1; }
+  .copy { font-size: 11px; color: var(--sub); padding: 0 17px 23px; max-width: 984px; margin: 0 auto; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 17px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: calc(100% - 32px); width: max-content; }
   .toast.show { opacity: 1; }
 
-  @media (max-width: 880px) {
-    .layout { grid-template-columns: 1fr; gap: 30px; }
-    .gnav { width: 100%; overflow-x: auto; }
-    .gnav ul { flex-wrap: nowrap; }
-    .gnav a { white-space: nowrap; padding: 8px 10px 10px; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 37px; }
+    aside.side { border-top: 3px double #cdb78f; padding-top: 19px; font-size: 14px; }
+    .news li { padding-bottom: 11px; }
   }
   @media (max-width: 560px) {
-    body { font-size: 15px; }
-    .wrap { padding: 0 16px; }
-    h1 { font-size: 24px; }
+    .wrap { padding-left: 13px; padding-right: 13px; }
+    .sample-bar { padding: 6px 13px; }
+    header.site .wrap { padding-top: 13px; }
+    .logo .name { font-size: 25px; } .logo .tag { font-size: 12px; }
+    .gnav { margin: 11px -13px 0; }
+    .gnav a { padding: 11px 10px; font-size: 13px; }
+    .gnav li { border-bottom: 1px solid #e3d3b3; }
+    h1 { font-size: 23px; }
+    .tones { margin-left: -13px; margin-right: 21px; }
+    .tones i { font-size: 12px; padding-left: 6px; }
+    .tones figcaption { padding-left: 13px; }
+    .steps li { grid-template-columns: 36px 77px 1fr; }
+    .start-actions .btn { width: 100%; }
     .q-title { font-size: 21px; }
-    .ph.hero { aspect-ratio: 16 / 9; }
-    .best { grid-template-columns: 1fr; gap: 14px; }
-    .best .ph { aspect-ratio: 16 / 9; }
+    .best { margin: 0 -5px; padding: 0 13px 17px; } .best .tone { margin: 0 -13px; padding-left: 13px; }
     .best h3 { font-size: 21px; }
-    .alt { grid-template-columns: 56px minmax(0, 1fr); gap: 10px 12px; }
-    .alt .alt-price { grid-column: 2; text-align: left; }
-    .alt .alt-price span { display: inline; margin-left: 6px; }
-    .start-actions .btn, .result-actions .btn { width: 100%; }
+    .alt { grid-template-columns: 56px minmax(0, 1fr); }
+    .alt .alt-price { grid-column: 2; text-align: left; margin-top: -8px; }
+    .alt .alt-price span { display: inline; margin-left: 7px; }
+    .result-actions .btn { min-height: 46px; }
     .foot { grid-template-columns: 1fr; }
+    .foot li { padding: 5px 0; }
   }
-  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -193,7 +201,7 @@
     <section id="start">
       <h1>どの豆を選べばいいか、迷ったときに</h1>
       <p class="lead">店頭でお客さまにうかがっていることを、5つの質問にまとめました。味の好みや飲む場面、いれ方を選んでいただくと、いまお店にある豆から合いそうなものをお出しします。</p>
-      <div class="ph hero"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>写真：焙煎機と豆の並ぶ店内</span></div>
+      <figure class="tones"><div><i>浅煎り</i><i>中煎り</i><i>中深煎り</i><i>深煎り</i></div><figcaption>焙煎の色の目安です。右へいくほど苦みが強くなります。</figcaption></figure>
       <div class="sheet-intro">
         <h2>おうかがいすること</h2>
         <ol class="steps"><li>味の好み<small>酸味寄りか、苦み寄りか</small></li><li>飲む場面<small>朝・合間・食後・夜・贈りもの</small></li><li>飲み方<small>ブラック・ミルク・アイス</small></li><li>いれ方<small>道具に合わせて挽き方を決めます</small></li><li>ご予算<small>1袋あたり</small></li></ol>
@@ -227,11 +235,10 @@
   <aside class="side">
     <section>
       <h2>お知らせ</h2>
-      <ul class="news"><li><time datetime="2026-12-20">2026.12.20</time><a href="#">年末年始の営業日と、焙煎のお休みについて</a></li><li><time datetime="2026-12-10">2026.12.10</time><a href="#">冬季限定の深煎りブレンドを焙煎しました</a></li><li><time datetime="2026-11-26">2026.11.26</time><a href="#">デカフェの豆を2種類から4種類に増やしました</a></li><li><time datetime="2026-11-08">2026.11.08</time><a href="#">ハンドドリップの店頭講習（各回3名）の日程を更新しました</a></li></ul>
+      <ul class="news"><li><time datetime="2026-12-20">2026.12.20</time><a href="#">年末年始の営業日と、焙煎のお休みについて</a></li><li><time datetime="2026-12-10">2026.12.10</time><a href="#">冬季限定の深煎りブレンドを焙煎しました</a></li><li><time datetime="2026-11-26">2026.11.26</time><a href="#">デカフェの豆を2種類から4種類に増やしました</a></li><li><time datetime="2026-11-08">2026.11.08</time><a href="#">ハンドドリップの店頭講習（各回3名）の日程を更新しました</a></li><li class="past"><time datetime="2026-08-07">2026/8/7</time><a href="#">お盆も火・水以外は開けています。アイス用の豆は早めになくなることがあります</a></li><li class="past"><time datetime="2026-04-02">2026/4/2</time><a href="#">いれ方の手引きに、フレンチプレスのページを足しました</a></li><li class="past"><time datetime="2025-12-24">2025/12/24</time><a href="#">年末年始のお休みについて（終わりました）</a></li></ul>
     </section>
     <section class="words">
       <h2>店主より</h2>
-      <div class="ph r43"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>写真：焙煎中の店主</span></div>
       <blockquote><p>おいしいと感じる豆は、人によって、また飲む時間によっても変わります。</p><p>この診断は、店頭での会話を短くまとめたものです。結果はあくまで入口なので、気になる豆があれば少量から試してみてください。店頭では試飲もできます（架空）。</p></blockquote>
       <p class="by">珈琲豆 くるみ焙煎所 店主　胡桃沢 ゆう（架空）</p>
     </section>
@@ -249,7 +256,7 @@
       <p>〒000-0000 ○○県△△市焙煎町4-5-6（架空の住所）<br>TEL 000-0000-0000<br>11:00〜19:00 ／ 火曜・水曜定休</p>
     </div>
     <ul><li><a href="#">豆の一覧</a></li><li><a href="#">焙煎について</a></li><li><a href="#">豆えらびの診断</a></li><li><a href="#">いれ方の手引き</a></li><li><a href="#">お店のこと</a></li><li><a href="#">お問い合わせ</a></li></ul>
-    <div class="demo" id="sampleFoot"><b>このページは架空のサンプルです</b><p>店名・人名・商品・価格・住所・電話番号はすべて架空です。写真の位置には枠だけを置いています。自主制作の診断ページのサンプルとして作成しました。</p></div>
+    <div class="demo" id="sampleFoot"><b>このページは架空のサンプルです</b><p>店名・人名・商品・価格・住所・電話番号はすべて架空です。写真は使わず、焙煎度の色で示しています。自主制作の診断ページのサンプルとして作成しました。</p></div>
   </div>
   <div class="copy">&copy; 珈琲豆 くるみ焙煎所（架空サンプル）　外部の画像・通信は使用していません（文字はGoogle Fontsを使用）。</div>
 </footer>
@@ -399,8 +406,6 @@ SITE.items.forEach(it => {
   it.priceText = it.price.toLocaleString("ja-JP") + "円";
   it.cat = (it.decaf ? "デカフェ ／ " : "") + it.size;
   it.specs = [["焙煎度", it.roast], ["産地", it.origin], ["内容量", it.size]];
-  it.ph = "写真：" + it.name.replace(/「.*」/, "") + "の豆";
-  it.phShort = "写真";
 });
 SITE.resultNote = ans => {
   const extra = ans.scene === "nocaf"
@@ -411,7 +416,12 @@ SITE.resultNote = ans => {
 const $ = s => document.querySelector(s);
 const QUESTIONS = SITE.questions, ITEMS = SITE.items;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const ph = (label, cls) => `<div class="ph ${cls}"><svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"><line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/></svg><span>${esc(label)}</span></div>`;
+const ROAST_TONE = { "浅煎り": "#b87940", "中煎り": "#925630", "中深煎り": "#633620", "深煎り": "#351d13" };
+/* 写真の代わりに焙煎度の色を見せる（2種入りは2色） */
+const tone = roast => {
+  const t = String(roast || "").split("・").map(r => ROAST_TONE[r] || "#925630");
+  return `<span class="tone" style="background:${t[1] ? `linear-gradient(90deg,${t[0]} 50%,${t[1]} 50%)` : t[0]}">${esc(roast)}</span>`;
+};
 const opt = (q, v) => q.options.find(o => o.v === v);
 
 /* ---------- 診断ロジック ----------
@@ -506,7 +516,7 @@ function renderResult() {
       <p>${esc(SITE.resultLead)}</p>
     </div>
     <article class="best" id="best" data-id="${b.id}">
-      ${ph(b.ph || "写真", "sq")}
+      ${tone(b.roast)}
       <div>
         <h3><span class="no">1.</span>${esc(b.name)}</h3>
         <p class="cat">${esc(b.cat)}</p>
@@ -521,7 +531,7 @@ function renderResult() {
       <h4>ほかの候補</h4>
       ${alts.map((r, i) => `
       <div class="alt" data-id="${r.it.id}">
-        ${ph(r.it.phShort || "写真", "sq")}
+        ${tone(r.it.roast)}
         <div>
           <h5>${i + 2}. ${esc(r.it.name)}</h5>
           <p class="spec">${esc(specLine(r.it))}</p>

@@ -5,100 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>料金シミュレーター｜しらかば住まい清掃（架空）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#222;--sub:#5d5d5d;--line:#cfcfcf;--g:#1f5940;--gt:#eef3f0}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.75;font-size:15px}
-a{color:var(--g)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.sample{font-size:12.5px;color:var(--sub);border-bottom:1px solid var(--line);padding:6px 0}
-header{border-bottom:3px solid var(--g)}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:14px 20px 12px}
-.shop{font-size:21px;font-weight:700;color:var(--g);text-decoration:none;line-height:1.3}
-.shop small{display:block;font-size:12px;color:var(--sub);font-weight:400}
-.tel{text-align:right;font-size:12.5px;color:var(--sub);line-height:1.4}
-.tel b{display:block;font-size:20px;color:var(--ink);letter-spacing:.02em}
-.crumbs{font-size:12.5px;color:var(--sub);padding:10px 0}
-.crumbs a{color:var(--sub)}
-h1{font-size:24px;line-height:1.4;margin:6px 0 6px}
-.lead{margin:0 0 6px;max-width:42em}
-.lead-note{font-size:13px;color:var(--sub);margin:0 0 24px}
+/* 事務の人が表計算で作った見積書を、そのままページにしたもの。黄色いマスが入力欄 */
+:root{--ink:#1b1b1b;--sub:#525252;--blue:#0b4f8a;--in:#ffffcc;--rule:#8c8c8c}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font-family:"MS PGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif;line-height:1.65;font-size:14px;line-break:strict;-webkit-text-size-adjust:100%}
+a{color:#0033cc}
+.wrap{max-width:1046px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid #e08a00;outline-offset:1px}
+.sample{font-size:12px;background:#eee;padding:5px 0}
+header{border-bottom:3px solid var(--blue)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:4px 24px;flex-wrap:wrap;padding-top:9px;padding-bottom:7px}
+.shop{font-size:19px;font-weight:700;color:var(--blue);text-decoration:none;line-height:1.4}
+.shop small{display:block;font-size:12px;color:var(--ink);font-weight:400}
+.tel{font-size:12px}
+.tel b{font-size:17px;margin-left:7px;color:#d00f12}
+.crumbs{font-size:12px;padding:7px 0 13px}
+h1{font-size:21px;line-height:1.5;margin:0 0 3px}
+.lead{margin:0;max-width:56em}
+.lead-note{color:#c0140f;margin:2px 0 0}
+.upd{font-size:12px;color:var(--sub);margin:7px 0 5px;text-align:right}
 
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:36px;align-items:start;padding-bottom:40px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 446px;gap:25px;align-items:start;padding-bottom:37px}
 /* 入力側 */
-.step{border-top:1px solid var(--ink);padding:14px 0 20px}
-.step h2{font-size:16px;margin:0 0 10px;display:flex;gap:10px;align-items:baseline}
-.step h2 .n{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;background:var(--g);color:#fff;font-size:13px;border-radius:2px}
-.hint{font-size:13px;color:var(--sub);margin:8px 0 0}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
-.pair label{display:block;font-size:13.5px;font-weight:700;margin-bottom:4px}
-select,input[type=number]{font:inherit;font-size:16px;height:40px;padding:0 10px;border:1px solid #8c8c8c;border-radius:2px;background:#fff;width:100%}
-input[type=number]{width:80px;text-align:right}
-.ac{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;border-bottom:1px dotted var(--line);padding:8px 0}
-.ac .nm{font-weight:700}
-.ac .pr{font-size:13px;color:var(--sub);display:block;font-weight:400}
-.ac .qty{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.chk{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px dotted var(--line);cursor:pointer}
-.chk:hover{background:var(--gt)}
-.chk input{width:18px;height:18px;margin:0;accent-color:var(--g)}
+.cols>div:first-child{border:1px solid var(--rule)}
+.step{padding:0 0 11px}
+.step h2{font-size:14px;line-height:1.5;margin:0 0 9px;padding:4px 9px;background:#d9e6f2;border-bottom:1px solid var(--rule)}
+.step+.step h2{border-top:1px solid var(--rule)}
+.step h2 .n{margin-right:8px}
+.step h2 .n::after{content:"."}
+.step:nth-child(3) h2{background:#d5eadb}
+.step:nth-child(4) h2{background:#e9e9e9}
+.step:nth-child(4){padding-bottom:5px}
+.hint{font-size:12px;color:var(--sub);margin:7px 11px 0}
+.pair{display:grid;grid-template-columns:1fr 1.3fr;gap:9px 13px;padding:0 11px}
+.pair label{display:block;font-size:13px}
+select,input[type=number]{font:inherit;font-size:16px;height:38px;padding:0 7px;border:1px solid #6e6e6e;border-radius:0;background:var(--in);color:var(--ink);width:100%}
+input[type=number]{width:71px;text-align:right}
+.ac{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 11px}
+.ac .pr{margin-left:13px;color:var(--sub);font-size:13px}
+.ac .qty{white-space:nowrap}
+.chk{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;min-height:35px;padding:3px 11px;cursor:pointer}
+.step:nth-child(3) .chk{border-top:1px dotted #a9a9a9}
+.step:nth-child(3) .chk:first-of-type{border-top:0}
+.chk:hover{background:#f4f4f4}
+.chk:has(input:checked){background:var(--in)}
+.chk span{min-width:0}
+.chk input{width:17px;height:17px;margin:0}
+.chk small{font-size:12px}
 .chk .yen{white-space:nowrap;font-variant-numeric:tabular-nums}
-.chk.out .yen{font-size:13px;color:var(--sub)}
-/* 見積書側 */
-.estimate{position:sticky;top:16px;border:1px solid var(--ink);padding:22px 22px 18px}
-.estimate .ttl{font-family:"BIZ UDPMincho","Hiragino Mincho ProN",serif;font-size:22px;text-align:center;letter-spacing:.3em;margin:0 0 2px;font-weight:700}
-.estimate .ttl-s{text-align:center;font-size:12px;color:var(--sub);margin:0 0 14px}
-.to{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:13px;margin-bottom:14px}
-.to .name{border-bottom:1px solid var(--ink);min-width:150px;padding-bottom:2px;font-family:"BIZ UDPMincho",serif;font-size:15px}
-.to .meta{text-align:right;color:var(--sub);line-height:1.5;font-size:12px}
-.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:8px 2px;margin-bottom:12px}
-.sum span{font-size:13.5px}
-.sum .amount{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--g)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top}
-thead th{font-size:12px;color:var(--sub);font-weight:400;border-bottom:1px solid var(--ink)}
-td.yen,th.yen{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.empty{color:var(--sub);text-align:center;padding:16px 4px}
-.cond{font-size:12px;color:var(--sub);margin:10px 0 0;line-height:1.65}
-.issuer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:12px;font-size:12px;line-height:1.5}
-.issuer b{font-size:13.5px}
-.stamp{width:46px;height:46px;border:1.5px solid #b3402f;color:#b3402f;font-family:"BIZ UDPMincho",serif;font-size:11px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:2px;flex:none}
 
-.send{border-top:1px solid var(--ink);padding:16px 0 0;margin-top:8px}
-.send h2{font-size:16px;margin:0 0 6px}
-textarea{width:100%;min-height:150px;font:inherit;font-size:14px;padding:10px;border:1px solid #8c8c8c;border-radius:2px;background:#fafafa}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;font:inherit;font-size:15px;font-weight:700;background:var(--g);color:#fff;border:1px solid var(--g);border-radius:3px;cursor:pointer;text-decoration:none}
-.btn.sub{background:#fff;color:var(--g)}
-.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #e0a100;outline-offset:1px}
-#copied{min-height:1.5em}
+/* 見積書 */
+.estimate{background:#fff;border:1px solid #333;padding:15px 17px 17px}
+.estimate .ttl{font-family:"MS PMincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;font-size:22px;line-height:1.4;text-align:center;letter-spacing:.35em;text-indent:.35em;margin:0 auto;font-weight:700;width:max-content;border-bottom:3px double #333}
+.estimate .ttl-s{text-align:center;font-size:12px;margin:2px 0 11px}
+.to{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:9px}
+.to .name{border-bottom:1px solid #333;min-width:157px;font-size:15px}
+.to .meta{text-align:right;font-size:12px;line-height:1.55}
+.sum{display:flex;border:2px solid #333;margin-bottom:-1px}
+.sum span:first-child{font-size:13px;background:#e9e9e9;display:flex;align-items:center;padding:0 11px;border-right:1px solid #333}
+.sum .amount{flex:1;text-align:right;padding-right:10px;font-size:25px;line-height:46px;font-weight:700;font-variant-numeric:tabular-nums}
+.estimate table{width:100%;border-collapse:collapse;font-size:13px;margin-top:9px}
+.estimate th,.estimate td{border:1px solid var(--rule);padding:4px 8px;text-align:left;vertical-align:top}
+.estimate thead th{font-size:12px;font-weight:400;background:#e9e9e9;text-align:center}
+.estimate td.yen,.estimate th.yen{white-space:nowrap;width:112px;font-variant-numeric:tabular-nums}
+.estimate td.yen{text-align:right}
+.estimate td.empty{color:var(--sub);padding:13px 8px 31px}
+.cond{font-size:11px;margin:7px 0 0;line-height:1.65}
+.issuer{display:flex;justify-content:flex-end;align-items:center;gap:11px;margin-top:13px;font-size:12px;line-height:1.55}
+.issuer b{font-size:14px}
+.stamp{width:49px;height:43px;border:1px solid #c33;color:#c33;font-size:10px;line-height:1.3;display:flex;align-items:center;justify-content:center;text-align:center;flex:none}
+
+.send{background:#f5f5f5;border:1px solid #c4c4c4;padding:11px 15px 15px}
+.send h2{font-size:15px;margin:0 0 2px}
+textarea{display:block;width:100%;min-height:171px;font:inherit;font-size:13px;line-height:1.7;padding:7px 9px;border:1px solid #6e6e6e;border-radius:0;background:#fff;color:var(--ink)}
+.actions{display:flex;gap:7px 15px;flex-wrap:wrap;align-items:center;margin:9px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 17px;font:inherit;background:#e6e6e6;color:var(--ink);border:1px solid #777;border-radius:3px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#d6d6d6}
+.btn.sub{background:none;border:0;padding:0;color:#0033cc;text-decoration:underline}
+#copied{min-height:20px;margin:5px 0 0;color:#c0140f}
 
 .mbar{display:none}
-footer{border-top:1px solid var(--line);padding:20px 0 30px;font-size:12.5px;color:var(--sub)}
-footer p{margin:0 0 4px}
+footer{border-top:1px solid var(--rule);padding:11px 0 23px;font-size:12px}
+footer p{margin:0 0 3px}
 
-@media(max-width:880px){
-  .cols{grid-template-columns:1fr;gap:20px}
-  .estimate{position:static}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:2px solid var(--g);padding:8px 16px calc(8px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:10px}
-  .mbar span{font-size:12.5px}
-  .mbar b{font-size:20px;color:var(--g);font-variant-numeric:tabular-nums}
-  .mbar a{height:36px;font-size:14px}
-  footer{padding-bottom:80px}
+/* PC：見積書は入力欄の横だけで追従し、問い合わせ欄はその下の段に置く（重ならない） */
+@media(min-width:901px){
+  .cols>div:last-child{display:contents}
+  .slip{align-self:stretch}
+  .estimate{position:sticky;top:11px}
+  .send{grid-column:1/-1;margin-right:131px}
+}
+@media(max-width:900px){
+  .cols{grid-template-columns:minmax(0,1fr);gap:19px}
+  .send{margin-top:19px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--in);border-top:2px solid #333;padding:6px 13px calc(6px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:12px}
+  .mbar span{font-size:12px;line-height:1.3}
+  .mbar b{font-size:21px}
+  .mbar a{min-height:44px}
+  .ac,.chk{min-height:44px}
+  select,input[type=number]{height:44px}
+  .btn{min-height:44px}
+  footer{padding-bottom:87px}
 }
 @media(max-width:560px){
-  h1{font-size:21px}
-  .head{padding:12px 16px 10px}
-  .wrap{padding:0 16px}
-  .tel{text-align:left}
-  .pair{grid-template-columns:1fr}
-  .estimate{padding:18px 14px 14px}
-  .estimate .ttl{font-size:19px}
-  .sum .amount{font-size:24px}
-  .actions .btn{width:100%}
+  .wrap{padding-left:11px;padding-right:11px}
+  .shop{font-size:18px}
+  h1{font-size:19px}
+  .cols>div:first-child{margin:0 -5px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .ac .pr{display:block;margin:0}
+  .estimate{padding:13px 10px 15px;margin:0 -5px}
+  .to .name{min-width:108px}
+  .send{padding:9px 10px 13px}
 }
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -116,6 +138,7 @@ footer p{margin:0 0 4px}
 <p class="lead">間取りと掃除したい場所を選ぶと、見積書の欄に概算の合計が出ます。お電話の前に、おおよその金額を確かめるのにお使いください。</p>
 <p class="lead-note">表示される金額は概算です。正式な見積りは、現地で汚れの状態を確認してからお出しします。</p>
 
+<p class="upd">黄色いマスと□を選ぶと見積書が変わります。<span style="white-space:nowrap">（最終更新 2026年12月15日）</span></p>
 <form id="sim" class="cols">
 <div>
   <section class="step">
@@ -167,7 +190,7 @@ footer p{margin:0 0 4px}
 </div>
 
 <div>
-  <div class="estimate" aria-labelledby="estTitle">
+  <div class="slip"><div class="estimate" aria-labelledby="estTitle">
     <p class="ttl" id="estTitle">御見積書</p>
     <p class="ttl-s">（シミュレーターによる概算）</p>
     <div class="to">
@@ -182,7 +205,7 @@ footer p{margin:0 0 4px}
       <div><b>しらかば住まい清掃</b><br>架空県白樺市本町7-8-9<br>電話 000-000-0000</div>
       <div class="stamp" aria-hidden="true">しらかば<br>清掃</div>
     </div>
-  </div>
+  </div></div>
 
   <section class="send">
     <h2>この内容で問い合わせる</h2>

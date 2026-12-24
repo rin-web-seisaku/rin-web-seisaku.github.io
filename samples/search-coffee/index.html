@@ -4,182 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>星豆珈琲焙煎所（架空）｜コーヒー豆 検索・比較デモ</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #231a15; --sub: #6b625c; --line: #d8d3ce; --red: #9c3d1c; --tint: #f6f1ec; }
-  * { box-sizing: border-box; }
+/* 店主が表計算の価格表をそのまま載せて、少しずつ足してきたページ */
+  :root { --ink: #222; --sub: #555; --mute: #666; --roast: #3b2519; --cherry: #c00; --rule: #b5aca4; }
+  *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: #fff; color: var(--ink); line-height: 1.65; font-size: 15px;
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans CJK JP", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+  body { margin: 0; background: #fff; color: var(--ink); line-height: 1.6; font-size: 15px; line-break: strict;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Yu Gothic", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", sans-serif; }
   button, input, select { font: inherit; color: inherit; }
-  a { color: var(--red); }
-  :focus-visible { outline: 2px solid #d09000; outline-offset: 1px; }
-  .g { font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif; }
-  .inner { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  :focus-visible { outline: 2px solid #1a5fb4; outline-offset: 2px; }
+  .inner { max-width: 1190px; margin: 0 auto; padding: 0 15px; }
 
-  .notice { font-size: 12.5px; color: var(--sub); border-bottom: 1px solid var(--line); padding: 6px 20px; text-align: center; }
+  /* 焙煎度の色 */
+  [data-roast="浅煎り"], .chip-check:has([value="浅煎り"]) { --cup: #b87940; }
+  [data-roast="中煎り"], .chip-check:has([value="中煎り"]) { --cup: #925630; }
+  [data-roast="中深煎り"], .chip-check:has([value="中深煎り"]) { --cup: #633620; }
+  [data-roast="深煎り"], .chip-check:has([value="深煎り"]) { --cup: #351d13; }
+
+  .notice { font-size: 12px; line-height: 1.6; color: #444; padding: 5px 15px 6px; background: #f3f0ea; border-bottom: 1px solid #ddd5c9; }
   .notice strong { color: var(--ink); }
 
-  header.site { border-bottom: 2px solid var(--ink); }
-  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 14px; }
-  .brand h1 { margin: 0; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; font-size: 28px; letter-spacing: .06em; line-height: 1.25; }
-  .brand h1 span { font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--sub); margin-left: 6px; }
-  .brand p { margin: 2px 0 0; font-size: 13px; color: var(--sub); }
-  .shopinfo { font-size: 13px; line-height: 1.6; text-align: right; }
-  .shopinfo b { font-weight: 700; }
-
-  .intro { display: grid; grid-template-columns: 1fr auto; gap: 8px 28px; align-items: end; padding-top: 22px; padding-bottom: 4px; }
-  .intro h2 { margin: 0; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: 22px; }
-  .intro p { margin: 4px 0 0; font-size: 14px; max-width: 46em; }
-  .search-row { display: flex; gap: 8px; padding-top: 14px; padding-bottom: 14px; align-items: center; }
-  .search-row label.lbl { font-weight: 700; font-size: 14px; white-space: nowrap; }
-  .search-box { flex: 1; max-width: 520px; }
-  .search-box input { width: 100%; height: 40px; border: 1px solid #8e857e; border-radius: 2px; padding: 0 12px; font-size: 15px; background: #fff; }
-  .filter-toggle { display: none; height: 40px; border: 1px solid var(--ink); border-radius: 2px; padding: 0 14px; background: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .filter-toggle .badge { margin-left: 4px; font-weight: 700; color: var(--red); }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; padding-top: 17px; padding-bottom: 11px; }
+  .brand h1 { margin: 0; font-weight: 700; font-size: 27px; line-height: 1.35; color: var(--roast); letter-spacing: .02em; }
+  .brand h1 span { font-size: 13px; font-weight: 400; color: var(--sub); }
+  .brand p { margin: 1px 0 0 2px; font-size: 12px; color: var(--sub); }
+  .shopinfo { font-size: 13px; line-height: 1.75; border: 1px solid #c9b98f; background: #fffbe8; padding: 5px 13px 6px; }
+  .shopinfo b { color: #7a4a1c; }
+  .intro h2 { margin: 0; font-weight: 700; font-size: 18px; line-height: 1.5; color: #fff; background: var(--roast); padding: 6px 12px 5px; }
+  .intro p { margin: 11px 0 0 3px; font-size: 14px; line-height: 1.8; max-width: 52em; }
+  .intro .upd { margin-top: 3px; font-size: 13px; color: var(--cherry); }
+  .search-row { display: flex; gap: 9px; margin-top: 13px; align-items: center; }
+  .search-row label.lbl { font-size: 14px; font-weight: 700; white-space: nowrap; margin-left: 3px; }
+  .search-box { flex: 0 1 430px; min-width: 0; }
+  .search-box input { width: 100%; height: 38px; border: 2px solid #8a7768; border-radius: 0; padding: 0 9px; font-size: 16px; background: #fff; }
+  .search-box input::placeholder { color: #757575; }
+  .filter-toggle { display: none; height: 44px; border: 1px solid #8d776b; border-radius: 4px; padding: 0 11px; background: #f3ece2; font-size: 14px; cursor: pointer; white-space: nowrap; }
   .filter-toggle .badge::before { content: "（"; } .filter-toggle .badge::after { content: "）"; }
 
-  main { max-width: 1180px; margin: 0 auto; padding: 4px 20px 120px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+  main { max-width: 1190px; margin: 0 auto; padding: 21px 15px 74px; display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 19px; align-items: start; }
 
-  /* 絞り込み */
-  .filters { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; border-top: 2px solid var(--ink); background: #fff; }
-  .filters-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
-  .filters-head h2 { font-size: 15px; margin: 0; font-family: "Zen Kaku Gothic New", sans-serif; }
-  .link-btn { background: none; border: none; color: var(--red); cursor: pointer; font-size: 13px; padding: 2px 0; text-decoration: underline; }
-  fieldset { border: none; margin: 0; padding: 10px 0 12px; border-top: 1px solid var(--line); }
-  legend { font-weight: 700; font-size: 14px; padding: 0; margin-bottom: 6px; float: left; width: 100%; }
+  /* 絞り込み：最初は「味」だけだったところに、あとから項目を足した */
+  .filters { border: 1px solid var(--rule); background: #faf8f4; padding: 0 10px 4px; }
+  .filters-head { display: flex; justify-content: space-between; align-items: center; margin: 0 -10px; padding: 6px 10px; background: #e6dccd; border-bottom: 1px solid var(--rule); }
+  .filters-head h2 { font-size: 14px; font-weight: 700; margin: 0; }
+  .link-btn { background: none; border: none; color: #0645ad; cursor: pointer; font-size: 12px; padding: 4px 0; text-decoration: underline; }
+  fieldset { border: none; margin: 0; padding: 0 0 13px; min-width: 0; }
+  .filters-head + fieldset { padding-top: 11px; }
+  fieldset + fieldset { border-top: 1px dashed #c8beb2; padding-top: 10px; }
+  fieldset:last-of-type { background: #fff; margin: 0 -10px; padding: 9px 10px 11px; border-top: 1px solid var(--rule); }
+  legend { font-weight: 700; font-size: 13px; line-height: 1.5; padding: 0; margin-bottom: 4px; float: left; width: 100%; }
   legend + * { clear: both; }
-  legend small { font-weight: 400; color: var(--sub); margin-left: 6px; font-size: 12px; }
-  .taste-row { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 6px; margin-bottom: 6px; }
-  .taste-row > span { font-size: 13px; }
-  .seg { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #a49b94; }
-  .seg button { border: none; background: #fff; height: 30px; padding: 0; font-size: 12px; cursor: pointer; border-left: 1px solid #a49b94; white-space: nowrap; }
-  .seg button:first-child { border-left: none; }
-  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; }
-  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
-  #useFilters { grid-template-columns: 1fr; }
-  .chip-check { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; padding: 2px 0; }
-  .chip-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
-  .filters-close { display: none; width: 100%; height: 42px; margin-top: 10px; border: none; border-radius: 3px; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; }
+  legend small { font-weight: 400; color: var(--mute); margin-left: 6px; font-size: 11px; }
+  .taste-row { margin-bottom: 7px; }
+  .taste-row > span { font-size: 12px; line-height: 1.6; display: block; }
+  .seg { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; border: 1px solid #a3978b; background: #fff; }
+  .seg button { border: none; border-left: 1px solid #cfc5b9; background: transparent; height: 28px; padding: 0; font-size: 11px; cursor: pointer; white-space: nowrap; color: #444; }
+  .seg button:first-child { border-left: 0; }
+  .seg button:hover { background: #f5efe5; }
+  .seg button[aria-pressed="true"] { background: #6d4c36; color: #fff; }
+  .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
+  #roastFilters, #useFilters { grid-template-columns: 1fr; }
+  #sizeFilters { display: flex; gap: 0 11px; flex-wrap: wrap; }
+  .chip-check { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; min-height: 27px; }
+  .chip-check input { width: 15px; height: 15px; margin: 0; flex: none; }
+  #roastFilters span::before { content: ""; display: inline-block; width: 22px; height: 12px; background: var(--cup); margin-right: 6px; vertical-align: -1px; }
+  .filters-close { display: none; width: 100%; height: 48px; border: none; border-radius: 4px; background: var(--roast); color: #fff; font-weight: 700; cursor: pointer; }
 
-  /* 結果 */
-  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-top: 2px solid var(--ink); padding: 8px 0; }
-  .count { font-size: 14px; }
-  .count b { font-size: 18px; margin: 0 2px; }
-  .sort { font-size: 14px; }
-  .sort select { height: 34px; border: 1px solid #8e857e; border-radius: 2px; padding: 0 8px; background: #fff; }
-  .active-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 8px; }
+  .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 5px 16px; margin-bottom: 7px; }
+  .count { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .count b { font-size: 21px; line-height: 1.3; color: var(--cherry); margin-right: 2px; }
+  .sort { font-size: 13px; }
+  .sort select { height: 31px; padding: 0 4px; margin-left: 5px; font-size: 13px; }
+  .active-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 9px; }
   .active-tags:empty { display: none; }
-  .tag-x { border: 1px solid var(--line); background: var(--tint); border-radius: 2px; padding: 1px 8px; font-size: 13px; cursor: pointer; }
-  .tag-x::after { content: " ×"; color: var(--red); font-weight: 700; }
+  .tag-x { border: 1px solid #d5b95c; background: #fff6cf; border-radius: 3px; min-height: 29px; padding: 0 9px; font-size: 13px; cursor: pointer; }
+  .tag-x::after { content: " ×"; color: var(--cherry); }
 
-  table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
-  table.list thead th { font-size: 12.5px; font-weight: 700; text-align: left; padding: 6px 8px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--tint); white-space: nowrap; }
-  table.list td { padding: 12px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.list tr.selected td { background: #fbf3ee; }
-  .name { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; font-size: 16px; margin: 0; line-height: 1.4; }
-  .avail { font-size: 12px; color: var(--red); font-weight: 700; margin-left: 4px; white-space: nowrap; }
-  .origin { font-size: 12.5px; color: var(--sub); }
-  .notes { font-size: 13px; margin-top: 2px; }
-  .roast { white-space: nowrap; }
-  .meters { display: grid; grid-template-columns: auto auto; gap: 1px 8px; font-size: 12px; align-items: center; white-space: nowrap; }
-  .meter { display: inline-flex; gap: 2px; vertical-align: middle; }
-  .meter i { width: 9px; height: 9px; border: 1px solid #8e857e; }
-  .meter i.on { background: var(--ink); border-color: var(--ink); }
-  .uses { font-size: 13px; line-height: 1.55; }
-  .prices { white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.7; }
-  .prices div { display: flex; justify-content: space-between; gap: 10px; }
-  .prices span.g { color: var(--sub); font-size: 12.5px; font-family: inherit; }
-  .prices div.hit { color: var(--red); font-weight: 700; }
-  .cmp-btn { height: 34px; min-width: 88px; border: 1px solid var(--ink); background: #fff; border-radius: 2px; font-size: 13px; cursor: pointer; white-space: nowrap; padding: 0 10px; }
-  .cmp-btn:hover { background: var(--tint); }
-  .cmp-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
-  .cmp-btn:disabled { border-color: #ccc; color: #999; cursor: not-allowed; background: #fff; }
-  .empty { border-bottom: 1px solid var(--line); padding: 36px 10px; text-align: center; color: var(--sub); }
+  /* 価格表：罫線は表計算のまま。価格の列だけ黄色、当店ブレンドの行だけ薄茶 */
+  table.list { width: 100%; border-collapse: collapse; font-size: 13px; border: 2px solid #7d6a5c; }
+  table.list thead th { font-size: 12px; line-height: 1.4; font-weight: 700; background: #e6dccd; text-align: center; padding: 6px 5px; white-space: nowrap; border: 1px solid var(--rule); }
+  table.list td { padding: 7px 9px 8px; border: 1px solid var(--rule); vertical-align: top; }
+  table.list tr.own td { background: #f8f1e5; }
+  table.list td.c-price, table.list tr.own td.c-price { background: #fffce3; }
+  table.list tr.selected td, table.list tr.own.selected td { background: #fde9e4; }
+  table.list th:nth-child(5) { background: #f3e08b; }
+  .name { word-break: auto-phrase; font-weight: 700; font-size: 15px; line-height: 1.45; margin: 0; }
+  .avail { font-size: 12px; color: #fff; background: var(--cherry); font-weight: 700; margin-left: 6px; padding: 1px 5px; white-space: nowrap; }
+  tr[data-id="p12"] .avail { background: #ffe34d; color: #222; }
+  .origin { font-size: 12px; line-height: 1.6; color: var(--mute); }
+  .notes { font-size: 13px; line-height: 1.55; }
+  .shop-memo { font-size: 12px; line-height: 1.6; color: #b02a10; margin-top: 3px; }
+  .roast { white-space: nowrap; text-align: center; }
+  table.list tbody td.roast, table.list tr.own td.roast, table.list tr.selected td.roast { background: var(--cup); color: #fff; vertical-align: middle; font-size: 12px; padding: 4px 6px; }
+  .meters { display: grid; grid-template-columns: auto auto; gap: 0 7px; font-size: 12px; line-height: 18px; align-items: center; justify-content: start; white-space: nowrap; }
+  .meter { display: inline-flex; vertical-align: middle; }
+  .meter i { font-style: normal; font-size: 12px; line-height: 18px; color: #a59a90; }
+  .meter i::before { content: "□"; }
+  .meter i.on { color: #4a3325; } .meter i.on::before { content: "■"; }
+  .uses { white-space: nowrap; font-size: 12px; line-height: 1.65; }
+  .prices { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 14px; line-height: 1.55; }
+  .prices div { display: flex; justify-content: space-between; gap: 9px; }
+  .prices span.g { color: #555; font-size: 12px; }
+  .prices div.hit { color: var(--cherry); font-weight: 700; } .prices div.hit .g { color: inherit; }
+  table.list td.c-cmp { vertical-align: middle; text-align: center; padding: 6px; }
+  .cmp-btn { min-height: 30px; min-width: 88px; border: 1px solid #8f8f8f; background: #efefef; border-radius: 3px; font-size: 12px; cursor: pointer; white-space: nowrap; padding: 0 6px; }
+  .cmp-btn:hover { background: #e2e2e2; }
+  .cmp-btn[aria-pressed="true"] { background: #b3261e; border-color: #8d1b15; color: #fff; }
+  .cmp-btn:disabled { color: #6b6b6b; border-color: #ccc; background: #f6f6f6; cursor: not-allowed; }
+  .empty { border: 1px solid var(--rule); padding: 31px 18px 34px; }
   .empty p { margin: 0 0 8px; }
-  .list-note { font-size: 12.5px; color: var(--sub); margin: 10px 0 0; }
+  .list-note { font-size: 13px; margin: 8px 0 0; }
 
   /* 比較トレイ */
-  .tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff; border-top: 2px solid var(--ink);
-    transform: translateY(110%); transition: transform .2s; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
-  .tray.show { transform: none; }
-  .tray-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #f3e08b; border-top: 2px solid #b59a2c; visibility: hidden; transform: translateY(100%); transition: transform .2s, visibility 0s .2s; padding: 9px 15px calc(9px + env(safe-area-inset-bottom)); }
+  .tray.show { transform: none; visibility: visible; transition: transform .2s; }
+  .tray-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
   .tray-label { font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .tray-items { display: flex; gap: 8px; flex: 1; overflow-x: auto; }
-  .tray-item { display: flex; align-items: center; gap: 6px; border: 1px solid var(--ink); padding: 3px 4px 3px 10px; font-size: 13px; white-space: nowrap; }
-  .tray-item button { border: none; background: none; color: var(--red); width: 24px; height: 24px; cursor: pointer; font-weight: 700; }
-  .tray-slot { border: 1px dashed #a49b94; padding: 3px 12px; font-size: 12.5px; color: var(--sub); white-space: nowrap; }
-  .tray-go { height: 40px; border: none; background: var(--red); color: #fff; font-weight: 700; border-radius: 3px; padding: 0 18px; cursor: pointer; white-space: nowrap; }
-  .tray-go:disabled { background: #c9c1bb; cursor: not-allowed; }
-  .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: #fff; color: var(--red); border: 1px solid var(--red); padding: 8px 16px; font-size: 13.5px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .tray-items { display: flex; gap: 7px; flex: 1; min-width: 0; overflow-x: auto; }
+  .tray-item, .tray-slot { display: flex; align-items: center; height: 38px; font-size: 13px; white-space: nowrap; }
+  .tray-item { gap: 3px; background: #fff; border: 1px solid #b59a2c; padding: 0 2px 0 10px; }
+  .tray-item button { border: none; background: none; color: var(--cherry); width: 32px; height: 32px; cursor: pointer; font-size: 16px; }
+  .tray-slot { padding: 0 8px; color: #5c4d10; }
+  .tray-go { height: 42px; border: none; background: #b3261e; color: #fff; font-weight: 700; border-radius: 4px; padding: 0 18px; cursor: pointer; white-space: nowrap; }
+  .tray-go:disabled { background: #cfc083; color: #5c4d10; cursor: not-allowed; }
+  .toast { position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 15px; font-size: 14px; z-index: 50; opacity: 0; pointer-events: none; transition: opacity .2s; }
   .toast.show { opacity: 1; }
 
   /* 比較表 */
-  dialog#compare { border: 1px solid var(--ink); border-radius: 0; padding: 0; width: min(960px, 96vw); max-height: 92vh; color: var(--ink); }
-  dialog#compare::backdrop { background: rgba(35, 26, 21, .45); }
-  .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; border-bottom: 2px solid var(--ink); position: sticky; top: 0; background: #fff; z-index: 3; }
-  .dlg-head h2 { margin: 0; font-size: 18px; font-family: "Zen Kaku Gothic New", sans-serif; }
-  .dlg-close { border: 1px solid var(--ink); background: #fff; border-radius: 2px; height: 34px; padding: 0 12px; font-size: 13px; cursor: pointer; }
+  dialog#compare { border: 3px solid var(--roast); padding: 0; width: min(900px, 96vw); max-height: 92vh; color: var(--ink); }
+  dialog#compare::backdrop { background: rgba(0, 0, 0, .5); }
+  .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 13px; position: sticky; top: 0; background: var(--roast); color: #fff; z-index: 3; }
+  .dlg-head h2 { margin: 0; font-size: 17px; }
+  .dlg-close { border: 1px solid #999; background: #efefef; color: #222; border-radius: 3px; min-height: 34px; padding: 0 14px; font-size: 13px; cursor: pointer; }
   .table-wrap { overflow-x: auto; }
-  table.cmp { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
-  table.cmp th, table.cmp td { padding: 9px 12px; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); text-align: left; vertical-align: top; }
-  table.cmp th[scope="row"] { position: sticky; left: 0; background: var(--tint); z-index: 1; width: 108px; font-size: 13px; white-space: nowrap; border-left: none; }
-  table.cmp thead th { background: #fff; border-bottom: 1px solid var(--ink); }
-  table.cmp thead th .t-name { font-family: "Zen Kaku Gothic New", sans-serif; font-size: 15px; font-weight: 700; display: block; line-height: 1.4; }
+  table.cmp { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  table.cmp th, table.cmp td { padding: 7px 11px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  table.cmp th[scope="row"] { position: sticky; left: 0; background: #f1eae0; z-index: 1; width: 124px; font-size: 13px; white-space: nowrap; }
+  table.cmp thead th[data-roast] { border-top: 9px solid var(--cup); }
+  table.cmp thead th .t-name { font-size: 15px; display: block; line-height: 1.45; }
   table.cmp thead th .t-sub { font-size: 12px; color: var(--sub); font-weight: 400; }
-  table.cmp td.best { background: #fbf3ee; }
-  .best-mark { color: var(--red); font-weight: 700; font-size: 12.5px; margin-left: 6px; white-space: nowrap; }
-  .dlg-foot { padding: 10px 18px 16px; font-size: 12.5px; color: var(--sub); }
+  table.cmp td.best { background: #fff3a8; }
+  .best-mark { color: var(--cherry); font-weight: 700; font-size: 12px; margin-left: 7px; white-space: nowrap; }
+  .dlg-foot { padding: 10px 13px 17px; font-size: 12px; color: var(--sub); }
 
-  footer { border-top: 2px solid var(--ink); font-size: 13px; padding: 20px 0 110px; }
-  .foot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
-  .foot p { margin: 0 0 4px; }
-  .foot .fname { font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 900; font-size: 18px; }
-  .foot .demo { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 10px; color: var(--sub); font-size: 12.5px; }
+  footer { border-top: 4px double #8a7768; font-size: 13px; line-height: 1.8; padding: 17px 0 104px; }
+  .foot { display: grid; grid-template-columns: 1fr 1.35fr; gap: 13px 38px; align-items: start; }
+  .foot p { margin: 0; }
+  .foot .fname { font-weight: 700; font-size: 15px; }
+  .foot > div:nth-child(2) { border: 1px solid var(--rule); border-bottom: 0; }
+  .foot > div:nth-child(2) p { border-bottom: 1px solid var(--rule); padding: 3px 9px; }
+  .foot > div:nth-child(2) p:last-child { background: #fffce3; }
+  .foot .demo { grid-column: 1 / -1; color: var(--sub); font-size: 12px; line-height: 1.7; }
+  .m-roast { display: none; font-size: 11px; font-weight: 400; color: #fff; background: var(--cup); margin-left: 7px; padding: 1px 6px; white-space: nowrap; }
 
-  @media (max-width: 860px) {
-    .shopinfo { text-align: left; }
-    .intro { grid-template-columns: 1fr; }
-    main { grid-template-columns: 1fr; padding-top: 0; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); padding-top: 15px; }
     .filter-toggle { display: inline-block; }
-    .search-row label.lbl { display: none; }
-    .search-box { max-width: none; }
-    .filters { position: fixed; inset: auto 0 0 0; top: auto; z-index: 40; max-height: 82vh; transform: translateY(105%); transition: transform .2s; padding: 4px 16px calc(16px + env(safe-area-inset-bottom)); border-top: 2px solid var(--ink); }
-    .filters.open { transform: none; }
-    .filters-close { display: block; }
-    .scrim { position: fixed; inset: 0; background: rgba(35, 26, 21, .4); z-index: 35; display: none; }
+    .search-box input { height: 44px; }
+    .filters { position: fixed; inset: auto 0 0 0; z-index: 40; max-height: 84vh; overflow: auto; transform: translateY(100%); visibility: hidden; transition: transform .2s, visibility 0s .2s; border-width: 3px 0 0; border-color: var(--roast); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .filters.open { transform: none; visibility: visible; transition: transform .2s; }
+    .filters-close { display: block; position: sticky; bottom: 0; }
+    .scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 35; display: none; }
     .scrim.show { display: block; }
-    .chips, #useFilters { grid-template-columns: 1fr 1fr; }
-
+    #roastFilters, #useFilters { grid-template-columns: 1fr 1fr; }
+    .chip-check { min-height: 40px; font-size: 14px; } .seg button { height: 40px; font-size: 13px; }
+    .filters-head .link-btn { min-height: 36px; font-size: 13px; }
+  }
+  @media (max-width: 820px) {
+    .inner { padding: 0 11px; }
+    main { padding: 14px 8px 60px; }
+    .notice { padding: 5px 11px 6px; }
+    .head { padding-top: 12px; padding-bottom: 10px; }
+    .brand h1 { font-size: 23px; }
+    .shopinfo { width: 100%; font-size: 12px; padding: 4px 9px 5px; }
+    .intro.inner { padding: 0; }
+    .intro h2 { font-size: 17px; }
+    .intro p { margin: 9px 12px 0; }
+    .intro .upd { margin-top: 2px; }
+    .search-row label.lbl { display: none; }
+    .search-box { flex: 1; }
+    .toolbar { padding: 0 4px; }
+    .sort select { height: 40px; }
+    .tag-x { min-height: 38px; }
     table.list thead { display: none; }
-    table.list, table.list tbody, table.list tr, table.list td { display: block; width: 100%; }
-    table.list tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    table.list td { padding: 0; border: none; }
-    table.list td.c-name { grid-column: 1 / -1; }
-    table.list td.c-roast, table.list td.c-use { display: none; }
-    table.list td.c-taste { grid-column: 1; }
-    table.list td.c-price { grid-column: 2; grid-row: 2; }
-    table.list td.c-cmp { grid-column: 1 / -1; }
-    table.list tr.selected td { background: none; }
-    table.list tr.selected { background: #fbf3ee; }
-    table.list tr { padding-left: 8px; padding-right: 8px; }
-    .cmp-btn { height: 34px; padding: 0 14px; }
-    .meters { grid-template-columns: auto auto auto auto; gap: 2px 8px; justify-content: start; }
-    .m-roast { display: inline !important; }
+    table.list, table.list tbody, table.list td { display: block; }
+    table.list { border-width: 1px 0 0; border-color: #7d6a5c; }
+    table.list tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(118px, auto); border-bottom: 1px solid #7d6a5c; }
+    table.list td { border: 0; }
+    table.list td.c-name { grid-column: 1 / -1; padding: 10px 6px 5px; }
+    table.list tbody td.c-roast, table.list td.c-use { display: none; }
+    table.list td.c-taste { grid-row: 2 / 4; padding: 2px 6px 11px; }
+    table.list td.c-price { padding: 4px 9px 5px; }
+    table.list td.c-cmp { padding: 6px 0 9px; text-align: right; }
+    .cmp-btn { min-height: 42px; width: 100%; font-size: 13px; }
+    .name { font-size: 16px; }
+    .m-roast { display: inline; }
+    .tray { padding-left: 9px; padding-right: 9px; }
     .tray-label { display: none; }
-    .tray-go { padding: 0 12px; }
-    dialog#compare { width: 100vw; max-width: 100vw; max-height: 94vh; margin: auto 0 0; }
-    table.cmp { font-size: 12.5px; min-width: 0; table-layout: fixed; }
-    table.cmp th, table.cmp td { padding: 7px 6px; word-break: break-all; }
-    table.cmp th[scope="row"] { width: 64px; white-space: normal; font-size: 11.5px; }
+    .tray-go { padding: 0 11px; font-size: 14px; }
+    dialog#compare { width: 100vw; max-width: 100vw; max-height: 94vh; margin: auto 0 0; border-width: 3px 0 0; }
+    table.cmp { font-size: 13px; min-width: 0; table-layout: fixed; }
+    table.cmp th, table.cmp td { padding: 7px 5px; overflow-wrap: anywhere; }
+    table.cmp th[scope="row"] { width: 66px; white-space: normal; font-size: 12px; }
     table.cmp thead th .t-name { font-size: 13px; }
+    table.cmp .meter i { font-size: 11px; }
     .best-mark { display: block; margin-left: 0; }
     .foot { grid-template-columns: 1fr; }
   }
-  .m-roast { display: none; font-size: 12.5px; color: var(--sub); margin-left: 6px; }
-  @media (prefers-reduced-motion: reduce) { .tray, .filters, .toast { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { *, .tray, .tray.show, .filters, .filters.open { transition: none; } }
+  @media (max-width: 480px) { .search-box input::placeholder { font-size: 13px; } .search-box input { padding: 0 7px; } .filter-toggle { font-size: 13px; padding: 0 8px; } }
 </style>
 </head>
 <body>
@@ -205,6 +237,7 @@
   <div>
     <h2>豆の一覧と価格</h2>
     <p>いま焙煎している豆は18種類です。味の評価は、店で毎回の焙煎後に飲んで5段階でつけています。気になる豆は「比較に追加」で3つまで並べて見られます。</p>
+    <p class="upd">12月21日 価格表を更新しました</p>
   </div>
 </div>
 
@@ -418,6 +451,8 @@ function buildComparison(ids, products) {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const yen = n => n.toLocaleString("ja-JP") + "円";
+// 店主のひとこと（表の中に赤字で足す。検索の対象にはしない）
+const SHOP_MEMO = { p06: "深煎りがお好きなら、まずこれを。", p12: "100gのみです。なくなったら次の入荷までお休みします。", p17: "店でも朝はこれを飲んでいます。" };
 const AVAIL = ["夏季限定", "数量限定"];   // 販売時期・数量の情報だけ表示する
 let F = emptyFilters();
 let compareIds = [];
@@ -484,10 +519,10 @@ function render() {
     $("#grid").innerHTML = `<table class="list"><thead><tr><th>豆の名前・産地・風味</th><th>焙煎度</th><th>味（5段階）</th><th>向いている用途</th><th>価格（税込）</th><th></th></tr></thead><tbody>` +
       list.map(p => {
         const sel = compareIds.includes(p.id);
-        return `<tr class="${sel ? "selected" : ""}" data-id="${p.id}">
+        return `<tr class="${p.origin.startsWith("当店") ? "own " : ""}${sel ? "selected" : ""}" data-id="${p.id}" data-roast="${p.roast}">
           <td class="c-name"><h3 class="name">${p.name}${availHTML(p)}<span class="m-roast">${p.roast}</span></h3>
             <div class="origin">${p.origin}</div>
-            <div class="notes">${p.notes.join("・")}</div></td>
+            <div class="notes">${p.notes.join("・")}</div>${SHOP_MEMO[p.id] ? `<div class="shop-memo">${SHOP_MEMO[p.id]}</div>` : ""}</td>
           <td class="c-roast roast">${p.roast}</td>
           <td class="c-taste"><div class="meters">${TASTE_KEYS.map(t => `<span>${t.label}</span>${meterHTML(p.taste[t.key])}`).join("")}</div></td>
           <td class="c-use uses">${p.uses.map(u => USE_LABEL[u]).join("<br>")}</td>
@@ -527,7 +562,7 @@ function onToggleCompare(id) {
 
 function renderCompare() {
   const { items, units, bestUnitIndex, sizeBest } = buildComparison(compareIds, PRODUCTS);
-  const head = `<thead><tr><th scope="row">豆</th>${items.map(p => `<th><span class="t-name">${p.name}</span><span class="t-sub">${p.roast}</span></th>`).join("")}</tr></thead>`;
+  const head = `<thead><tr><th scope="row">豆</th>${items.map(p => `<th data-roast="${p.roast}"><span class="t-name">${p.name}</span><span class="t-sub">${p.roast}</span></th>`).join("")}</tr></thead>`;
   const row = (label, cells) => `<tr><th scope="row">${label}</th>${cells.join("")}</tr>`;
   const rows = [
     row("産地", items.map(p => `<td>${p.origin}</td>`)),
@@ -537,7 +572,7 @@ function renderCompare() {
     row("向いている用途", items.map(p => `<td>${p.uses.map(u => USE_LABEL[u]).join("<br>")}</td>`)),
     ...SIZES.map(s => row(`${s}g`, items.map(p => {
       const v = p.prices[s];
-      if (v == null) return `<td style="color:#999">取扱なし</td>`;
+      if (v == null) return `<td style="color:#6f6864">取扱なし</td>`;
       const best = sizeBest[s] != null && v === sizeBest[s];
       return `<td class="${best ? "best" : ""}">${yen(v)}${best ? '<span class="best-mark">最安</span>' : ""}</td>`;
     }))),
