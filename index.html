@@ -174,6 +174,59 @@ footer{padding:15px 0 27px;font-size:13px;color:var(--ink-2)}
   .contact .mail{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- 動き ----------
+   動きを減らす設定の人には、この中は一切効かない。
+   見本は「紙を広げる」ように上から開き、枠の中の画面がスクロールにつれて少し流れる */
+.samples a{overflow:hidden;border:1px solid #9aa5ab}
+.samples img{border:0}
+@media (prefers-reduced-motion:no-preference){
+  :root{--ease:cubic-bezier(.2,.7,.2,1)}
+  /* 最初の画面：一度だけ */
+  .hero h1 .l,.hero h1 .nb,.hero-sub{animation:rise .7s var(--ease) both}
+  .hero h1 .nb{animation-delay:.09s}
+  .hero h1 .nb+.nb{animation-delay:.16s}
+  .hero-sub{animation-delay:.24s}
+  .samples a{animation:unroll .95s var(--ease) .3s both}
+  .samples img{animation:settle 1.5s var(--ease) .3s both}
+  .samples figure:nth-child(2) :is(a,img){animation-delay:.42s}
+  .samples figure:nth-child(3) :is(a,img){animation-delay:.54s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  @keyframes settle{from{transform:scale(1.05)}}
+
+  /* スクロールで現れる：.js はスクリプトが動くときだけ付く */
+  .js .rv{opacity:0;transform:translateY(14px)}
+  .js .rv.in,.js .rv:focus-within{opacity:1;transform:none;transition:opacity .6s var(--ease) var(--d,0s),transform .6s var(--ease) var(--d,0s)}
+  .js .rv-shot .shot{clip-path:inset(0 0 100% 0)}
+  .js .rv-shot figcaption{opacity:0}
+  .js .rv-shot.in .shot,.js .rv-shot:focus-within .shot{clip-path:inset(0);transition:clip-path .9s var(--ease) var(--d,0s)}
+  .js .rv-shot.in figcaption,.js .rv-shot:focus-within figcaption{opacity:1;transition:opacity .5s ease calc(var(--d,0s) + .45s)}
+  /* キーボードの枠線が切れないように */
+  .js .rv-shot .shot:focus-visible{clip-path:none}
+
+  /* 枠の中の画面が流れる。拡大した余りの範囲なので隙間は出ない。未対応ブラウザでは静止 */
+  @supports (animation-timeline:view()){
+    .shot{view-timeline:--shot block}
+    .shot img{animation:drift linear both;animation-timeline:--shot}
+    @keyframes drift{from{transform:scale(1.08) translateY(3.2%)}to{transform:scale(1.08) translateY(-3.2%)}}
+  }
+
+  /* 触れたとき */
+  .btn{transition:background-color .2s}
+  .faq details{interpolate-size:allow-keywords}
+  .faq details::details-content{height:0;overflow:clip;transition:height .28s var(--ease),content-visibility .28s allow-discrete}
+  .faq details[open]::details-content{height:auto}
+  @media (hover:hover){
+    .shot,.samples a{transition:border-color .25s}
+    .shot img,.samples img{transition:scale .6s var(--ease)}
+    :is(.shot,.samples a):hover{border-color:var(--ai)}
+    :is(.shot,.samples a):hover img{scale:1.018}
+    .link,.top nav a{text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:color .2s,text-decoration-color .2s,text-underline-offset .2s}
+    :is(.link,.top nav a):hover{text-decoration-color:currentColor;text-underline-offset:5px}
+  }
+}
+@media print{.js .rv,.js .rv-shot figcaption{opacity:1!important;transform:none!important}.js .rv-shot .shot{clip-path:none!important}}
 </style>
 </head>
 <body>
@@ -385,6 +438,23 @@ footer{padding:15px 0 27px;font-size:13px;color:var(--ink-2)}
   </div>
 </footer>
 <script>
+// スクロールで現れる動き。一度出たら監視をやめる
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    // 通り過ぎた分も出しておく（ページ内リンクで飛んだとき用）
+    if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}
+  })},{rootMargin:'0px 0px -9% 0px'});
+  function add(sel,cls,step){document.querySelectorAll(sel).forEach(function(el,i){
+    el.classList.add(cls);if(step)el.style.setProperty('--d',(i*step).toFixed(2)+'s');io.observe(el)})}
+  add('.sec-head,.svc.main>div,.price-in,.faq,.contact-in>div','rv');
+  add('.svc.main>figure','rv-shot');
+  add('.more .svc>div','rv',.08);
+  add('.more figure','rv-shot',.08);
+  add('.videos','rv');
+  add('.steps li','rv',.07);
+  document.documentElement.classList.add('js');
+})();
 // スマートフォンのメニュー：項目を選んだら閉じる
 document.querySelector('.menu').addEventListener('click',function(e){if(e.target.closest('a'))this.open=false});
 </script>

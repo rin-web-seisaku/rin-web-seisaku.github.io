@@ -190,6 +190,17 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
+<style>
+/* 制作元のホームページへ戻る（見本のお店の一部ではない） */
+.tw-back{position:fixed;z-index:20;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px 0 10px;border:1px solid #8b979d;border-radius:3px;background:rgba(255,255,255,.94);color:#1d2327;font:400 13px/1 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;letter-spacing:0;text-decoration:none}
+.tw-back svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8}
+.tw-back:hover{background:#fff;color:#1d2327;border-color:#1d2327;text-decoration:underline}
+.tw-back:focus-visible{outline:2px solid #165E83;outline-offset:3px}
+.tw-back i{font-style:normal}
+@media(max-width:700px){.tw-back{font-size:12px;padding:0 10px 0 8px}.tw-back i{display:none}}
+body{padding-bottom:62px}
+@media print{.tw-back{display:none}body{padding-bottom:0}}
+</style>
 </head>
 <body>
 
@@ -467,5 +478,6 @@
   });
 })();
 </script>
+<a class="tw-back" aria-label="テンポウェブへ戻る" href="../../#s-homepage"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 1.5 3 6l4.5 4.5"/></svg><span>テンポウェブ<i>へ戻る</i></span></a>
 </body>
 </html>
