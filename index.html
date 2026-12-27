@@ -72,6 +72,11 @@ figcaption{font-size:13px;line-height:1.6;color:var(--ink-2);margin-top:5px}
 #s-shindan figure{order:-1}
 #s-shindan .shot{aspect-ratio:2/1}
 .svc.main h3,.svc.main .price{font-size:21px}
+#s-3d{grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);margin-top:51px}
+#s-3d .item{row-gap:0}
+#s-3d figure{order:-1;margin-left:-22px}
+#s-3d .shot{aspect-ratio:957/598}
+#s-3d .note{font-size:14px;line-height:1.7;color:var(--ink-2);margin-top:9px}
 .more{display:grid;grid-template-columns:1.32fr 1fr 1fr;gap:25px;margin-top:49px;align-items:start}
 .more .svc{display:flex;flex-direction:column}
 .more figure{order:-1;margin-bottom:9px}
@@ -134,7 +139,7 @@ footer{padding:15px 0 27px;font-size:13px;color:var(--ink-2)}
   .menu summary{cursor:pointer;min-height:44px;padding:9px 4px 0}
   .menu div{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:2px solid var(--ai);padding:5px 22px 13px}
   .menu a{display:flex;align-items:center;min-height:44px;font-size:16px}
-  #s-search,#s-shindan,.price-in{grid-template-columns:minmax(0,1fr)}
+  #s-search,#s-shindan,#s-3d,.price-in{grid-template-columns:minmax(0,1fr)}
   #s-search figure{margin-right:0;order:-1}
   .more{grid-template-columns:1fr 1fr}
 }
@@ -154,6 +159,9 @@ footer{padding:15px 0 27px;font-size:13px;color:var(--ink-2)}
   .sec h2{font-size:22px}
   #s-search figure{margin:0 -15px 0 0}
   #s-shindan figure{margin-right:27px}
+  #s-3d{margin-top:39px}
+  #s-3d figure{margin:0 -15px}
+  #s-3d figcaption{padding:0 15px}
   .more{grid-template-columns:minmax(0,1fr);gap:35px;margin-top:39px}
   .more .svc:nth-child(2) figure{width:69%}
   .more .svc:nth-child(3) figure{margin-left:-15px}
@@ -262,6 +270,15 @@ footer{padding:15px 0 27px;font-size:13px;color:var(--ink-2)}
       <figure><a class="shot" href="samples/simulator-cleaning/" aria-label="料金シミュレーターの見本を開く" style="--w:113%;--x:-6.5%;--y:-15%"><img src="images/simulator-cleaning.jpg" width="1200" height="900" alt="料金シミュレーターの見本画面" loading="lazy"></a><figcaption>見本（架空のハウスクリーニング）</figcaption></figure>
     </article>
     </div>
+    <article class="svc main" id="s-3d">
+      <div>
+        <div class="item"><h3><span class="nb">スクロールで動く</span><span class="nb">3Dサイト</span><span class="nb">（物流会社）</span></h3><p class="price">要相談</p></div>
+        <p class="body">画面を下へ送ると、船が港に着き、コンテナがクレーンで降ろされ、トラックで倉庫へ運ばれるまでが3Dで進みます。仕事の流れを順番に見せたい会社向けです。</p>
+        <p class="note">お客様から受けた仕事ではなく、見本として作ったページです。会社名や連絡先は架空です。データが大きめなので、Wi-Fiでの表示をおすすめします。</p>
+        <a class="link" href="https://rin-web-seisaku.github.io/rin-web-mock/yorube-3d/">見本を開く</a>
+      </div>
+      <figure><a class="shot" href="https://rin-web-seisaku.github.io/rin-web-mock/yorube-3d/" aria-label="スクロールで動く3Dサイトの見本を開く" style="--w:100%;--x:0;--y:0"><img src="images/3d-logistics.jpg" width="957" height="598" alt="3Dサイトの見本画面。コンテナ船が港へ向かう場面" loading="lazy"></a><figcaption>見本（架空の物流会社）。3Dモデルの作者名は見本ページの最下部に載せています。</figcaption></figure>
+    </article>
   </div>
 </section>
 
